@@ -77,3 +77,18 @@ assert.equal(useFileEvidence('Define refraction.', ['Refraction bends light at a
 assert.equal(useFileEvidence('Explain this document.', ['The workshop meets at noon.'],true),true);
 assert.equal(useFileEvidence('Use the calculator to multiply 16 by 23.', ['Pack a pencil.'],false),false);
 assert.equal(useFileEvidence('If we buy five tickets, what are the fees?', ['Each ticket carries fees of £2.'],false),true);
+
+const {fileQuestions}=await import('../file-questions.mjs');
+const {pricingContext,arrivalComparisons}=await import('../document-sources.mjs');
+assert.deepEqual(fileQuestions([]),[]);
+const sheet=documentVersion('Services.csv','Service,Departure,Arrival\nKestrel,07:32,08:25','D1');
+assert.deepEqual(fileQuestions([sheet]),['When does Kestrel depart?','When does Kestrel arrive?']);
+const invoice=documentVersion('Statement.txt','Balance due: £18\nDue date: 12 July','D2');
+assert.deepEqual(fileQuestions([invoice]),['How much is due on this invoice?','When is payment due?']);
+assert.equal(fileQuestions([sheet,invoice]).length,2);
+const priorPricing=[{role:'user',content:'What is the price for three guests?'},{role:'assistant',content:'£36.'}];
+assert.equal(pricingContext([...priorPricing,{role:'user',content:'How about six of us?'}],'How about six of us?'),'Total cost for six people');
+assert.equal(pricingContext([...priorPricing,{role:'user',content:'New topic: a recipe for six people'}],'New topic: a recipe for six people'),'New topic: a recipe for six people');
+const deadline=[{excerpt:'Arrive by 16:00.',marker:'[D1:1]'},{excerpt:'Bus departs at 15:20 and arrives at 15:55.',marker:'[D1:2]'}];
+assert.match(arrivalComparisons(deadline)[0],/5 minutes early \[D1:2\]/);
+assert.deepEqual(arrivalComparisons([...deadline,{excerpt:'Arrive by 17:00.'}]),[]);

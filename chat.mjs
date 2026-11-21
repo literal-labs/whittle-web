@@ -175,7 +175,9 @@ function linkSources(root){
   while(walker.nextNode())if(!walker.currentNode.parentElement.closest('a,button,pre,code'))nodes.push(walker.currentNode);
   for(const node of nodes){
     const fragment=document.createDocumentFragment();let end=0;
-    for(const match of node.data.matchAll(/\[(?:(D\d+):)?(\d+)(?:\s*[-–]\s*(?:(D\d+):)?(\d+))?\]/gi)){
+    const text=node.data.replace(/\[((?:D\d+(?:V\d+)?:\d+\s*,\s*)+D\d+(?:V\d+)?:\d+)\]/gi,
+      (_,list)=>list.split(/\s*,\s*/).map(id=>'['+id+']').join(' '));
+    for(const match of text.matchAll(/\[(?:(D\d+(?:V\d+)?):)?(\d+)(?:\s*[-–]\s*(?:(D\d+(?:V\d+)?):)?(\d+))?\]/gi)){
       const number=Number(match[2]),key=match[1]?.toUpperCase();
       const last=match[4]?Number(match[4]):number;
       if(match[4]&&(!key||match[3]&&match[3].toUpperCase()!==key||last<number))continue;
@@ -190,9 +192,9 @@ function linkSources(root){
       const source=!key&&wikiSources.get(number);
       const link=doc?docs.citation(doc,number,last,turnDocuments.excerpts.get(key+':'+number)):source?wiki.citation(source,true):null;
       if(!link)continue;
-      fragment.append(node.data.slice(end,match.index),link);end=match.index+match[0].length;
+      fragment.append(text.slice(end,match.index),link);end=match.index+match[0].length;
     }
-    if(end){fragment.append(node.data.slice(end));node.replaceWith(fragment);}
+    if(end){fragment.append(text.slice(end));node.replaceWith(fragment);}
   }
 }
 function welcome(){
@@ -397,12 +399,13 @@ el('chat-form').onsubmit=async e=>{
   }
   const intent=wikipediaIntent(text);
   const ids=settings.tools&&intent!=='off'?wiki.selected():[];
-  turnDocuments=settings.tools?docs.snapshot():null;
+  turnDocuments=settings.tools?docs.snapshot(text):null;
   if(turnDocuments?.versions.size&&!workerReadsFiles){
     status.textContent='This cached runtime cannot read attachments. Close all Whittle tabs and reopen the demo to load the update.';
     return;
   }
   el('chat-announcement').textContent='Whittle is responding on your device.';
+  docs.dismissQuestions();
   history.push({role:'user',content:text});message('You',text);response=createAnswer(message('Whittle',''),log,linkSources);
   prompt.value='';count=0;wikiSources.clear();thoughts.clear();toolEntries.clear();state('generating');
   inspector.start(text,response.element,submittedAt);

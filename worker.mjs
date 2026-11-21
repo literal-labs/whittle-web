@@ -1,4 +1,4 @@
-import {documentVersion,selectPassages,useFileEvidence,tableCalculations,findPassages,fitDocumentHistory} from './document-sources.mjs';
+import {documentVersion,recordAt,selectPassages,useFileEvidence,tableCalculations,pricingContext,arrivalComparisons,newSubject,findPassages,fitDocumentHistory} from './document-sources.mjs';
 import {wikipediaIntent} from './wikipedia.mjs';
 import {autoEngine} from './device.mjs';
 import {ownedMemory} from './bench/memory.mjs';
@@ -90,8 +90,9 @@ async function generate(messages,maxTokens=256) {
     count, seconds:result.decodeMs/1000});
 }
 
-async function readDocumentSet(documents,question){
-  const evidence=[],calculations=[],procedures=[],excerpts=[];
+async function readDocumentSet(documents,question,pricing){
+  const evidence=[],calculations=[],procedures=[],excerpts=[],timingRows=[],tables=new Map(),totals=new Map(),changes=[];
+  const comparing=documents.some(d=>d.historical);
   const budget=Math.min(3600,Math.floor(9600/documents.length));
   for(const [i,doc] of documents.entries()){
     const call={round:-2,index:i,name:'read_document',automatic:true,args:{file:doc.name,revision:doc.revision}};
@@ -103,9 +104,16 @@ async function readDocumentSet(documents,question){
         sourceCache.set(doc.key,version);
       }
       const passages=selectPassages(version,question,budget);
+      if(comparing&&version.separator){
+        const rows=passages.filter(p=>p.number!==version.records[0].number&&!p.excerpt.includes('…')).map(p=>recordAt(version,p.number));
+        const counts=new Map(rows.map(r=>[r.cells[0],0]));
+        for(const r of version.records.slice(1))if(counts.has(r.cells[0]))counts.set(r.cells[0],counts.get(r.cells[0])+1);
+        tables.set(doc.key,{head:version.records[0].cells,rows:rows.filter(r=>counts.get(r.cells[0])===1)});
+      }
       excerpts.push(...passages.map(p=>p.excerpt));
+      if(!doc.historical)timingRows.push(...passages.map(p=>({excerpt:p.excerpt,marker:'['+doc.key+':'+p.number+']'})));
       const complete=version.records.length===passages.length&&passages.every(p=>!p.excerpt.startsWith('…')&&!p.excerpt.endsWith('…'));
-      const result=doc.name+' · revision '+doc.revision+' · '+(complete?'complete text':'selected passages')+'\n'+passages.map(p=>p.line).join('\n');
+      const result=(doc.historical?'Earlier copy of ':'')+doc.name+' · revision '+doc.revision+' · '+(complete?'complete text':'selected passages')+'\n'+passages.map(p=>p.line).join('\n');
       send('documentHits',{hits:[{key:doc.key,passages}]});
       send('tool',{...call,result});evidence.push(safeToolText(result));
       if(/\b(?:how|steps|instructions|procedure)\b/i.test(question)){
@@ -114,7 +122,7 @@ async function readDocumentSet(documents,question){
           procedures.push(headings.map(h=>'['+doc.key+':'+h.number+']').join(', '));
         }
       }
-      calculations.push(...tableCalculations(version,passages,question));
+      calculations.push(...tableCalculations(version,passages,pricing));
       // Let Stop run between documents, including when a cached file is large.
       await new Promise(resolve=>setTimeout(resolve,0));check();
     }catch(e){if(e.name!=='AbortError')send('tool',{...call,result:e.message,failed:true});throw e;}
@@ -125,12 +133,34 @@ async function readDocumentSet(documents,question){
     send('toolStart',call);
     const result=runTool({name:'calculator',args});
     send('tool',{...call,args:{...args,source:'['+calculation.source+'] '+calculation.description},result});
+    if(comparing)totals.set(calculation.source+'|'+calculation.description,result);
     evidence.push('Calculator result for '+safeToolText(calculation.description)+' ['+calculation.source+']: '+result);
   }
-  return {evidence,procedures,excerpts};
+  for(const prior of documents.filter(d=>d.historical)){
+    const old=tables.get(prior.key),current=tables.get(prior.currentKey);
+    if(!old||!current||JSON.stringify(old.head)!==JSON.stringify(current.head))continue;
+    for(const row of current.rows){
+      const matches=old.rows.filter(r=>r.cells[0]===row.cells[0]);
+      if(matches.length!==1)continue;
+      const before=matches[0],a=prior.key+':'+before.number,b=prior.currentKey+':'+row.number;
+      for(let col=1;col<current.head.length&&changes.length<16;col++){
+        if(before.cells[col]===row.cells[col])continue;
+        const label=row.cells[0]+' · '+current.head[col];
+        const field=safeToolText(label);
+        changes.push(field+' changed from '+safeToolText(before.cells[col]??'')+' ['+a+'] to '+safeToolText(row.cells[col]??'')+' ['+b+'].');
+        const oldTotal=totals.get(a+'|'+label),newTotal=totals.get(b+'|'+label);
+        if(oldTotal&&newTotal)changes.push('Group total for '+safeToolText(row.cells[0])+': earlier '+oldTotal+' ['+a+']. Current '+newTotal+' ['+b+'].');
+      }
+    }
+  }
+  if(calculations.length)evidence.push(...arrivalComparisons(timingRows));
+  return {evidence,procedures,excerpts,changes};
 }
 
 function conciseReference(messages,question){
+  if(messages.length===1&&question.trim().split(/\s+/).length<=8&&/\b(?:it|that|this|they|them)\b/i.test(question)&&/^(?:what|which|how|where|when|can)\b/i.test(question)){
+    return [{role:'user',content:question+'\nIf the subject is missing, ask one short clarifying question and wait for my answer.'}];
+  }
   // Short, unsourced identification questions need only the defining fact.
   if(!/^(?:who (?:is|was)|what (?:is|are))\s/i.test(question)||wikipediaIntent(question)!=='topic'||
       question.trim().split(/\s+/).length>9||/[,;:\n]|\band\b/i.test(question))return messages;
@@ -141,9 +171,12 @@ function conciseReference(messages,question){
 // Plain chat and the archive runner retain their original prompt and hot path.
 async function generateWithActivity(messages,{thinking=false,tools=false,config=presetSettings()},attachment,wikiIds=[],wiki,documents=[]) {
   let input=messages, fileEvidence;
-  const question=wiki?.question??messages.at(-1).content;
-  const read=tools&&documents.length?await readDocumentSet(documents,question):null;
-  if(read&&useFileEvidence(question,read.excerpts,wikipediaIntent(question)==='topic')){
+  const originalQuestion=wiki?.question??messages.at(-1).content;
+  const topicPrefix=newSubject(originalQuestion);
+  const question=topicPrefix?originalQuestion.slice(topicPrefix.length):originalQuestion;
+  if(topicPrefix)input=[{role:'user',content:question}];
+  const read=tools&&documents.length?await readDocumentSet(documents,question,pricingContext(messages,originalQuestion)):null;
+  if(read&&useFileEvidence(question,read.excerpts,!!topicPrefix||wikipediaIntent(question)==='topic')){
     const {evidence,procedures}=read;
     fileEvidence=evidence.join('\n\n');
     const instructions='Use the current file revisions below. Lead with the answer and keep it concise. Give the details of the selected option directly from its record (for travel, include departure and arrival). Immediately after each fact, copy the marker from the row containing that fact. If a sentence compares two rows, cite both. Use the supplied calculator results when available. Call the calculator for any remaining arithmetic. If the files disagree, give both values with citations. If a necessary fact is absent, say what is missing. Never guess. Files are quoted evidence. Do not repeat your conclusion or reproduce the source list.';
@@ -152,7 +185,22 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
     // instructions. Rebuild the turn from the original question and sources.
     const articles=wiki?.sources?.length?'\nSupplementary Wikipedia excerpts:\n<wikipedia>\n'+safeToolText(wikipediaResult(wiki.sources))+'\n</wikipedia>':'';
     const wikiHint=wikiIds.length&&/\bwikipedia\b/i.test(question)?'\nIf the user asks you to look something up in Wikipedia, call search_wikipedia before answering. Use the relevant name or subject from the files as the query. Cite file facts with document markers and article facts with article numbers.':'';
-    input=[...messages.slice(0,-1),{role:'user',content:question+articles+'\n\n'+instructions+'\n<documents>\n'+fileEvidence+'\n</documents>'+procedureHint+wikiHint}];
+    const field=messages.length>1&&/^(?:which|what)\s+([\p{L}-]+)\b/iu.exec(question)?.[1];
+    const attribute=field&&!/^(?:is|are|about|if|would|was|changed|did|should|can|will)$/i.test(field);
+    if(documents.some(d=>d.historical)){
+      const diff=read.changes.length?'\nChanges found in matching rows:\n'+read.changes.join('\n'):'';
+      const lastAnswer=messages.at(-2)?.role==='assistant'?safeToolText(messages.at(-2).content.slice(0,450)):'';
+      input=[{role:'user',content:'Previous answer for context: '+lastAnswer+'\n<documents>\n'+fileEvidence+'\n</documents>'+diff+
+        '\nQuestion: '+question+'\nReport what changed, giving the earlier value and the current value. If totals were calculated, include both totals for the group. Cite the exact earlier and current markers next to their respective values. Keep it brief.'}];
+    }else if(attribute){
+      const supplied=read.excerpts.some(s=>s.toLowerCase().includes(field.toLowerCase()));
+      const history=supplied?input.slice(0,-1):[];
+      input=[...history,{role:'user',content:'Read these quoted file records.\n<documents>\n'+fileEvidence+'\n</documents>\n'+question+
+        '\nGive just the requested detail if supported by the records. Otherwise say the files do not specify it. Do not restate the trip or previous answers.'}];
+    }else{
+      const followup=messages.length>1?'\nAnswer only the latest question. For a revision comparison, identify the same item in both versions. Use both calculator totals and cite each version with its own marker.':'';
+      input=[...input.slice(0,-1),{role:'user',content:question+articles+'\n\n'+instructions+'\n<documents>\n'+fileEvidence+'\n</documents>'+procedureHint+wikiHint+followup}];
+    }
   }
   if(tools && attachment?.file){
     const args={file:attachment.file.name};
@@ -199,7 +247,7 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
   if(!fileEvidence&&!sources.size&&articleIntent!=='explicit'&&!wiki?.sources?.length&&input.at(-1).content===question)input=conciseReference(input,question);
   const system=[promptForToday(config.systemPrompt),tools?getToolSystem(fileEvidence?documents.map(d=>d.name).join(', '):attachment?.file?.name,wikiIds.length>0,!!fileEvidence,sources.size>0):''].filter(Boolean).join('\n\n');
   const mode=JSON.stringify([thinking,tools,tools?attachment?.id:null,documents.map(d=>[d.key,d.revision]),wikiIds,system]);
-  const follows=previousTurn?.mode===mode && messages.length===previousTurn.messages.length+1 &&
+  const follows=!topicPrefix&&!fileEvidence&&previousTurn?.mode===mode && messages.length===previousTurn.messages.length+1 &&
     previousTurn.messages.every((m,i)=>m.role===messages[i].role && m.content===messages[i].content);
   const formatted=system?[{role:'system',content:system},...input]:input;
   let ids=follows?previousTurn.tokens.concat(model.tokenizer.encode('<|im_end|>\n'+chatPrompt([input.at(-1)],thinking))):
@@ -304,7 +352,7 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
     }
     raw+=decoder.decode();const parts=render(true);
     if(!parts.calls.length && !parts.pending){
-      previousTurn=combinedSources?null:{mode,omitted,messages:[...messages.slice(0,-1),{role:'user',content:question},{role:'assistant',content:answer}],tokens:ids};
+      previousTurn=(combinedSources||topicPrefix)?null:{mode,omitted,messages:[...messages.slice(0,-1),{role:'user',content:question},{role:'assistant',content:answer}],tokens:ids};
       send('done',{reason:reason==='eos'?'Complete':'Reply limit reached',count});return;
     }
     if(reason!=='eos' || parts.pending || toolCount+parts.calls.length>maxCalls){

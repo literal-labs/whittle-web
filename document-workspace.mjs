@@ -1,10 +1,11 @@
+import {fileQuestions} from './file-questions.mjs';
 import {prepareDocument,drawPdfPage} from './documents.mjs';
-import {documentVersion,locationLabel,recordIndex,recordAt,trainFiles,trainQuestion} from './document-sources.mjs';
+import {documentVersion,locationLabel,recordIndex,recordAt,comparesRevisions,trainFiles,trainQuestion} from './document-sources.mjs';
 const el=id=>document.getElementById(id);
 const element=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};
 const chunk=48;
 export function installDocuments({ready,enableTools,changed}){
-  const docs=new Map(),positions=new WeakMap();
+  const docs=new Map(),priorVersions=new Map(),positions=new WeakMap();
   const reader=el('source-reader'),pages=el('reader-pages');
   let opener=null,chipSignature='',serial=0,shown=null,page=0,editing=false,dirty=false,replaceKey=null,highlight=null,quoted=null,sampleKeys=[],epoch=0,loading=false,importJob=null;
   const sourceEditing=new URLSearchParams(location.search).get('documentEditor')==='1';
@@ -22,7 +23,26 @@ export function installDocuments({ready,enableTools,changed}){
     editRequest++;editor?.destroy();editor=null;editing=false;dirty=false;
   }
   function error(text=''){el('attachment-error').textContent=text;el('attachment-error').hidden=!text;}
+  let suggested=[];
+  const choices=el('file-questions'),prompt=el('prompt');
+  function showQuestions(){
+    choices.hidden=!suggested.length||!ready()||!el('local-tools').checked||!!prompt.value.trim();
+  }
+  function suggest(documents){
+    suggested=fileQuestions(documents);
+    choices.replaceChildren(...suggested.map(question=>{
+      const button=element('button',question);button.type='button';button.className='quiet';
+      button.onclick=()=>{
+        if(!ready()||prompt.value.trim()||!el('local-tools').checked)return;
+        prompt.value=question;prompt.dispatchEvent(new Event('input'));el('chat-form').requestSubmit();
+      };
+      return button;
+    }));
+    showQuestions();
+  }
+  prompt.addEventListener('input',showQuestions);
   function sync(){
+    showQuestions();
     const chips=el('source-chips'),signature=Array.from(docs.values(),d=>d.key+'/'+d.revision).join(',');
     if(chipSignature!==signature){
       chipSignature=signature;chips.replaceChildren();
@@ -56,7 +76,7 @@ export function installDocuments({ready,enableTools,changed}){
       empty.querySelector('.examples').hidden=!!docs.size;
       const hint=empty.querySelector('#file-prompt-hint');
       hint.hidden=!docs.size;
-      hint.textContent=el('prompt').value===trainQuestion?'Send the suggested question or write your own.':'Write your question below.';
+      hint.textContent=el('prompt').value===trainQuestion?'Send the suggested question or write your own.':suggested.length?'Choose a question below or write your own.':'Write your question below.';
     }
   }
   function remember(){if(shown&&reader.open)positions.set(shown,{page,scroll:pages.scrollTop,pdf:el('pdf-view').hidden?null:pdfNumber,pdfTop:el('pdf-view').scrollTop});}
@@ -194,14 +214,14 @@ export function installDocuments({ready,enableTools,changed}){
       const text=dirty?editor.value():shown.text;
       if(new Blob([text]).size>4*1024*1024)throw Error('Keep the edited copy under 4 MiB.');
       const next=text===shown.text?shown:documentVersion(shown.name,text,shown.key,shown.revision+1);
-      dirty=false;docs.set(next.key,next);
+      dirty=false;if(next!==shown)priorVersions.set(shown.key,shown);docs.set(next.key,next);suggest([next]);
       end();sync();el('document-hint').textContent=next.name+' saved · revision '+next.revision;
       el('source-chips').querySelector('[data-key='+next.key+']')?.focus();
     }catch(e){el('reader-error').textContent=e.message;}
   };
   el('reader-remove').onclick=()=>{
     if(!ready()||docs.get(shown.key)!==shown)return;
-    docs.delete(shown.key);
+    priorVersions.delete(shown.key);docs.delete(shown.key);suggest([...docs.values()]);
     end();sync();el('attach-open').focus();
   };
   function choose(key){replaceKey=key;el('document-file').multiple=key===null;el('document-file').value='';el('document-file').click();}
@@ -229,8 +249,9 @@ export function installDocuments({ready,enableTools,changed}){
         prepared.push(doc);
       }
       if(ticket!==epoch)return;
+      if(key)priorVersions.set(key,docs.get(key));
       for(const doc of prepared)docs.set(doc.key,doc);
-      enableTools();if(key){sync();open(prepared[0],null,el('source-chips').querySelector('[data-key='+key+']'));}
+      suggest(prepared);enableTools();if(key){sync();open(prepared[0],null,el('source-chips').querySelector('[data-key='+key+']'));}
     }catch(e){if(ticket===epoch){if(reader.open)end();error(e.message);}}
     finally{if(ticket===epoch){importJob=null;loading=false;changed(false);sync();}}
   };
@@ -260,9 +281,14 @@ export function installDocuments({ready,enableTools,changed}){
     el('submit').focus({preventScroll:true});
   }
   document.addEventListener('click',event=>{if(event.target.closest('[data-challenge]'))startChallenge();});
-  function snapshot(){
+  function snapshot(question){
     const versions=new Map(docs),payload=[];
     for(const {key,name,revision,file} of versions.values())payload.push({key,name,revision,file,passages:[]});
+    if(comparesRevisions(question))for(const [key,old] of priorVersions){
+      const alias=key+'V'+old.revision;
+      versions.set(alias,old);
+      payload.push({key:alias,name:old.name,revision:old.revision,file:old.file,historical:true,currentKey:key,passages:[]});
+    }
     return {payload,versions,allowed:new Map(),excerpts:new Map()};
   }
   function received(snapshot,key,passages){
@@ -278,7 +304,8 @@ export function installDocuments({ready,enableTools,changed}){
   }
   function citation(doc,number,last=number,excerpt=null){
     const record=recordAt(doc,number);if(!record)return null;
-    const button=element('button',doc.name+' · '+locationLabel(doc,record)+(last===number?'':'–'+last));button.type='button';button.className='doc-citation';
+    const version=docs.get(doc.key)===doc?'':' · earlier v'+doc.revision;
+    const button=element('button',doc.name+version+' · '+locationLabel(doc,record)+(last===number?'':'–'+last));button.type='button';button.className='doc-citation';
     button.title='Open '+doc.name+' · revision '+doc.revision;button.onclick=event=>open(doc,number,event.currentTarget,last,excerpt);return button;
   }
   function linkQuotedLines(answer,snapshot){
@@ -317,9 +344,9 @@ export function installDocuments({ready,enableTools,changed}){
     });
     return details;
   }
-  return {sync,snapshot,received,citation,linkQuotedLines,evidenceList,addSample,startChallenge,open,get size(){return docs.size;},
+  return {sync,snapshot,dismissQuestions(){suggest([]);},received,citation,linkQuotedLines,evidenceList,addSample,startChallenge,open,get size(){return docs.size;},
     clear(){
-      epoch++;importJob?.abort();importJob=null;loading=false;docs.clear();serial=0;sampleKeys=[];end();
+      epoch++;importJob?.abort();importJob=null;loading=false;docs.clear();priorVersions.clear();suggest([]);serial=0;sampleKeys=[];end();
       shown=null;highlight=quoted=null;opener=null;closeEditor();resetPdf();pages.replaceChildren();
       el('reader-title').textContent='';el('reader-meta').textContent='';el('reader-fields').replaceChildren();
       const canvas=el('pdf-view').querySelector('canvas');canvas.width=canvas.height=0;error();sync();

@@ -132,6 +132,48 @@ export const trainFiles=[
 // A per-person or per-unit column and an explicit quantity give the browser
 // enough information to run exact multiplication for each candidate row. The
 // model still selects the relevant option from the other documents.
+export const comparesRevisions=text=>/\b(?:chang(?:ed|es)|revis(?:ed|ion)|replac(?:ed|ement)|difference|previous (?:version|price)|before and after)\b/i.test(text);
+export const newSubject=text=>/^\s*(?:new (?:topic|question)|unrelated(?: question)?|separate question|switching (?:topics|gears)|change of subject)\s*[:.,!?—–-]\s*/i.exec(text)?.[0]??'';
+
+// Carry quantities only through a pricing conversation and only from user input.
+export function pricingContext(messages,question){
+  if(messages.length<2||newSubject(question))return question;
+  const prior=[];
+  for(const m of messages.slice(0,-1).reverse()){
+    if(m.role!=='user')continue;
+    if(newSubject(m.content)||prior.length===4)break;
+    prior.push(m.content);
+  }
+  const pricing=/\b(?:cost|total|price|fare|pay|budget)\b|how much/i;
+  if(!prior.some(q=>pricing.test(q)))return question;
+  const quantity=/\b(\d{1,5}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:of us|people|passengers?|tickets?|adults?|guests?)\b/i;
+  const n=quantity.exec(question)?.[1];
+  if(n&&!pricing.test(question))return 'Total cost for '+n+' people';
+  if(!n&&comparesRevisions(question)){
+    const earlier=prior.map(q=>quantity.exec(q)?.[1]).find(Boolean);
+    if(earlier)return 'Total cost for '+earlier+' people';
+  }
+  return question;
+}
+// Compare explicitly stated same-day clock times. Leave ambiguous timetables
+// (multiple deadlines, dates, zones or overnight arrivals) to the user.
+export function arrivalComparisons(passages){
+  if(passages.some(p=>/\b(?:overnight|next day|tomorrow|midnight|UTC|GMT|BST|EST|PST|am|pm|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b|\d{4}-\d\d-\d\d/i.test(p.excerpt)))return [];
+  const deadlines=[],arrivals=[];
+  const minutes=(h,m)=>Number(h)*60+Number(m);
+  for(const p of passages){
+    const deadline=/\b(?:reach|arrive|get to)\b[^.!?\n]{0,60}?\b(by|before)\s+([01]?\d|2[0-3]):([0-5]\d)\b/i.exec(p.excerpt);
+    if(deadline)deadlines.push({time:minutes(deadline[2],deadline[3]),label:deadline[2]+':'+deadline[3],marker:p.marker});
+    const pair=/\b(?:depart(?:s|ure)?|leaves)\s*(?:at\s*)?([01]?\d|2[0-3]):([0-5]\d).*?\barriv(?:es|al)\s*(?:at\s*)?([01]?\d|2[0-3]):([0-5]\d)/i.exec(p.excerpt);
+    if(pair){
+      const time=minutes(pair[3],pair[4]);if(time<minutes(pair[1],pair[2]))return [];
+      arrivals.push({time,label:pair[3]+':'+pair[4],marker:p.marker});
+    }
+  }
+  if(deadlines.length!==1)return [];
+  const d=deadlines[0];
+  return arrivals.map(a=>'Deadline '+d.label+' '+d.marker+'. Arrival '+a.label+' is '+(a.time===d.time?'at the deadline':Math.abs(a.time-d.time)+' minutes '+(a.time<d.time?'early':'late'))+' '+a.marker+'.');
+}
 export function tableCalculations(doc,passages,question){
   const quantities=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
   if(!/\b(?:cost|total|price|fare|pay|spend|charge|budget|amount)\b|how much/i.test(question))return [];

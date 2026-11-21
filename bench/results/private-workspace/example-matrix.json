@@ -1,5 +1,5 @@
 {
-  "shellRevision": "cca081c6b0f23e9b57acfa54",
+  "shellRevision": "e828f16aa6a5ebd7005d1d88",
   "checks": {
     "liveStarters": [
       {
@@ -196,6 +196,318 @@
       }
     ],
     "emptyLibrary": "Both editions offered for download",
+    "fileJourney": [
+      {
+        "file": "Bill.txt",
+        "question": "How much is due on this invoice?",
+        "answer": "The invoice amount due is £76.40.Bill.txt · Line 2",
+        "cited": [
+          "2Amount due: £76.40"
+        ],
+        "status": "Complete · 18 tokens"
+      },
+      {
+        "file": "Bill.txt",
+        "question": "When is payment due?",
+        "answer": "Payment due: 18 October Bill.txt · Line 3",
+        "cited": [
+          "3Payment due: 18 October"
+        ],
+        "status": "Complete · 13 tokens"
+      },
+      {
+        "file": "Afternoon.csv",
+        "question": "When does Oriel depart?",
+        "answer": "Oriel departs at 14:08 and arrives at 15:26. Afternoon.csv · Row 2",
+        "cited": [
+          "2Oriel14:0815:26"
+        ],
+        "status": "Complete · 27 tokens"
+      },
+      {
+        "file": "Afternoon.csv",
+        "question": "When does Oriel arrive?",
+        "answer": "Oriel arrives at 15:26.Afternoon.csv · Row 2",
+        "cited": [
+          "2Oriel14:0815:26"
+        ],
+        "status": "Complete · 17 tokens"
+      },
+      {
+        "file": "Handover.md",
+        "question": "What will Lina do?",
+        "answer": "Lina will send the access cards by Friday. Handover.md · Line 2",
+        "cited": [
+          "2Lina will send the access cards by Friday."
+        ],
+        "status": "Complete · 16 tokens"
+      },
+      {
+        "file": "Handover.md",
+        "question": "What deadline is given in Handover.md?",
+        "answer": "The deadline given in Handover.md is Friday.Handover.md · Line 2 Line 2: Lina will send the access cards by Friday.",
+        "cited": [
+          "2Lina will send the access cards by Friday."
+        ],
+        "status": "Complete · 30 tokens"
+      }
+    ],
+    "suggestionLayout": [
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 44,
+        "visible": true,
+        "focus": true
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "height": 44,
+        "visible": true,
+        "focus": true
+      }
+    ],
+    "conversations": {
+      "variation": 0,
+      "turns": [
+        {
+          "question": "Which departure gets us there in tiem, and what is the fare for two adults?",
+          "answer": "Based on the provided documents, the Sorrel departure gets us there on time.Departure: Sorrel departs at 09:10 and arrives at 10:40 Departures.txt · Line 2.\nFare for two adults: £34 total (17 per person) Tickets.csv · Row 2.Linden arrives at 11:15, which is 15 minutes late Departures.txt · Line 3.",
+          "calls": [
+            "File read · Departures.txt · revision 1 · complete text · Automatic",
+            "File read · Tickets.csv · revision 1 · complete text · Automatic",
+            "Calculator · 17 * 2 = 34 · Automatic",
+            "Calculator · 9 * 2 = 18 · Automatic"
+          ],
+          "citations": [
+            {
+              "label": "Departures.txt · Line 2",
+              "text": "2Sorrel departs at 09:10 and arrives at 10:40."
+            },
+            {
+              "label": "Tickets.csv · Row 2",
+              "text": "2Sorrel17"
+            },
+            {
+              "label": "Departures.txt · Line 3",
+              "text": "3Linden departs at 10:25 and arrives at 11:15."
+            }
+          ]
+        },
+        {
+          "question": "What about four of us?",
+          "answer": "For four people, the Sorrel departure gets us there on time (20 minutes early).Fare for four: £68 total (17 per person) Tickets.csv · Row 2.Linden arrives 15 minutes late Departures.txt · Line 3.Fare for four (Linden): £36 total (9 per person) Tickets.csv · Row 3.Total cost comparison: Sorrel (£68) is more expensive than Linden (£36) Tickets.csv · Row 2 Tickets.csv · Row 3.",
+          "calls": [
+            "File read · Departures.txt · revision 1 · complete text · Automatic",
+            "File read · Tickets.csv · revision 1 · complete text · Automatic",
+            "Calculator · 17 * 4 = 68 · Automatic",
+            "Calculator · 9 * 4 = 36 · Automatic"
+          ],
+          "citations": [
+            {
+              "label": "Tickets.csv · Row 2",
+              "text": "2Sorrel17"
+            },
+            {
+              "label": "Departures.txt · Line 3",
+              "text": "3Linden departs at 10:25 and arrives at 11:15."
+            },
+            {
+              "label": "Tickets.csv · Row 3",
+              "text": "3Linden9"
+            }
+          ]
+        },
+        {
+          "question": "What changed for our group?",
+          "answer": "The Sorrel fare changed from £17 per person to £21 per person Tickets.csv · earlier v1 · Row 2 Tickets.csv · Row 2.Earlier total: £68 (17 × 4) Tickets.csv · earlier v1 · Row 2\nCurrent total: £84 (21 × 4) Tickets.csv · Row 2The Linden fare remained unchanged at £9 per person Tickets.csv · earlier v1 · Row 3 Tickets.csv · Row 3.",
+          "calls": [
+            "File read · Departures.txt · revision 1 · complete text · Automatic",
+            "File read · Tickets.csv · revision 2 · complete text · Automatic",
+            "File read · Earlier copy of Tickets.csv · revision 1 · complete text · Automatic",
+            "Calculator · 21 * 4 = 84 · Automatic",
+            "Calculator · 9 * 4 = 36 · Automatic",
+            "Calculator · 17 * 4 = 68 · Automatic",
+            "Calculator · 9 * 4 = 36 · Automatic"
+          ],
+          "citations": [
+            {
+              "label": "Tickets.csv · earlier v1 · Row 2",
+              "text": "2Sorrel17"
+            },
+            {
+              "label": "Tickets.csv · Row 2",
+              "text": "2Sorrel21"
+            },
+            {
+              "label": "Tickets.csv · earlier v1 · Row 3",
+              "text": "3Linden9"
+            },
+            {
+              "label": "Tickets.csv · Row 3",
+              "text": "3Linden9"
+            }
+          ]
+        },
+        {
+          "question": "Which platform should we wait on?",
+          "answer": "The files do not specify which platform to wait on. The provided records contain departure times, arrival times, and fare information for services named \"Sorrel\" and \"Linden,\" but there is no mention of a waiting platform or platform name.",
+          "calls": [
+            "File read · Departures.txt · revision 1 · complete text · Automatic",
+            "File read · Tickets.csv · revision 2 · complete text · Automatic"
+          ],
+          "citations": []
+        },
+        {
+          "question": "Separate question: what is 23 plus 19?",
+          "answer": "23 plus 19 equals 42.",
+          "calls": [
+            "File read · Departures.txt · revision 1 · complete text · Automatic",
+            "File read · Tickets.csv · revision 2 · complete text · Automatic"
+          ],
+          "citations": []
+        },
+        {
+          "question": "How much will it be?",
+          "answer": "I need to know what you're asking about. Could you please specify what you'd like to calculate or find out?",
+          "calls": [],
+          "citations": []
+        },
+        {
+          "question": "I meant the hall rental. It is £11 per hour for 3 hours.",
+          "answer": "The hall rental will be £33.Calculation: £11 per hour × 3 hours = £33.",
+          "calls": [],
+          "citations": []
+        }
+      ],
+      "failures": []
+    },
+    "alternateConversation": {
+      "variation": 1,
+      "turns": [
+        {
+          "question": "Which service makes the deadline, and how much for two passengers?",
+          "answer": "The service that meets the deadline is Bracken, arriving at 10:40 (20 minutes early) Departures.txt · Line 2. For two passengers, the cost is £26 Tickets.csv · Row 2.The service Linden arrives at 11:15 (15 minutes late) Departures.txt · Line 3, costing £18 for two passengers Tickets.csv · Row 3.",
+          "calls": [
+            "File read · Departures.txt · revision 1 · complete text · Automatic",
+            "File read · Tickets.csv · revision 1 · complete text · Automatic",
+            "Calculator · 13 * 2 = 26 · Automatic",
+            "Calculator · 9 * 2 = 18 · Automatic"
+          ],
+          "citations": [
+            {
+              "label": "Departures.txt · Line 2",
+              "text": "2Bracken departs at 09:10 and arrives at 10:40."
+            },
+            {
+              "label": "Tickets.csv · Row 2",
+              "text": "2Bracken13"
+            },
+            {
+              "label": "Departures.txt · Line 3",
+              "text": "3Linden departs at 10:25 and arrives at 11:15."
+            },
+            {
+              "label": "Tickets.csv · Row 3",
+              "text": "3Linden9"
+            }
+          ]
+        },
+        {
+          "question": "And if five of us went?",
+          "answer": "For five passengers, Bracken costs £65 (13 * 5) Tickets.csv · Row 2 and arrives at 10:40 (20 minutes early) Departures.txt · Line 2. Linden costs £45 (9 * 5) Tickets.csv · Row 3 and arrives at 11:15 (15 minutes late) Departures.txt · Line 3.Bracken is the only service that meets the 11:00 deadline.",
+          "calls": [
+            "File read · Departures.txt · revision 1 · complete text · Automatic",
+            "File read · Tickets.csv · revision 1 · complete text · Automatic",
+            "Calculator · 13 * 5 = 65 · Automatic",
+            "Calculator · 9 * 5 = 45 · Automatic"
+          ],
+          "citations": [
+            {
+              "label": "Tickets.csv · Row 2",
+              "text": "2Bracken13"
+            },
+            {
+              "label": "Departures.txt · Line 2",
+              "text": "2Bracken departs at 09:10 and arrives at 10:40."
+            },
+            {
+              "label": "Tickets.csv · Row 3",
+              "text": "3Linden9"
+            },
+            {
+              "label": "Departures.txt · Line 3",
+              "text": "3Linden departs at 10:25 and arrives at 11:15."
+            }
+          ]
+        },
+        {
+          "question": "I replaced the prices. What changed for our group?",
+          "answer": "The group total for Bracken changed from £65 (earlier value: 13 * 5 Tickets.csv · earlier v1 · Row 2) to £80 (current value: 16 * 5 Tickets.csv · Row 2). The group total for Linden remained unchanged at £45 (9 * 5 Tickets.csv · Row 3 and Tickets.csv · earlier v1 · Row 3).",
+          "calls": [
+            "File read · Departures.txt · revision 1 · complete text · Automatic",
+            "File read · Tickets.csv · revision 2 · complete text · Automatic",
+            "File read · Earlier copy of Tickets.csv · revision 1 · complete text · Automatic",
+            "Calculator · 16 * 5 = 80 · Automatic",
+            "Calculator · 9 * 5 = 45 · Automatic",
+            "Calculator · 13 * 5 = 65 · Automatic",
+            "Calculator · 9 * 5 = 45 · Automatic"
+          ],
+          "citations": [
+            {
+              "label": "Tickets.csv · earlier v1 · Row 2",
+              "text": "2Bracken13"
+            },
+            {
+              "label": "Tickets.csv · Row 2",
+              "text": "2Bracken16"
+            },
+            {
+              "label": "Tickets.csv · Row 3",
+              "text": "3Linden9"
+            },
+            {
+              "label": "Tickets.csv · earlier v1 · Row 3",
+              "text": "3Linden9"
+            }
+          ]
+        },
+        {
+          "question": "What carriage is printed on our tickets?",
+          "answer": "Based on the provided documents, the carriage information is not specified in the records. The Departures.txt file shows arrival/departure times for Bracken and Linden, and the Tickets.csv file shows fare prices for each passenger, but neither document contains information about which carriage each passenger is assigned to.The files do not specify which carriage is printed on the tickets.",
+          "calls": [
+            "File read · Departures.txt · revision 1 · complete text · Automatic",
+            "File read · Tickets.csv · revision 2 · complete text · Automatic"
+          ],
+          "citations": []
+        },
+        {
+          "question": "Switching topics: what is 34 plus 29?",
+          "answer": "34 plus 29 equals 63.",
+          "calls": [
+            "File read · Departures.txt · revision 1 · complete text · Automatic",
+            "File read · Tickets.csv · revision 2 · complete text · Automatic"
+          ],
+          "citations": []
+        },
+        {
+          "question": "How much will it be?",
+          "answer": "I need to know what you're asking about. Could you please specify what you'd like to calculate or find out?",
+          "calls": [],
+          "citations": []
+        },
+        {
+          "question": "The room costs £12 per hour and we need it for 3 hours.",
+          "answer": "The room costs £36 total for 3 hours at £12 per hour.",
+          "calls": [
+            "Calculator · 12 * 3 = 36 · Model requested"
+          ],
+          "citations": []
+        }
+      ],
+      "failures": []
+    },
     "buttons": [
       {
         "example": "think",
@@ -1006,7 +1318,7 @@
         "thinking": false,
         "files": false,
         "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
-        "status": "Complete · 22 tokens · 40.0 tok/s",
+        "status": "Complete · 22 tokens · 38.9 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -1048,7 +1360,7 @@
         "thinking": false,
         "files": false,
         "answer": "I don't have access to your location, meeting details, or current travel options, so I can't determine which train will get you there or the cost for three people.To help you, please provide:Your starting locationYour destinationYour meeting timeYour travel dateOnce I have this information, I can help you find the best train option and estimate the cost for three passengers.",
-        "status": "Complete · 90 tokens · 45.7 tok/s",
+        "status": "Complete · 90 tokens · 48.9 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -1066,7 +1378,7 @@
         "thinking": false,
         "files": false,
         "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
-        "status": "Complete · 45 tokens · 44.2 tok/s",
+        "status": "Complete · 45 tokens · 42.6 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -1084,7 +1396,7 @@
         "thinking": false,
         "files": false,
         "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
-        "status": "Complete · 25 tokens · 41.8 tok/s",
+        "status": "Complete · 25 tokens · 40.6 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -1102,7 +1414,7 @@
         "thinking": false,
         "files": true,
         "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
-        "status": "Complete · 22 tokens · 37.4 tok/s",
+        "status": "Complete · 22 tokens · 40.0 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -1144,7 +1456,7 @@
         "thinking": false,
         "files": true,
         "answer": "I don't have access to your location, meeting details, or current travel options, so I can't determine which train will get you there or the cost for three people.To help you, please provide:Your starting locationYour destinationYour meeting timeYour travel dateOnce I have this information, I can help you find the best train option and estimate the cost for three passengers.",
-        "status": "Complete · 90 tokens · 47.9 tok/s",
+        "status": "Complete · 90 tokens · 48.5 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -1162,7 +1474,7 @@
         "thinking": false,
         "files": true,
         "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
-        "status": "Complete · 45 tokens · 44.9 tok/s",
+        "status": "Complete · 45 tokens · 40.7 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -1180,7 +1492,7 @@
         "thinking": false,
         "files": true,
         "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
-        "status": "Complete · 25 tokens · 39.8 tok/s",
+        "status": "Complete · 25 tokens · 42.0 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -1970,7 +2282,7 @@
         "thinking": false,
         "files": false,
         "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
-        "status": "Complete · 22 tokens · 33.6 tok/s",
+        "status": "Complete · 22 tokens · 21.1 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -2012,7 +2324,7 @@
         "thinking": false,
         "files": false,
         "answer": "I don't have access to your location, meeting details, or current travel options, so I can't determine which train will get you there or the cost for three people.To help you, please provide:Your starting locationYour destinationYour meeting timeYour travel dateOnce I have this information, I can help you find the best train option and estimate the cost for three passengers.",
-        "status": "Complete · 90 tokens · 49.8 tok/s",
+        "status": "Complete · 90 tokens · 51.9 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -2030,7 +2342,7 @@
         "thinking": false,
         "files": false,
         "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
-        "status": "Complete · 45 tokens · 46.4 tok/s",
+        "status": "Complete · 45 tokens · 45.8 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -2048,7 +2360,7 @@
         "thinking": false,
         "files": false,
         "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
-        "status": "Complete · 25 tokens · 40.4 tok/s",
+        "status": "Complete · 25 tokens · 47.4 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -2066,7 +2378,7 @@
         "thinking": false,
         "files": true,
         "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
-        "status": "Complete · 22 tokens · 41.4 tok/s",
+        "status": "Complete · 22 tokens · 40.7 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -2108,7 +2420,7 @@
         "thinking": false,
         "files": true,
         "answer": "I don't have access to your location, meeting details, or current travel options, so I can't determine which train will get you there or the cost for three people.To help you, please provide:Your starting locationYour destinationYour meeting timeYour travel dateOnce I have this information, I can help you find the best train option and estimate the cost for three passengers.",
-        "status": "Complete · 90 tokens · 48.4 tok/s",
+        "status": "Complete · 90 tokens · 51.2 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -2126,7 +2438,7 @@
         "thinking": false,
         "files": true,
         "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
-        "status": "Complete · 45 tokens · 45.1 tok/s",
+        "status": "Complete · 45 tokens · 46.6 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -2144,7 +2456,7 @@
         "thinking": false,
         "files": true,
         "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
-        "status": "Complete · 25 tokens · 46.7 tok/s",
+        "status": "Complete · 25 tokens · 46.6 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -2854,7 +3166,7 @@
         "thinking": false,
         "files": false,
         "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
-        "status": "Complete · 22 tokens · 37.1 tok/s",
+        "status": "Complete · 22 tokens · 34.2 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -2896,7 +3208,7 @@
         "thinking": false,
         "files": false,
         "answer": "I don't have access to your location, meeting details, or current travel options, so I can't determine which train will get you there or the cost for three people.To help you, please provide:Your starting locationYour destinationYour meeting timeYour travel dateOnce I have this information, I can help you find the best train option and estimate the cost for three passengers.",
-        "status": "Complete · 90 tokens · 49.3 tok/s",
+        "status": "Complete · 90 tokens · 49.8 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -2914,7 +3226,7 @@
         "thinking": false,
         "files": false,
         "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
-        "status": "Complete · 45 tokens · 44.7 tok/s",
+        "status": "Complete · 45 tokens · 47.7 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -2932,7 +3244,7 @@
         "thinking": false,
         "files": false,
         "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
-        "status": "Complete · 25 tokens · 43.5 tok/s",
+        "status": "Complete · 25 tokens · 40.1 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -2950,7 +3262,7 @@
         "thinking": false,
         "files": true,
         "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
-        "status": "Complete · 22 tokens · 38.1 tok/s",
+        "status": "Complete · 22 tokens · 39.1 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -2992,7 +3304,7 @@
         "thinking": false,
         "files": true,
         "answer": "I don't have access to your location, meeting details, or current travel options, so I can't determine which train will get you there or the cost for three people.To help you, please provide:Your starting locationYour destinationYour meeting timeYour travel dateOnce I have this information, I can help you find the best train option and estimate the cost for three passengers.",
-        "status": "Complete · 90 tokens · 50.7 tok/s",
+        "status": "Complete · 90 tokens · 49.9 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -3010,7 +3322,7 @@
         "thinking": false,
         "files": true,
         "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
-        "status": "Complete · 45 tokens · 44.8 tok/s",
+        "status": "Complete · 45 tokens · 46.3 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -3028,7 +3340,7 @@
         "thinking": false,
         "files": true,
         "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
-        "status": "Complete · 25 tokens · 45.8 tok/s",
+        "status": "Complete · 25 tokens · 44.8 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -3818,7 +4130,7 @@
         "thinking": false,
         "files": false,
         "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
-        "status": "Complete · 22 tokens · 37.2 tok/s",
+        "status": "Complete · 22 tokens · 37.5 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -3860,7 +4172,7 @@
         "thinking": false,
         "files": false,
         "answer": "I don't have access to your location, meeting details, or current travel options, so I can't determine which train will get you there or the cost for three people.To help you, please provide:Your starting locationYour destinationYour meeting timeYour travel dateOnce I have this information, I can help you find the best train option and estimate the cost for three passengers.",
-        "status": "Complete · 90 tokens · 49.2 tok/s",
+        "status": "Complete · 90 tokens · 52.2 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -3878,7 +4190,7 @@
         "thinking": false,
         "files": false,
         "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
-        "status": "Complete · 45 tokens · 47.0 tok/s",
+        "status": "Complete · 45 tokens · 47.2 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -3896,7 +4208,7 @@
         "thinking": false,
         "files": false,
         "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
-        "status": "Complete · 25 tokens · 48.2 tok/s",
+        "status": "Complete · 25 tokens · 46.7 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -3914,7 +4226,7 @@
         "thinking": false,
         "files": true,
         "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
-        "status": "Complete · 22 tokens · 36.9 tok/s",
+        "status": "Complete · 22 tokens · 43.5 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -3956,7 +4268,7 @@
         "thinking": false,
         "files": true,
         "answer": "I don't have access to your location, meeting details, or current travel options, so I can't determine which train will get you there or the cost for three people.To help you, please provide:Your starting locationYour destinationYour meeting timeYour travel dateOnce I have this information, I can help you find the best train option and estimate the cost for three passengers.",
-        "status": "Complete · 90 tokens · 49.2 tok/s",
+        "status": "Complete · 90 tokens · 51.1 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -3974,7 +4286,7 @@
         "thinking": false,
         "files": true,
         "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
-        "status": "Complete · 45 tokens · 46.9 tok/s",
+        "status": "Complete · 45 tokens · 44.3 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -3992,7 +4304,7 @@
         "thinking": false,
         "files": true,
         "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
-        "status": "Complete · 25 tokens · 45.8 tok/s",
+        "status": "Complete · 25 tokens · 44.5 tok/s",
         "delivered": {
           "tools": false,
           "thinking": false,
@@ -4822,11 +5134,12 @@
   "errors": [],
   "externalRequests": [],
   "unexpectedRequests": [],
-  "offlineRequests": 177,
+  "offlineRequests": 179,
   "runtime": "apple · resident-mtp-rms-kv-confidence",
   "originOffline": true,
   "browserOffline": true,
-  "cachedShell": "whittle-shell:/:cca081c6b0f23e9b57acfa54",
+  "cachedShell": "whittle-shell:/:e828f16aa6a5ebd7005d1d88",
   "browser": "Chrome/158.0.8127.36",
-  "modelSource": "Local checkpoint file"
+  "modelSource": "Local checkpoint file",
+  "gateDigest": "24186f1d5268c213c681bbbce141715a27391c1fbd666b84401024a745145d5b"
 }

@@ -10,6 +10,8 @@ import {parseArgs} from 'node:util';
 import {setTimeout as delay} from 'node:timers/promises';
 import {checkTrainJourney,checkDocumentCases,checkDocumentPreviews} from './check-private-chat.mjs';
 import {exampleQuestions,checkExample,checkStarterButtons} from './check-example-matrix.mjs';
+import {checkFileJourney} from './check-file-journey.mjs';
+import {checkConversations} from './check-conversations.mjs';
 import {trainFiles} from '../document-sources.mjs';
 import {files,revision} from '../offline-manifest.mjs';
 import {checkInteractiveChat} from './interactive-chat-check.mjs';
@@ -152,6 +154,39 @@ try{
       await ev("document.querySelector('[data-pack=physics] input').click();document.querySelector('#wiki-library [data-close]').click()");
     }
     await click('reset');
+  }
+  if(checks.has('file-journey')){
+    await run('fileJourney',checkFileJourney);
+    await click('reset');
+    await ev(`(() => {
+      const transfer=new DataTransfer();
+      transfer.items.add(new File(['Stationery invoice\\nTotal due: £42\\nPayment due: 16 April'],'Stationery.txt'));
+      const input=document.querySelector('#document-file');input.files=transfer.files;input.dispatchEvent(new Event('change'));
+    })()`);
+    await wait("!document.querySelector('#file-questions').hidden");
+    report.checks.suggestionLayout=[];
+    for(const width of [390,1280]){
+      await page('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+      const metrics=await ev(`(() => {
+        const button=document.querySelector('#file-questions button');button.focus();
+        const box=button.getBoundingClientRect();
+        return {width:innerWidth,scroll:document.documentElement.scrollWidth,height:box.height,visible:box.left>=0&&box.right<=innerWidth,focus:document.activeElement===button};
+      })()`);
+      assert(metrics.scroll<=width&&metrics.visible&&metrics.focus&&metrics.height>=44);
+      report.checks.suggestionLayout.push(metrics);await shot('file-questions-'+width);
+    }
+    await page('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
+    await page('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+    await wait("document.querySelector('#log .message[data-role=user]')");
+    await wait("!document.querySelector('#prompt').disabled");
+    assert.match(await ev("document.querySelector('#log .message:last-child > .answer').textContent"),/£42/);
+    await click('reset');await page('Emulation.clearDeviceMetricsOverride');
+  }
+  if(checks.has('conversations')){
+    await run('conversations',checkConversations,0);
+    assert.deepEqual(report.checks.conversations.failures,[],JSON.stringify(report.checks.conversations));
+    await run('alternateConversation',checkConversations,1);
+    assert.deepEqual(report.checks.alternateConversation.failures,[],JSON.stringify(report.checks.alternateConversation));
   }
   if(checks.has('matrix')){
     report.checks.buttons=await ev('('+checkStarterButtons.toString()+')('+JSON.stringify(exampleQuestions)+')');

@@ -34,6 +34,8 @@ The [onboarding design playback](http://localhost:8765/tools/design-preview.html
 
 Choose **Try a question with two files** to attach an itinerary and fare table. Press **Send** to ask the suggested question. Click a citation to see the exact departure or fare. With files attached, Whittle reads them first. A saved Wikipedia edition is available for follow-up lookups, and direct topic questions can retrieve a matching article automatically. Self-contained requests go straight to chat. To request an article lookup explicitly, say “use Wikipedia”. The example works offline after the model loads. [Try the file example](http://localhost:8765/#challenge)
 
+Drop an invoice, a timetable or meeting notes into chat to see two questions drawn from the file. Pick one to ask it, or write your own. Whittle builds the suggestions in the browser from the document’s labels, rows and text. Your draft takes precedence. A citation opens the highlighted passage. If you replace a file and ask what changed, an earlier-version citation opens the earlier copy.
+
 Attach or drop up to eight of your own files. A filename or citation opens a single preview. **File options** lets you replace or remove an attachment. Earlier citations keep the version used for that reply. **Options** beneath the composer contains Wikipedia, thinking, local tools and chat settings.
 
 A request to use a disabled calculator or clock stays in the composer with the Local tools control open. An unrelated attachment can stay in the chat while you work through a puzzle or ask about an encyclopedia topic.
@@ -48,6 +50,10 @@ To run functional checks offline, use the following command with Node 22+, Chrom
 node tools/check-offline-workspace.mjs --saved-model --out /tmp/whittle-offline-check
 node tools/check-offline-workspace.mjs --checks starters,matrix --out /tmp/whittle-example-check
 ```
+
+### Release gate
+
+Run `make check` on the finished build. It exercises the complete 192-case matrix on real, offline Chrome alongside the starter, drop-to-citation and multi-turn journeys. A passing run atomically updates the versioned [release report](bench/results/private-workspace/example-matrix.json). `make verify-gate` checks that report against the current app and test sources. Focused diagnostic runs leave the passing report alone. Both commands use the local project environment.
 
 ## Execution
 
