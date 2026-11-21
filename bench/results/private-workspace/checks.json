@@ -1,0 +1,341 @@
+{
+  "shellRevision": "80f8ecfca82fb1177b739cd3",
+  "checks": {
+    "train": {
+      "thinking": false,
+      "transcript": [
+        {
+          "price": "21",
+          "total": "63",
+          "answer": "The Juniper train departs at 08:05 and arrives in York at 09:35, which is before the 10:00 meeting Itinerary.txt · Line 3. The Rowan train departs at 09:10 and arrives at 10:15, which is after the meeting Itinerary.txt · Line 4.For three people, the Juniper train costs £63 total (21 * 3) Fares.csv · Row 2, while the Rowan train costs £36 total (12 * 3) Fares.csv · Row 3.The Juniper train is the only option that arrives before the meeting.",
+          "tools": [
+            "File read · Itinerary.txt · revision 1 · complete text · Automatic",
+            "File read · Fares.csv · revision 2 · complete text · Automatic",
+            "Calculator · 21 * 3 = 63 · Automatic",
+            "Calculator · 12 * 3 = 36 · Automatic"
+          ],
+          "citations": [
+            "Itinerary.txt · Line 3",
+            "Itinerary.txt · Line 4",
+            "Fares.csv · Row 2",
+            "Fares.csv · Row 3"
+          ]
+        },
+        {
+          "price": "27",
+          "total": "81",
+          "answer": "The Juniper train departs at 08:05 and arrives in York at 09:35, which is before the 10:00 meeting Itinerary.txt · Line 3. The Rowan train departs at 09:10 and arrives at 10:15, which is after the meeting Itinerary.txt · Line 4.For three people, the Juniper train costs £81 total (27 * 3) Fares.csv · Row 2, while the Rowan train costs £36 total (12 * 3) Fares.csv · Row 3.The Juniper train is the only option that arrives before the meeting.",
+          "tools": [
+            "File read · Itinerary.txt · revision 1 · complete text · Automatic",
+            "File read · Fares.csv · revision 3 · complete text · Automatic",
+            "Calculator · 27 * 3 = 81 · Automatic",
+            "Calculator · 12 * 3 = 36 · Automatic"
+          ],
+          "citations": [
+            "Itinerary.txt · Line 3",
+            "Itinerary.txt · Line 4",
+            "Fares.csv · Row 2",
+            "Fares.csv · Row 3"
+          ]
+        }
+      ],
+      "inspector": "Prompt processing\n1235 tokens evaluated in 7642 ms\nFirst answer on screen\n7668 ms · browser paint\nDraft verification\n121 of 148 proposed tokens accepted\nReply\nComplete",
+      "streamedCitation": true,
+      "firstVerifiedMs": 10724,
+      "elapsedMs": 21240
+    },
+    "trainThinking": {
+      "thinking": true,
+      "transcript": [
+        {
+          "price": "21",
+          "total": "63",
+          "answer": "The Juniper train gets you there before your meeting, departing at 08:05 and arriving in York at 09:35 Itinerary.txt · Line 3. The Rowan train arrives at 10:15, which is after the 10:00 meeting start time Itinerary.txt · Line 4.For three people, the cost for the Juniper train is 63 GBP Fares.csv · Row 2, calculated as 21 * 3 = 63 Fares.csv · Row 2. The Rowan train costs 36 GBP for three people Fares.csv · Row 3, calculated as 12 * 3 = 36 Fares.csv · Row 3.The Juniper train is the only option that arrives before the meeting.",
+          "tools": [
+            "File read · Itinerary.txt · revision 1 · complete text · Automatic",
+            "File read · Fares.csv · revision 2 · complete text · Automatic",
+            "Calculator · 21 * 3 = 63 · Automatic",
+            "Calculator · 12 * 3 = 36 · Automatic"
+          ],
+          "citations": [
+            "Itinerary.txt · Line 3",
+            "Itinerary.txt · Line 4",
+            "Fares.csv · Row 2",
+            "Fares.csv · Row 2",
+            "Fares.csv · Row 3",
+            "Fares.csv · Row 3"
+          ]
+        },
+        {
+          "price": "27",
+          "total": "81",
+          "answer": "The Juniper train gets you there before your meeting, departing at 08:05 and arriving in York at 09:35 Itinerary.txt · Line 3. The Rowan train arrives at 10:15, which is after the 10:00 meeting start time Itinerary.txt · Line 4.For three people, the Juniper train costs 81 GBP Fares.csv · Row 2, calculated as 27 * 3 = 81 Fares.csv · Row 2. The Rowan train costs 36 GBP for three people Fares.csv · Row 3, calculated as 12 * 3 = 36 Fares.csv · Row 3.The Juniper train is the only option that arrives before the meeting.",
+          "tools": [
+            "File read · Itinerary.txt · revision 1 · complete text · Automatic",
+            "File read · Fares.csv · revision 3 · complete text · Automatic",
+            "Calculator · 27 * 3 = 81 · Automatic",
+            "Calculator · 12 * 3 = 36 · Automatic"
+          ],
+          "citations": [
+            "Itinerary.txt · Line 3",
+            "Itinerary.txt · Line 4",
+            "Fares.csv · Row 2",
+            "Fares.csv · Row 2",
+            "Fares.csv · Row 3",
+            "Fares.csv · Row 3"
+          ]
+        }
+      ],
+      "inspector": "Prompt processing\n1252 tokens evaluated in 7851 ms\nFirst answer on screen\n18333 ms · browser paint\nDraft verification\nNo draft verification in this reply\nReply\nComplete",
+      "streamedCitation": true,
+      "firstVerifiedMs": 23204,
+      "elapsedMs": 48764
+    },
+    "previews": {
+      "pdfAnswer": "Departure platform is Seven. Schedule.pdf · Page 2 · line 5",
+      "pdfInkPixels": 2447,
+      "pdfHighlightPixels": 10020,
+      "formats": [
+        "PDF original and selectable text",
+        "DOCX heading",
+        "ODT heading",
+        "multiline TSV",
+        "paginated text"
+      ],
+      "draftPreserved": true,
+      "positionPreserved": true,
+      "replaced": true,
+      "removed": true
+    },
+    "documents": {
+      "turns": [
+        {
+          "thinking": false,
+          "guide": {
+            "answer": "To invite users into ModelMill, follow these steps:Tap your username within any ModelMill screen. guide.txt · Line 7Tap 'Invite users' from within the dropdown menu. guide.txt · Line 13Enter the email address of the person you wish to invite to ModelMill. guide.txt · Line 19Click on 'Invite to' and select option. guide.txt · Line 23Tap on 'Invite to' to expand the list of accounts, labs, or projects you have permission to invite new users to. guide.txt · Line 25Tap on 'Role' to expand the dropdown list of user roles available to your ModelMill account. guide.txt · Line 31Tap on 'Create invitation' and an email will be dispatched to the inbox of the person you're inviting. guide.txt · Line 37",
+            "citations": [
+              "guide.txt · Line 7",
+              "guide.txt · Line 13",
+              "guide.txt · Line 19",
+              "guide.txt · Line 23",
+              "guide.txt · Line 25",
+              "guide.txt · Line 31",
+              "guide.txt · Line 37"
+            ],
+            "tools": [
+              "File read · guide.txt · revision 1 · selected passages · Automatic"
+            ],
+            "evidence": [
+              "file = guide.txt\nrevision = 1\n\nResult\nguide.txt · revision 1 · selected passages\n[D1:1] Line 1: # Invite Users to ModelMill - User Guide\n[D1:3] Line 3: Last updated 17 April 2026\n[D1:5] Line 5: ## 1. Tap your username\n[D1:7] Line 7: Tap on your username within any ModelMill screen.\n[D1:11] Line 11: ## 2. Tap 'Invite users'\n[D1:13] Line 13: Tap on 'Invite users' from within the dropdown menu.\n[D1:17] Line 17: ## 3. Enter  email address\n[D1:19] Line 19: Enter the email address of the person you wish to invite to ModelMill.\n[D1:23] Line 23: ## 4. Click on 'Invite to' and select option\n[D1:25] Line 25: Tap on 'Invite to' to expand the list of accounts, labs, or projects you have permission to invite new users to.\n[D1:29] Line 29: ## 5. Select a Role\n[D1:31] Line 31: Tap on 'Role' to expand the dropdown list of user roles available to your ModelMill account.\n[D1:35] Line 35: ## 6. Tap on Create invitation\n[D1:37] Line 37: Tap on the 'Create invitation' button and an email will be dispatched to the inbox of the person you're inviting.\n[D1:41] Line 41: ## Need more help?\n[D1:43] Line 43: If ‘Invite Users to ModelMill - User Guide’ didn’t answer your question, refer to our full help centre."
+            ]
+          },
+          "conflict": {
+            "answer": "Based on the notices provided, there is a conflict between the two documents:Notice A.txt states: Cedar workshop starts on 14 May Notice A.txt · Line 1Notice B.txt states: Cedar workshop starts on 18 May Notice B.txt · Line 1Both notices are from revision 1, so neither is more recent than the other. I cannot determine which date is correct without additional context or a more recent revision.If you need to proceed, please clarify which notice you prefer or provide a way to resolve this conflict.",
+            "citations": [
+              "Notice A.txt · Line 1",
+              "Notice B.txt · Line 1"
+            ],
+            "tools": [
+              "File read · Notice A.txt · revision 1 · complete text · Automatic",
+              "File read · Notice B.txt · revision 1 · complete text · Automatic"
+            ],
+            "evidence": [
+              "file = Notice A.txt\nrevision = 1\n\nResult\nNotice A.txt · revision 1 · complete text\n[D1:1] Line 1: Cedar workshop starts on 14 May.",
+              "file = Notice B.txt\nrevision = 1\n\nResult\nNotice B.txt · revision 1 · complete text\n[D2:1] Line 1: Cedar workshop starts on 18 May."
+            ]
+          },
+          "missing": {
+            "answer": "The provided notices do not contain information about the room number for the Cedar workshop. They only specify the start dates (14 May and 18 May respectively).I cannot determine the room number from the available documents. This information is missing from both Notice A.txt and Notice B.txt.If you need the room number, please provide a document that contains this detail or clarify which information you require.",
+            "citations": [],
+            "tools": [
+              "File read · Notice A.txt · revision 1 · complete text · Automatic",
+              "File read · Notice B.txt · revision 1 · complete text · Automatic"
+            ],
+            "evidence": [
+              "file = Notice A.txt\nrevision = 1\n\nResult\nNotice A.txt · revision 1 · complete text\n[D1:1] Line 1: Cedar workshop starts on 14 May.",
+              "file = Notice B.txt\nrevision = 1\n\nResult\nNotice B.txt · revision 1 · complete text\n[D2:1] Line 1: Cedar workshop starts on 18 May."
+            ]
+          },
+          "off": {
+            "answer": "Hello",
+            "citations": [],
+            "tools": [],
+            "evidence": []
+          }
+        },
+        {
+          "thinking": true,
+          "guide": {
+            "answer": "To invite users into ModelMill, follow these steps:Tap your username within any ModelMill screen. guide.txt · Line 7Tap 'Invite users' from within the dropdown menu. guide.txt · Line 13Enter the email address of the person you wish to invite to ModelMill. guide.txt · Line 19Click on 'Invite to' and select option. guide.txt · Line 23Tap on 'Invite to' to expand the list of accounts, labs, or projects you have permission to invite new users to. guide.txt · Line 25Tap on 'Role' to expand the dropdown list of user roles available to your ModelMill account. guide.txt · Line 31Tap on Create invitation. guide.txt · Line 37The guide was last updated 17 April 2026. guide.txt · Line 3",
+            "citations": [
+              "guide.txt · Line 7",
+              "guide.txt · Line 13",
+              "guide.txt · Line 19",
+              "guide.txt · Line 23",
+              "guide.txt · Line 25",
+              "guide.txt · Line 31",
+              "guide.txt · Line 37",
+              "guide.txt · Line 3"
+            ],
+            "tools": [
+              "File read · guide.txt · revision 1 · selected passages · Automatic"
+            ],
+            "evidence": [
+              "file = guide.txt\nrevision = 1\n\nResult\nguide.txt · revision 1 · selected passages\n[D1:1] Line 1: # Invite Users to ModelMill - User Guide\n[D1:3] Line 3: Last updated 17 April 2026\n[D1:5] Line 5: ## 1. Tap your username\n[D1:7] Line 7: Tap on your username within any ModelMill screen.\n[D1:11] Line 11: ## 2. Tap 'Invite users'\n[D1:13] Line 13: Tap on 'Invite users' from within the dropdown menu.\n[D1:17] Line 17: ## 3. Enter  email address\n[D1:19] Line 19: Enter the email address of the person you wish to invite to ModelMill.\n[D1:23] Line 23: ## 4. Click on 'Invite to' and select option\n[D1:25] Line 25: Tap on 'Invite to' to expand the list of accounts, labs, or projects you have permission to invite new users to.\n[D1:29] Line 29: ## 5. Select a Role\n[D1:31] Line 31: Tap on 'Role' to expand the dropdown list of user roles available to your ModelMill account.\n[D1:35] Line 35: ## 6. Tap on Create invitation\n[D1:37] Line 37: Tap on the 'Create invitation' button and an email will be dispatched to the inbox of the person you're inviting.\n[D1:41] Line 41: ## Need more help?\n[D1:43] Line 43: If ‘Invite Users to ModelMill - User Guide’ didn’t answer your question, refer to our full help centre."
+            ]
+          },
+          "conflict": {
+            "answer": "The Cedar workshop starts on two different dates according to the notices:Notice A.txt: 14 May Notice A.txt · Line 1Notice B.txt: 18 May Notice B.txt · Line 1Both notices provide conflicting information about the workshop start date.",
+            "citations": [
+              "Notice A.txt · Line 1",
+              "Notice B.txt · Line 1"
+            ],
+            "tools": [
+              "File read · Notice A.txt · revision 1 · complete text · Automatic",
+              "File read · Notice B.txt · revision 1 · complete text · Automatic"
+            ],
+            "evidence": [
+              "file = Notice A.txt\nrevision = 1\n\nResult\nNotice A.txt · revision 1 · complete text\n[D1:1] Line 1: Cedar workshop starts on 14 May.",
+              "file = Notice B.txt\nrevision = 1\n\nResult\nNotice B.txt · revision 1 · complete text\n[D2:1] Line 1: Cedar workshop starts on 18 May."
+            ]
+          },
+          "missing": {
+            "answer": "The room number for the Cedar workshop is not available in the provided notices. The documents only contain information about the workshop start dates (14 May and 18 May), but no room number is mentioned.This fact is absent from the supplied evidence.",
+            "citations": [],
+            "tools": [
+              "File read · Notice A.txt · revision 1 · complete text · Automatic",
+              "File read · Notice B.txt · revision 1 · complete text · Automatic"
+            ],
+            "evidence": [
+              "file = Notice A.txt\nrevision = 1\n\nResult\nNotice A.txt · revision 1 · complete text\n[D1:1] Line 1: Cedar workshop starts on 14 May.",
+              "file = Notice B.txt\nrevision = 1\n\nResult\nNotice B.txt · revision 1 · complete text\n[D2:1] Line 1: Cedar workshop starts on 18 May."
+            ]
+          },
+          "off": {
+            "answer": "hello",
+            "citations": [],
+            "tools": [],
+            "evidence": []
+          }
+        }
+      ],
+      "failedImport": "atomic",
+      "cancelledImport": "original preserved"
+    },
+    "wikipedia": [
+      {
+        "question": "What is total internal reflection?",
+        "search": "Wikipedia search · Physics + Top articles · 1 matching article · Automatic",
+        "title": "Total internal reflection",
+        "answer": "Total internal reflection (TIR) is the phenomenon in which waves arriving at the interface from one medium to another are not refracted into the second medium, but completely reflected back into the first medium. It occurs when the second medium has a higher wave speed (i.e., lower refractive index) than the first, and the waves are incident at a sufficiently oblique angle on the interface. For example, the water-to-air surface in a typical fish tank, when viewed obliquely from below, reflects the underwater scene like a mirror with no loss of brightness [1]."
+      },
+      {
+        "question": "Tell me the plot of Harry potter and chamber of secrets",
+        "search": "Wikipedia search · Physics + Top articles · 1 matching article · Automatic",
+        "title": "Harry Potter and the Chamber of Secrets",
+        "answer": "Harry Potter and the Chamber of Secrets is a fantasy novel by British author J. K. Rowling. The second novel in the Harry Potter series, it chronicles Harry Potter's second year at Hogwarts School of Witchcraft and Wizardry. After several residents of the school are attacked and magically immobilised, Harry and his friends Ron and Hermione investigate [1]."
+      }
+    ],
+    "wikipediaDirect": [
+      {
+        "question": "What is total internal reflection?",
+        "search": "Wikipedia search · Physics + Top articles · 1 matching article · Automatic",
+        "title": "Total internal reflection",
+        "answer": "Total internal reflection (TIR) is a physics phenomenon where waves arriving at an interface from one medium to another are completely reflected back into the first medium instead of refracting into the second. This occurs when the second medium has a higher wave speed (lower refractive index) than the first, and the waves strike the interface at a sufficiently oblique angle. For example, light traveling from water to air reflects off the surface like a mirror when viewed obliquely from below [1]."
+      },
+      {
+        "question": "Tell me the plot of Harry potter and chamber of secrets",
+        "search": "Wikipedia search · Physics + Top articles · 1 matching article · Automatic",
+        "title": "Harry Potter and the Chamber of Secrets",
+        "answer": "Harry Potter and the Chamber of Secrets is a fantasy novel by British author J. K. Rowling. It is the second novel in the Harry Potter series and chronicles Harry Potter's second year at Hogwarts School of Witchcraft and Wizardry. After several residents of the school are attacked and magically immobilised, Harry and his friends Ron and Hermione investigate [1]."
+      }
+    ],
+    "markdown": "Headings, split emphasis, lists, open and closed fences, tables, stable nodes and inert images passed.",
+    "design": [
+      {
+        "width": 320,
+        "page": 320,
+        "dialog": {
+          "x": 8,
+          "y": 205.40625,
+          "width": 304,
+          "height": 389.1875,
+          "top": 205.40625,
+          "right": 312,
+          "bottom": 594.59375,
+          "left": 8
+        },
+        "focus": "reader-close",
+        "focusRestored": true,
+        "layout": "Modal sheet"
+      },
+      {
+        "width": 390,
+        "page": 390,
+        "dialog": {
+          "x": 8,
+          "y": 215.90625,
+          "width": 374,
+          "height": 368.1875,
+          "top": 215.90625,
+          "right": 382,
+          "bottom": 584.09375,
+          "left": 8
+        },
+        "focus": "reader-close",
+        "focusRestored": true,
+        "layout": "Modal sheet"
+      },
+      {
+        "width": 768,
+        "page": 768,
+        "dialog": {
+          "x": 16,
+          "y": 268.875,
+          "width": 736,
+          "height": 362.234375,
+          "top": 268.875,
+          "right": 752,
+          "bottom": 631.109375,
+          "left": 16
+        },
+        "focus": "reader-close",
+        "focusRestored": true,
+        "layout": "Modal sheet"
+      },
+      {
+        "width": 1280,
+        "page": 1280,
+        "dialog": {
+          "x": 661.375,
+          "y": 160.6875,
+          "width": 535.421875,
+          "height": 382.234375,
+          "top": 160.6875,
+          "right": 1196.796875,
+          "bottom": 542.921875,
+          "left": 661.375
+        },
+        "focus": "reader-close",
+        "focusRestored": true,
+        "layout": "Side by side"
+      }
+    ],
+    "reducedMotion": "Stationary W",
+    "readerTextContrast": [
+      15.071043886327459,
+      7.5266235767182454,
+      15.071043886327459
+    ]
+  },
+  "errors": [],
+  "externalRequests": [],
+  "unexpectedRequests": [],
+  "offlineRequests": 90,
+  "runtime": "apple · resident-mtp-rms-kv-confidence",
+  "originOffline": true,
+  "browserOffline": true,
+  "cachedShell": "whittle-shell:/:80f8ecfca82fb1177b739cd3",
+  "browser": "Chrome/158.0.8127.36",
+  "modelSource": "Saved model reopened"
+}

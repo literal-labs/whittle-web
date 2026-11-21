@@ -303,3 +303,16 @@ Started from local commit `3a63473`. In fresh Chrome with Whittle 9B on the Appl
 - The inspector listens to actual prompt evaluation and decoder events. It retains up to twelve verification steps per reply. Chrome text paint timing and the visible-frame fallback are labelled separately. With direct sampling, the replay uses that reply’s first streamed text. The wooden W opens the latest reply and each completed answer can reopen its own recording.
 - A final editing audit found that saving a TSV after changing a neighbouring cell flattened embedded newlines. Multiline cells now retain their line breaks in the grid editor. Starting a second attachment while an edit is unsaved also keeps the edited cell and offers Save or Discard before leaving it. Both cases are covered by the offline browser check.
 - Replaying the reported ModelMill question against the formatted guide revealed a false positive in the first evaluation. With Thinking enabled, the answer omitted the role from its instructions and reproduced it later in a list of sources. The check now strips citation labels and excludes copied source listings before checking all six actions in order. For how-to questions with a contiguous sequence of numbered headings, the prompt identifies those source markers and asks for each applicable instruction in order.
+
+### Release verification
+
+Chrome 158 on the Apple M2 Pro reopened the saved Whittle 9B checkpoint with shell `80f8ecfca82fb1177b739cd3`. The HTTP origin was stopped and Chrome reported offline. The run recorded 90 requests for static application assets, zero external or unexpected requests, and zero browser exceptions.
+
+| Time from model readiness and the first scripted edit | Thinking off | Thinking on |
+| --- | ---: | ---: |
+| First correct total and both citations inspected | 10.7 s | 23.2 s |
+| Second fare, both totals, earlier source and inspector replay verified | 21.2 s | 48.8 s |
+
+Both answers used the calculator and the Juniper departure line. A citation appeared while each mode was still streaming. The previous fare stayed £21 after the current fare changed to £27. These timings measure the automated journey. A first-time colleague’s completion time remains an open usability question.
+
+The original ModelMill question produced all six actions in order in both modes. Both modes repeated the destination-picker instruction in slightly different words. The directory of evidence includes the actual answers. Both Wikipedia questions opened the correct article. All document mismatch, missing-fact, failure and cancellation cases passed. The reader passed the 320, 390, 768 and 1280 CSS-pixel layout and keyboard checks. The lowest measured contrast for the three tested reader text styles was 7.53:1. The W stayed stationary with reduced motion enabled. Nine separate ordinary-chat checks passed with zero uploaded request bodies and zero throughput benchmark samples. [Evaluation and screenshots](bench/results/private-workspace/README.md) · [Offline test data](bench/results/private-workspace/checks.json) · [Ordinary chat results](bench/results/private-workspace/interactive.json)
