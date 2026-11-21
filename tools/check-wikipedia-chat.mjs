@@ -59,3 +59,28 @@ export async function checkWikipediaChat(thinking=true){
     return trace;
   }finally{Worker.prototype.postMessage=originalPost;}
 }
+
+// Both sources are necessary for this answer. The private note identifies the
+// author and the selected local edition supplies the birth date.
+export async function checkFileAndWikipedia(){
+  const el=id=>document.getElementById(id);
+  const wait=async fn=>{const end=Date.now()+180000;while(!fn()){if(Date.now()>end)throw Error('Mixed-source turn timed out');await new Promise(r=>setTimeout(r,70));}};
+  el('reset').click();el('thinking').checked=false;
+  const transfer=new DataTransfer();transfer.items.add(new File(['Club name: Copper Finch.\nOur selected author is Jane Austen.'],'Club.txt'));
+  el('document-file').files=transfer.files;el('document-file').dispatchEvent(new Event('change'));
+  await wait(()=>!el('prompt').disabled);
+  el('prompt').value='What is the name of my club? Then look up the author named in my note on Wikipedia and tell me when she was born. Cite the file for the club and the article for the date.';
+  el('chat-form').requestSubmit();await wait(()=>!el('prompt').disabled);
+  const message=el('log').lastElementChild,answer=message.querySelector('.answer');
+  const calls=[...message.querySelectorAll('.tool-receipt')].map(n=>n.textContent);
+  const complete=el('status').textContent.startsWith('Complete');
+  const readFile=calls[0]?.startsWith('File read');
+  const searched=calls.some(s=>s.startsWith('Wikipedia search')&&s.includes('Model requested'));
+  const citedBoth=answer.querySelector('.doc-citation')&&answer.querySelector('.wiki-inline');
+  const correct=/Copper Finch/i.test(answer.textContent)&&/16 December 1775|December 16,? 1775/i.test(answer.textContent);
+  const inventedConflict=/1767|discrepancy|conflict/i.test(answer.textContent);
+  if(!complete||!readFile||!searched||!citedBoth||!correct||inventedConflict){
+    throw Error('Mixed-source check failed '+JSON.stringify({status:el('status').textContent,answer:answer.textContent,calls}));
+  }
+  return {answer:answer.textContent,calls};
+}

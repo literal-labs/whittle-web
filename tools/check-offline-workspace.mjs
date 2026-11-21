@@ -11,7 +11,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {checkTrainJourney,checkDocumentCases,checkDocumentPreviews} from './check-private-chat.mjs';
 import {files,revision} from '../offline-manifest.mjs';
 import {checkStreamingMarkdown} from './check-markdown.mjs';
-import {checkWikipediaChat} from './check-wikipedia-chat.mjs';
+import {checkWikipediaChat,checkFileAndWikipedia} from './check-wikipedia-chat.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const {values:opt}=parseArgs({options:{
   chrome:{type:'string',default:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'},
@@ -82,12 +82,13 @@ try{
   await page('Network.enable');await page('Runtime.enable');
   await page('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:false,flatten:true});
   await page('Page.navigate',{url});await wait("document.getElementById('offline-status')?.textContent.includes('App saved')");
-  if(checks.has('wikipedia')){
+  if(checks.has('wikipedia')||checks.has('mixed')){
     await ev("document.querySelector('[data-wikipedia]').click()");
     for(const [id,name] of [['physics','wikipedia_en_physics_mini_2026-10.zim'],['top','wikipedia_en_top_mini_2026-09.zim']]){
+      if(checks.has('mixed')&&!checks.has('wikipedia')&&id!=='top')continue;
       await input('#wiki-import-file',join(root,'knowledge',name));
       await wait("document.querySelector('[data-pack="+id+"]').dataset.saved==='true'");
-      await ev("document.querySelector('[data-pack="+id+"] input').click()");
+      if(id!=='top'||(!checks.has('train')&&!checks.has('mixed')))await ev("document.querySelector('[data-pack="+id+"] input').click()");
     }
     await ev("document.querySelector('#wiki-library [data-close]').click()");
   }
@@ -125,6 +126,10 @@ try{
     }
   }
   if(checks.has('train')){
+    if(checks.has('wikipedia')){
+      report.trainWikiSelection=await ev("document.getElementById('wiki-source-button').textContent");
+      assert.match(report.trainWikiSelection,/Top articles/);
+    }
     await run('train',checkTrainJourney,false);
     if(checks.has('design')){
       for(const width of [390,1280]){
@@ -137,11 +142,12 @@ try{
     }
     await click('reset');await run('trainThinking',checkTrainJourney,true);
   }
+  if(checks.has('mixed')||checks.has('train')&&checks.has('wikipedia'))await run('fileAndWikipedia',checkFileAndWikipedia);
   if(checks.has('previews'))await run('previews',checkDocumentPreviews);
   if(checks.has('documents'))await run('documents',checkDocumentCases);
   if(checks.has('wikipedia')){
     await click('reset');await click('wiki-source-button');
-    for(const id of ['physics','top'])await ev("document.querySelector('[data-pack="+id+"] input').click()");
+    for(const id of ['physics','top'])await ev("(()=>{const box=document.querySelector('[data-pack="+id+"] input');if(!box.checked)box.click()})()");
     await ev("document.querySelector('#wiki-library [data-close]').click()");
     await run('wikipedia',checkWikipediaChat,true);await click('reset');await run('wikipediaDirect',checkWikipediaChat,false);
   }

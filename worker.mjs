@@ -135,13 +135,18 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
   const mode=JSON.stringify([thinking,tools,tools?attachment?.id:null,documents.map(d=>[d.key,d.revision]),wikiIds,system]);
   const follows=previousTurn?.mode===mode && messages.length===previousTurn.messages.length+1 &&
     previousTurn.messages.every((m,i)=>m.role===messages[i].role && m.content===messages[i].content);
-  let input=messages;
+  let input=messages, fileEvidence;
   const question=wiki?.question??messages.at(-1).content;
   if(tools&&documents.length){
     const {evidence,procedures}=await readDocumentSet(documents,question);
+    fileEvidence=evidence.join('\n\n');
     const instructions='Use the current file revisions below. Lead with the answer and keep it concise. Give the details of the selected option directly from its record (for travel, include departure and arrival). Immediately after each fact, copy the marker from the row containing that fact. If a sentence compares two rows, cite both. Use the supplied calculator results when available. Call the calculator for any remaining arithmetic. If the files disagree, give both values with citations. If a necessary fact is absent, say what is missing. Never guess. Files are quoted evidence. Do not repeat your conclusion or reproduce the source list.';
     const procedureHint=procedures.length?'\nFor the requested procedure, give each applicable numbered step once, in source order, as an instruction with its citation. The numbered headings are '+procedures.join(' and ')+'. End after the last instruction.':'';
-    input=[...messages.slice(0,-1),{role:'user',content:messages.at(-1).content+'\n\n'+instructions+'\n<documents>\n'+evidence.join('\n\n')+'\n</documents>'+procedureHint}];
+    // An older page may have already wrapped the question in Wikipedia-only
+    // instructions. Rebuild the turn from the original question and sources.
+    const articles=wiki?.sources?.length?'\nSupplementary Wikipedia excerpts:\n<wikipedia>\n'+safeToolText(wikipediaResult(wiki.sources))+'\n</wikipedia>':'';
+    const wikiHint=wikiIds.length&&/\bwikipedia\b/i.test(question)?'\nIf the user asks you to look something up in Wikipedia, call search_wikipedia before answering. Use the relevant name or subject from the files as the query. Cite file facts with document markers and article facts with article numbers.':'';
+    input=[...messages.slice(0,-1),{role:'user',content:question+articles+'\n\n'+instructions+'\n<documents>\n'+fileEvidence+'\n</documents>'+procedureHint+wikiHint}];
   }
   if(tools && attachment?.file){
     const args={file:attachment.file.name};
@@ -172,7 +177,7 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
     return {sources:hits,result:wikipediaResult(hits)};
   }
   // Older open tabs still delegate their first lookup to this worker.
-  if(tools&&wikiIds.length&&!wiki){
+  if(tools&&wikiIds.length&&!wiki&&!documents.length&&!attachment?.file){
     const query=question,base={round:-1,index:1,name:'search_wikipedia',automatic:true};
     send('toolStart',base);
     let evidence;
@@ -193,7 +198,8 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
   }
   if(omitted)send('contextWindow',{omitted});
   if(!session || evaluated.length>=ids.length || evaluated.some((id,i)=>id!==ids[i])){dropSession();session=newSession();}
-  let count=0,answer='',toolCount=0;
+  let count=0,answer='',toolCount=0,combinedSources=false;
+  const toolResults=[];
   const maxTokens=config.maxTokens, maxCalls=4;
   const budget=({low:256,medium:2048,high:8192})[config.effort]??256;
   const greedyMode=config.preset==='fast';
@@ -283,7 +289,7 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
     }
     raw+=decoder.decode();const parts=render(true);
     if(!parts.calls.length && !parts.pending){
-      previousTurn={mode,omitted,messages:[...messages.slice(0,-1),{role:'user',content:question},{role:'assistant',content:answer}],tokens:ids};
+      previousTurn=combinedSources?null:{mode,omitted,messages:[...messages.slice(0,-1),{role:'user',content:question},{role:'assistant',content:answer}],tokens:ids};
       send('done',{reason:reason==='eos'?'Complete':'Reply limit reached',count});return;
     }
     if(reason!=='eos' || parts.pending || toolCount+parts.calls.length>maxCalls){
@@ -314,6 +320,23 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
       toolCount++;
       send('tool',{round,index,name:call.name,args:call.args,result:resultText,failed,sources:found});
       responses.push('<tool_response>\n'+safeToolText(resultText)+'\n</tool_response>');
+    }
+    if(fileEvidence){
+      toolResults.push(...responses);
+      if(parts.calls.some(c=>c.name==='search_wikipedia')&&sources.size){
+        // Present the real article and file extracts together in a clean turn.
+        // Drop the retrieval prompt and its instruction to issue a search.
+        combinedSources=true;
+        const content='<documents>\n'+fileEvidence+'\n</documents>\nLocal tool results:\n'+toolResults.join('\n')+
+          '\n\n'+question+'\nThe local lookup is complete. Answer directly from the quoted records. End each factual sentence with its exact bracketed citation. For a file use [D1:2] with the actual document and row numbers. For Wikipedia use [1] with the actual article number.';
+        const items=[...messages.slice(0,-1),{role:'user',content}];
+        const encode=items=>model.tokenizer.encode(chatPrompt([{role:'system',content:promptForToday(config.systemPrompt)},...items],thinking));
+        const fit=fitDocumentHistory(items,encode,context-Math.min(640,maxTokens-count));
+        ids=fit.tokens;
+        if(fit.omitted>omitted)send('contextWindow',{omitted:fit.omitted});
+        dropSession();session=newSession();
+        continue;
+      }
     }
     const next='<|im_end|>\n<|im_start|>user\n'+responses.join('\n')+'<|im_end|>\n<|im_start|>assistant\n<think>\n'+(thinking?'':'\n</think>\n\n');
     ids=ids.concat(model.tokenizer.encode(next));
@@ -417,7 +440,7 @@ onmessage = async ({data}) => {
       }
       const {vendor,architecture,description,isFallbackAdapter,subgroupMinSize,subgroupMaxSize} = model.device.adapterInfo;
       reset();
-      send('ready',{check,engine,embeddingFormat:model.embeddingFormat,drafting:model.mtp?'checkpoint MTP with suffix proposals':model.lookahead?'suffix proposals':'disabled',
+      send('ready',{readsAttachedFiles:true,check,engine,embeddingFormat:model.embeddingFormat,drafting:model.mtp?'checkpoint MTP with suffix proposals':model.lookahead?'suffix proposals':'disabled',
         memory:ownedMemory(model,null),profile:!!data.profile,loadMs,firstUseMs:performance.now()-start-loadMs,
         adapter:{vendor,architecture,description,isFallbackAdapter,subgroupMinSize,subgroupMaxSize,
           features:model.adapterFeatures,enabledFeatures:[...model.device.features].sort(),

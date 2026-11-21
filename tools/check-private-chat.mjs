@@ -34,7 +34,9 @@ export async function checkTrainJourney(thinking=false){
     const links=[...msg.querySelectorAll('.answer .doc-citation')];
     const row={price,total,answer,tools,citations:links.map(n=>n.textContent)};
     console.log(JSON.stringify(row));
-    assert(tools.filter(s=>s.startsWith('File read')).length===2,'The train answer must read both sources '+JSON.stringify(row));
+    assert(!tools.some(s=>s.startsWith('Wikipedia search')),'Train question searched Wikipedia '+JSON.stringify(row));
+    assert(!msg.querySelector('.wiki-sources'),'Unrelated encyclopedia sources in a file answer');
+    for(const name of ['Itinerary.txt','Fares.csv'])assert(tools.some(s=>s.startsWith('File read')&&s.includes(name)),'Missing read of '+name+' '+JSON.stringify(row));
     assert(tools.some(s=>s.startsWith('Calculator')&&s.includes(total)),'Missing calculator result '+JSON.stringify(row));
     assert(answer?.includes('Juniper')&&answer.includes(total),'Wrong train or total '+JSON.stringify(row));
     for(const name of ['Fares.csv','Itinerary.txt']){

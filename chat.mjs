@@ -42,7 +42,7 @@ const query=new URLSearchParams(location.search);
 let worker,phase='empty',history=[],response,count=0,request=0,transfer,thoughts=new Map(),toolEntries=new Map();
 let cached=false,turnDocuments=null,fromDownload=false,loadPosition=0;
 const updateStorage=installLocalSetup(refreshCache);
-let releaseSaved;
+let releaseSaved,workerReadsFiles=false;
 const docs=installDocuments({ready:()=>phase==='ready',enableTools(){el('local-tools').checked=true;wiki.sync();},
   changed(busy){state(busy?'attaching':'ready');status.textContent=busy?'Reading files on this device…':'Files ready';}});
 const inspector=installInspector();
@@ -213,6 +213,7 @@ function onWorkerMessage(data,selected){
   if(benchmark.handle(data))return;
   switch(data.type){
     case 'ready':
+      workerReadsFiles=data.readsAttachedFiles===true;
       benchmark.loaded(selected,data);el('runtime').textContent=[data.adapter.description||data.adapter.vendor,data.engine].filter(Boolean).join(' · ');
       {const readyRequest=request;
         el('transfer-meter').value=1;el('transfer-label').textContent='Model ready';art.change('settle');
@@ -323,7 +324,8 @@ function load(selected,id,verify){
   if(id!==request)return;el('checkpoint').textContent=selected.name;el('runtime').textContent='WebGPU';
   progress('Opening checkpoint…');state('loading');
   try{
-    worker=new Worker('./worker.mjs',{type:'module'});
+    workerReadsFiles=false;
+    worker=new Worker('./worker.mjs?v=release-7',{type:'module'});
     worker.onerror=e=>{if(id===request)fatal(e.message||'The inference worker failed.');};
     worker.onmessage=({data})=>{if(id===request)onWorkerMessage(data,selected);};
     worker.postMessage({type:'load',file:selected,profile:query.has('profile'),engine:query.get('engine'),verify:verify??query.get('verify')});
@@ -381,13 +383,19 @@ el('chat-form').onsubmit=async e=>{
   // Capture the same edition IDs displayed in the composer before changing UI state.
   const settings={config:getChatSettings(),thinking:el('thinking').checked,tools:el('local-tools').checked};
   const ids=settings.tools?wiki.selected():[];
+  turnDocuments=settings.tools?docs.snapshot():null;
+  if(turnDocuments?.versions.size&&!workerReadsFiles){
+    status.textContent='This cached runtime cannot read attachments. Close all Whittle tabs and reopen the demo to load the update.';
+    return;
+  }
   el('chat-announcement').textContent='Whittle is responding on your device.';
   history.push({role:'user',content:text});message('You',text);response=createAnswer(message('Whittle',''),log,linkSources);
   prompt.value='';count=0;wikiSources.clear();thoughts.clear();toolEntries.clear();state('generating');
   inspector.start(text,response.element,submittedAt);
-  turnDocuments=settings.tools?docs.snapshot():null;
   const turn={type:'generate',messages:history,documents:turnDocuments?.payload,settings};
-  if(!ids.length){worker.postMessage(turn);return;}
+  // File turns start with their own evidence. The model can still request an
+  // article from the selected editions when the question calls for one.
+  if(turnDocuments?.versions.size||!ids.length){worker.postMessage({...turn,wikiIds:ids});return;}
 
   const controller=new AbortController();pendingSearch=controller;
   const editions=ids.map(id=>packs.find(p=>p.id===id).title).join(' + ');

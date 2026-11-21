@@ -32,7 +32,7 @@ The [onboarding design playback](http://localhost:8765/tools/design-preview.html
 
 ## Private document workspace
 
-Choose **Try a question with two files** to attach an itinerary and fare table. Press **Send** to ask the suggested question. Click a citation to see the exact departure or fare. The example works offline after the model loads. [Try the file example](http://localhost:8765/#challenge)
+Choose **Try a question with two files** to attach an itinerary and fare table. Press **Send** to ask the suggested question. Click a citation to see the exact departure or fare. With files attached, Whittle reads them first. A saved Wikipedia edition is available for follow-up lookups, and ordinary Wikipedia chat still searches it automatically. The example works offline after the model loads. [Try the file example](http://localhost:8765/#challenge)
 
 Attach or drop up to eight of your own files. A filename or citation opens a single preview. **File options** lets you replace or remove an attachment. Earlier citations keep the version used for that reply. **Options** beneath the composer contains Wikipedia, thinking, local tools and chat settings.
 

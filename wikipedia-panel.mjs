@@ -33,7 +33,7 @@ export function installWikiLibrary(){
     el('wiki-search-wrap').hidden=!saved.length;
     el('wiki-query').disabled=!saved.length;
     el('wiki-intro').textContent=inChat()
-      ? (active.length?'Whittle will search the selected editions with your next message.':saved.length?'Choose a question, or select an edition to use with your own messages.':'Download an edition to ask questions and read the articles behind each answer.')
+      ? (active.length?(el('source-chips').childElementCount?'Whittle reads your attached files first. You can also ask it to search these editions.':'Whittle will search the selected editions with your next message.'):saved.length?'Choose a question, or select an edition to use with your own messages.':'Download an edition to ask questions and read the articles behind each answer.')
       : (saved.length?'Search the articles saved on this device.':'Download an edition to read offline and use it in your next chat.');
     library.querySelector('[data-close]').textContent=inChat()?'Back to chat':'Close';
     for(const pack of packs){
