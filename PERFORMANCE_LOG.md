@@ -340,3 +340,13 @@ Chat now sends attached files and the original question directly to the inferenc
 With Top articles enabled and the HTTP origin stopped, both Thinking modes read Itinerary.txt and Fares.csv. The calculator returned £54, and the answer cited the 08:05 Juniper departure, 09:35 arrival and £18 fare. Replacing the fare sheet produced £81 while the earlier citation still opened £18. Neither turn searched Wikipedia. The standalone Wikipedia checks passed in both modes. A simulated older worker also preserved the unsent question.
 
 A separate offline turn read Club.txt, used the author named in its second line to search the saved Wikipedia edition, and cited the first line for the club name and the article for the birth date. During testing, passing only the article back to the model led to a fabricated disagreement with the note. The final response now receives both sets of excerpts together. On the verified turn Chrome recorded one file read, one model-requested Wikipedia lookup and zero external requests.
+
+## Reasoning with an offline Wikipedia edition enabled
+
+The calendar starter sent a self-contained puzzle through the same automatic search as an encyclopedia question. Loose title matches for “yesterday” and “Friday” then reached the model with instructions to answer only from those articles.
+
+The chat now sends ordinary messages straight to inference with the local lookup available on request. Direct reference questions can still retrieve an article before generation. An implicit search needs a title covering the subject terms before Whittle grounds its answer in those passages. An explicit Wikipedia request uses the selected edition. File turns continue to read their attachments first.
+
+Added an offline Chrome regression that keeps Top articles selected and asks the calendar puzzle twice, once through the Thinking starter and once typed with Thinking off. It checks for Thursday and rejects a Wikipedia call or citation on either reply.
+
+In the release check, both calendar replies identified Wednesday as yesterday and Thursday as today, with zero tool calls. The optics and Harry Potter questions each opened the correct cited article with Thinking on and off. The attached club note also triggered its requested article lookup. The local HTTP origin was stopped and Chrome recorded zero external requests. [Offline transcripts](bench/results/private-workspace/calendar-and-wikipedia.json)

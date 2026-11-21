@@ -56,9 +56,20 @@ export function openWikiArticle(source){
   return withReader(pack,ask=>readEntry(ask,source.path));
 }
 const stop=new Set('a an the is are were was i it its this that these those do did does you me my why how which who where when what explain tell about please in on of as with at to and or from for would could should can use search wikipedia offline pack article articles according using give briefly summarize summary answer cite citation citations sources source sentence sentences paragraph paragraphs words two three one'.split(' '));
+const referenceQuestion=/^(?:please\s+)?(?:who (?:is|was|were|are)|what (?:is|was|were|are)|tell me about|explain|define|(?:tell me |give me )?(?:the |a )?(?:plot|synopsis|summary) of)\s+(.+?)[?.!]*$/i;
+
+// Unambiguous reference questions can retrieve evidence before generation.
+export function wikipediaIntent(text){
+  if(/\b(?:without|skip|avoid|(?:do not|don't|don’t|never)\s+(?:use|search|check|consult)(?:\s+on)?)\s+(?:offline\s+)?wikipedia\b/i.test(text))return 'off';
+  if(/\b(?:use|search|check|consult|ask)\s+(?:the\s+)?(?:offline\s+)?wikipedia\b|\b(?:on|in|from|according to)\s+(?:offline\s+)?wikipedia\b/i.test(text))return 'explicit';
+  const subject=referenceQuestion.exec(text)?.[1];
+  if(subject&&!/\b(?:if|my|our|this|these|today|yesterday|tomorrow|multiplied|divided|plus|minus|squared)\b|\d\s*[-+*/×÷^]/i.test(subject))return 'topic';
+  return 'chat';
+}
 export async function searchWiki(ids,question,signal){
   const norm=text=>(text.toLowerCase().match(/[\p{L}\p{N}]+/gu)??[]).filter(w=>!stop.has(w));
-  const subject=question.replace(/^.*?\b(?:plot|synopsis|story|summary)\s+(?:of|for)\s+(?=\S)/iu,'');
+  const topic=referenceQuestion.exec(question)?.[1]??question;
+  const subject=topic.replace(/^.*?\b(?:plot|synopsis|story|summary)\s+(?:of|for)\s+(?=\S)/iu,'');
   const terms=[...new Set(norm(subject.replace(/\bfibre(s?)\b/gi,'fiber$1')))].slice(0,12);
   if(!terms.length)return [];
   const results=await Promise.all(packs.filter(p=>ids.includes(p.id)).map(pack=>withReader(pack,async ask=>{
@@ -78,6 +89,7 @@ export async function searchWiki(ids,question,signal){
       const exact=title.join(' ')===key;
       return {pack:pack.id,path:r.path,title:r.title,edition:pack.edition,packTitle:pack.title,
         passage:compact(fragment(r.snippet??'').textContent).slice(0,720),
+        matchesSubject:matches===terms.length,
         rank:(exact?12:0)+4*matches/terms.length+matches/Math.max(1,title.length)+1/(i+2)};
     }).sort((a,b)=>b.rank-a.rank);
     // An index snippet can end halfway through a qualification. Include

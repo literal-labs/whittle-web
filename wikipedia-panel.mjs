@@ -8,7 +8,7 @@ function external(label,href){const link=element('a',label);link.href=href;link.
 export function installWikiLibrary(){
   const library=el('wiki-library'),article=el('wiki-article'),rows=new Map();
   const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('whittle-wikipedia'):null;
-  let articleTurn=0,searchTurn=0,activeIds=[];
+  let articleTurn=0,searchTurn=0,activeIds=[],requestedDraft='';
   const examples={
     physics:{query:'Total internal reflection',question:'What is total internal reflection?'},
     top:{query:'Jane Austen',question:'Who was Jane Austen?'}
@@ -33,7 +33,7 @@ export function installWikiLibrary(){
     el('wiki-search-wrap').hidden=!saved.length;
     el('wiki-query').disabled=!saved.length;
     el('wiki-intro').textContent=inChat()
-      ? (active.length?(el('source-chips').childElementCount?'Whittle reads your attached files first. You can also ask it to search these editions.':'Whittle will search the selected editions with your next message.'):saved.length?'Choose a question, or select an edition to use with your own messages.':'Download an edition to ask questions and read the articles behind each answer.')
+      ? (active.length?(el('source-chips').childElementCount?'Whittle reads your attached files first. You can also ask it to search these editions.':'Whittle can look up topics here. To request a search, say “use Wikipedia” in your message.'):saved.length?'Choose a question, or select an edition to use with your own messages.':'Download an edition to ask questions and read the articles behind each answer.')
       : (saved.length?'Search the articles saved on this device.':'Download an edition to read offline and use it in your next chat.');
     library.querySelector('[data-close]').textContent=inChat()?'Back to chat':'Close';
     for(const pack of packs){
@@ -97,7 +97,8 @@ export function installWikiLibrary(){
       }
       usePack(pack,true);library.close();const prompt=el('prompt');
       prompt.focus();
-      if(!prompt.value.trim()){prompt.value=examples[pack.id].question;el('chat-form').requestSubmit();}
+      requestedDraft=prompt.value.trim();
+      if(!requestedDraft){prompt.value=examples[pack.id].question;el('chat-form').requestSubmit();}
     },'wiki-primary');
     row.remove=action('Remove',async()=>{
       if(!row.confirmRemove){
@@ -151,7 +152,7 @@ export function installWikiLibrary(){
       prompt.value=examples[first].question;el('chat-form').requestSubmit();
     }else open();
   });
-  el('prompt').addEventListener('input',sync);
+  el('prompt').addEventListener('input',()=>{requestedDraft='';sync();});
   el('local-tools').addEventListener('change',sync);
   const hash=()=>{if(location.hash==='#wikipedia')open();};
   window.addEventListener('hashchange',hash);hash();
@@ -172,5 +173,5 @@ export function installWikiLibrary(){
       el('wiki-results').replaceChildren(...hits.map(s=>citation(s)));
     }catch(e){if(turn===searchTurn)el('wiki-search-status').textContent=e.message;}
   };
-  return {selected:()=>activeIds.slice(),citation,sync};
+  return {selected:()=>activeIds.slice(),requested:text=>text===requestedDraft,citation,sync};
 }

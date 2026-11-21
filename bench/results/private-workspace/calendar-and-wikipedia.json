@@ -1,0 +1,62 @@
+{
+  "shellRevision": "6b3482cd638dc9f03205f557",
+  "checks": {
+    "fileAndWikipedia": {
+      "answer": "The name of my club is Copper Finch, as stated in the document Club.txt · Line 1. The author named in my note is Jane Austen, and she was born on 16 December 1775, according to the Wikipedia article [1].",
+      "calls": [
+        "File read · Club.txt · revision 1 · complete text · Automatic",
+        "Wikipedia search · 1 matching article · Model requested"
+      ]
+    },
+    "calendar": [
+      {
+        "starter": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday is the day before today, today is Thursday.",
+        "tools": []
+      },
+      {
+        "starter": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.Answer: Today is Thursday.",
+        "tools": []
+      }
+    ],
+    "wikipedia": [
+      {
+        "question": "What is total internal reflection?",
+        "search": "Wikipedia search · Physics + Top articles · 1 matching article · Automatic",
+        "title": "Total internal reflection",
+        "answer": "Total internal reflection (TIR) is the phenomenon in which waves arriving at the interface from one medium to another are not refracted into the second medium, but completely reflected back into the first medium. It occurs when the second medium has a higher wave speed (i.e., lower refractive index) than the first, and the waves are incident at a sufficiently oblique angle on the interface. For example, the water-to-air surface in a typical fish tank, when viewed obliquely from below, reflects the underwater scene like a mirror with no loss of brightness [1]."
+      },
+      {
+        "question": "Tell me the plot of Harry potter and chamber of secrets",
+        "search": "Wikipedia search · Physics + Top articles · 1 matching article · Automatic",
+        "title": "Harry Potter and the Chamber of Secrets",
+        "answer": "Harry Potter and the Chamber of Secrets is a fantasy novel by British author J. K. Rowling. The second novel in the Harry Potter series, it chronicles Harry Potter's second year at Hogwarts School of Witchcraft and Wizardry. After several residents of the school are attacked and magically immobilised, Harry and his friends Ron and Hermione investigate [1]."
+      }
+    ],
+    "wikipediaDirect": [
+      {
+        "question": "What is total internal reflection?",
+        "search": "Wikipedia search · Physics + Top articles · 1 matching article · Automatic",
+        "title": "Total internal reflection",
+        "answer": "Total internal reflection (TIR) is a physics phenomenon where waves arriving at an interface from one medium to another are completely reflected back into the first medium instead of refracting into the second. This occurs when the second medium has a higher wave speed (lower refractive index) than the first, and the waves strike the interface at a sufficiently oblique angle. For example, light traveling from water to air reflects off the surface like a mirror when viewed obliquely from below [1]."
+      },
+      {
+        "question": "Tell me the plot of Harry potter and chamber of secrets",
+        "search": "Wikipedia search · Physics + Top articles · 1 matching article · Automatic",
+        "title": "Harry Potter and the Chamber of Secrets",
+        "answer": "Harry Potter and the Chamber of Secrets is a fantasy novel by British author J. K. Rowling. It is the second novel in the Harry Potter series and chronicles Harry Potter's second year at Hogwarts School of Witchcraft and Wizardry. After several residents of the school are attacked and magically immobilised, Harry and his friends Ron and Hermione investigate [1]."
+      }
+    ]
+  },
+  "errors": [],
+  "externalRequests": [],
+  "unexpectedRequests": [],
+  "offlineRequests": 88,
+  "runtime": "apple · resident-mtp-rms-kv-confidence",
+  "originOffline": true,
+  "browserOffline": true,
+  "cachedShell": "whittle-shell:/:6b3482cd638dc9f03205f557",
+  "browser": "Chrome/158.0.8127.36",
+  "modelSource": "Local checkpoint file"
+}

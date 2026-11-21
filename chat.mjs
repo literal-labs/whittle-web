@@ -10,7 +10,7 @@ import {recordIndex} from './document-sources.mjs';
 import {installDocuments} from './document-workspace.mjs';
 import {installInspector} from './inference-inspector.mjs';
 import {installWikiLibrary} from './wikipedia-panel.mjs';
-import {searchWiki,packs} from './wikipedia.mjs';
+import {searchWiki,packs,wikipediaIntent} from './wikipedia.mjs';
 import {toolLabels,wikipediaResult,withWikipediaEvidence} from './chat-tools.mjs';
 const el=id=>document.getElementById(id);
 const file=el('file'),prompt=el('prompt'),status=el('status'),log=el('log'),submit=el('submit'),reset=el('reset');
@@ -325,7 +325,7 @@ function load(selected,id,verify){
   progress('Opening checkpoint…');state('loading');
   try{
     workerReadsFiles=false;
-    worker=new Worker('./worker.mjs?v=release-7',{type:'module'});
+    worker=new Worker('./worker.mjs?v=release-8',{type:'module'});
     worker.onerror=e=>{if(id===request)fatal(e.message||'The inference worker failed.');};
     worker.onmessage=({data})=>{if(id===request)onWorkerMessage(data,selected);};
     worker.postMessage({type:'load',file:selected,profile:query.has('profile'),engine:query.get('engine'),verify:verify??query.get('verify')});
@@ -382,7 +382,8 @@ el('chat-form').onsubmit=async e=>{
   const submittedAt=performance.now();
   // Capture the same edition IDs displayed in the composer before changing UI state.
   const settings={config:getChatSettings(),thinking:el('thinking').checked,tools:el('local-tools').checked};
-  const ids=settings.tools?wiki.selected():[];
+  const intent=wikipediaIntent(text);
+  const ids=settings.tools&&intent!=='off'?wiki.selected():[];
   turnDocuments=settings.tools?docs.snapshot():null;
   if(turnDocuments?.versions.size&&!workerReadsFiles){
     status.textContent='This cached runtime cannot read attachments. Close all Whittle tabs and reopen the demo to load the update.';
@@ -397,6 +398,12 @@ el('chat-form').onsubmit=async e=>{
   // article from the selected editions when the question calls for one.
   if(turnDocuments?.versions.size||!ids.length){worker.postMessage({...turn,wikiIds:ids});return;}
 
+  const explicit=intent==='explicit'||wiki.requested(text);
+  if(intent==='chat'&&!explicit){
+    // A selected edition is available if the model needs an outside fact.
+    worker.postMessage({...turn,wiki:{ids,question:text}});return;
+  }
+
   const controller=new AbortController();pendingSearch=controller;
   const editions=ids.map(id=>packs.find(p=>p.id===id).title).join(' + ');
   const call={round:-1,index:1,name:'search_wikipedia',automatic:true,args:{editions,query:text}};
@@ -404,12 +411,13 @@ el('chat-form').onsubmit=async e=>{
   try{
     const hits=await searchWiki(ids,text,controller.signal);
     controller.signal.throwIfAborted();
-    const sources=hits.map((hit,index)=>({...hit,number:index+1}));
+    const relevant=explicit?hits:hits.filter(hit=>hit.matchesSubject);
+    const sources=relevant.map((hit,index)=>({...hit,number:index+1}));
     const result=wikipediaResult(sources);
     onWorkerMessage({type:'tool',...call,result,sources});
     // Put actual retrieved text in the ordinary message payload as well. Every
     // decoder, including a worker already cached in an older tab, receives it.
-    turn.messages=[...history.slice(0,-1),{role:'user',content:withWikipediaEvidence(text,result)}];
+    if(sources.length||explicit)turn.messages=[...history.slice(0,-1),{role:'user',content:withWikipediaEvidence(text,result)}];
     turn.wiki={ids,question:text,sources};worker.postMessage(turn);
   }catch(error){
     if(pendingSearch!==controller)return;

@@ -48,13 +48,13 @@ export async function checkWikipediaChat(thinking=true){
       assert(message.querySelector('.tool-receipt').checkVisibility()&&!first.checkVisibility(),'Compact tool log missing with details hidden');
     }
     const submitted=turns.length;
-    send('A cancelled lookup');el('chat-form').requestSubmit();await wait(ready);
-    assert(turns.length===submitted&&el('prompt').value==='A cancelled lookup'&&last().querySelector('.tool-receipt').textContent.includes('cancelled'),'Cancelled search generated or lost its draft');
+    send('Search Wikipedia for a cancelled lookup');el('chat-form').requestSubmit();await wait(ready);
+    assert(turns.length===submitted&&el('prompt').value==='Search Wikipedia for a cancelled lookup'&&last().querySelector('.tool-receipt').textContent.includes('cancelled'),'Cancelled search generated or lost its draft');
     const originalDirectory=StorageManager.prototype.getDirectory;
     try{
       StorageManager.prototype.getDirectory=async()=>{throw Error('Archive unavailable in test');};
-      send('An unreadable edition');await wait(ready);
-      assert(turns.length===submitted&&el('prompt').value==='An unreadable edition'&&last().querySelector('.tool-receipt').textContent.includes('failed'),'Failed lookup generated or lost its draft');
+      send('Search Wikipedia for an unreadable edition');await wait(ready);
+      assert(turns.length===submitted&&el('prompt').value==='Search Wikipedia for an unreadable edition'&&last().querySelector('.tool-receipt').textContent.includes('failed'),'Failed lookup generated or lost its draft');
     }finally{StorageManager.prototype.getDirectory=originalDirectory;}
     return trace;
   }finally{Worker.prototype.postMessage=originalPost;}
@@ -83,4 +83,29 @@ export async function checkFileAndWikipedia(){
     throw Error('Mixed-source check failed '+JSON.stringify({status:el('status').textContent,answer:answer.textContent,calls}));
   }
   return {answer:answer.textContent,calls};
+}
+
+export async function checkCalendarChat(){
+  const el=id=>document.getElementById(id);
+  const answers=[];
+  for(const starter of [true,false]){
+    el('reset').click();
+    if(!el('wiki-source-button').textContent.includes('Top articles')||!el('local-tools').checked)throw Error('Top articles must be enabled');
+    if(starter)document.querySelector('#log [data-starter=think]').click();
+    else{
+      el('thinking').checked=false;
+      el('prompt').value='If yesterday was two days before Friday, what day is today?';
+      el('chat-form').requestSubmit();
+    }
+    const end=Date.now()+180000;
+    while(el('prompt').disabled&&Date.now()<end)await new Promise(resolve=>setTimeout(resolve,70));
+    const reply=el('log').lastElementChild,answer=reply.querySelector(':scope > .answer')?.textContent;
+    const tools=[...reply.querySelectorAll('.tool-receipt')].map(node=>node.textContent);
+    if(!el('status').textContent.startsWith('Complete')||!answer?.includes('Thursday')||
+      /wikipedia|Robin Friday|Beatles/i.test(answer)||tools.some(t=>/Wikipedia/i.test(t))||reply.querySelector('.wiki-source,.wiki-inline')){
+      throw Error('Calendar route failed '+JSON.stringify({starter,answer,tools}));
+    }
+    answers.push({starter,answer,tools});
+  }
+  return answers;
 }

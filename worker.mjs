@@ -1,4 +1,5 @@
 import {documentVersion,selectPassages,tableCalculations,findPassages,fitDocumentHistory} from './document-sources.mjs';
+import {wikipediaIntent} from './wikipedia.mjs';
 import {autoEngine} from './device.mjs';
 import {ownedMemory} from './bench/memory.mjs';
 import {PromptBatch} from './kernels/prefill.mjs';
@@ -131,7 +132,7 @@ async function readDocumentSet(documents,question){
 // Optional interactive turns share the same target, draft verifier and KV cache.
 // Plain chat and the archive runner retain their original prompt and hot path.
 async function generateWithActivity(messages,{thinking=false,tools=false,config=presetSettings()},attachment,wikiIds=[],wiki,documents=[]) {
-  const system=[promptForToday(config.systemPrompt),tools?getToolSystem(documents.length?documents.map(d=>d.name).join(', '):attachment?.file?.name,wikiIds.length>0,documents.length>0):''].filter(Boolean).join('\n\n');
+  const system=[promptForToday(config.systemPrompt),tools?getToolSystem(documents.length?documents.map(d=>d.name).join(', '):attachment?.file?.name,wikiIds.length>0,documents.length>0,!!wiki?.sources?.length):''].filter(Boolean).join('\n\n');
   const mode=JSON.stringify([thinking,tools,tools?attachment?.id:null,documents.map(d=>[d.key,d.revision]),wikiIds,system]);
   const follows=previousTurn?.mode===mode && messages.length===previousTurn.messages.length+1 &&
     previousTurn.messages.every((m,i)=>m.role===messages[i].role && m.content===messages[i].content);
@@ -160,7 +161,7 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
     input=[...messages.slice(0,-1),{role:'user',content}];
   }
   const sources=new Map((wiki?.sources??[]).map(hit=>[hit.pack+'/'+hit.path,hit]));
-  async function lookup(query){
+  async function lookup(query,requireSubject=false){
     if(!wikiIds.length||typeof query!=='string'||!query.trim())throw Error('Enable a saved Wikipedia pack and supply search terms.');
     const channel=new MessageChannel();
     const reply=await new Promise((resolve,reject)=>{
@@ -169,7 +170,8 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
       postMessage({type:'wikiLookup',ids:wikiIds,query:query.slice(0,512),port:channel.port2},[channel.port2]);
     });
     check();
-    const hits=reply.map(hit=>{
+    const relevant=requireSubject?reply.filter(hit=>hit.matchesSubject):reply;
+    const hits=relevant.map(hit=>{
       const key=hit.pack+'/'+hit.path;
       if(!sources.has(key))sources.set(key,{...hit,number:sources.size+1});
       return sources.get(key);
@@ -177,14 +179,17 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
     return {sources:hits,result:wikipediaResult(hits)};
   }
   // Older open tabs still delegate their first lookup to this worker.
-  if(tools&&wikiIds.length&&!wiki&&!documents.length&&!attachment?.file){
+  const legacyLookup=tools&&wikiIds.length&&!wiki&&!documents.length&&!attachment?.file?wikipediaIntent(question):null;
+  if(legacyLookup==='topic'||legacyLookup==='explicit'){
     const query=question,base={round:-1,index:1,name:'search_wikipedia',automatic:true};
     send('toolStart',base);
     let evidence;
-    try{evidence=await lookup(query);}catch(e){check();evidence={result:e.message,failed:true};}
+    try{evidence=await lookup(query,legacyLookup==='topic');}catch(e){check();evidence={result:e.message,failed:true};}
     send('tool',{...base,args:{query},...evidence});
-    const last=input.at(-1);
-    input=[...input.slice(0,-1),{role:'user',content:withWikipediaEvidence(last.content,evidence.result)}];
+    if(legacyLookup==='explicit'||evidence.sources?.length){
+      const last=input.at(-1);
+      input=[...input.slice(0,-1),{role:'user',content:withWikipediaEvidence(last.content,evidence.result)}];
+    }
   }
   const formatted=system?[{role:'system',content:system},...input]:input;
   let ids=follows?previousTurn.tokens.concat(model.tokenizer.encode('<|im_end|>\n'+chatPrompt([input.at(-1)],thinking))):
