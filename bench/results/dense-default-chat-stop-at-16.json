@@ -1,0 +1,451 @@
+{
+  "runs": [
+    {
+      "round": 0,
+      "warmup": true,
+      "status": "Stopped",
+      "pieces": [
+        {
+          "n": 1,
+          "ms": 388.7999999523163
+        },
+        {
+          "n": 2,
+          "ms": 534.8999999761581
+        },
+        {
+          "n": 3,
+          "ms": 535.2999999523163
+        },
+        {
+          "n": 4,
+          "ms": 535.5
+        },
+        {
+          "n": 5,
+          "ms": 535.6999999880791
+        },
+        {
+          "n": 6,
+          "ms": 596.5999999642372
+        },
+        {
+          "n": 7,
+          "ms": 597.0999999642372
+        },
+        {
+          "n": 8,
+          "ms": 597.5
+        },
+        {
+          "n": 9,
+          "ms": 597.7999999523163
+        },
+        {
+          "n": 10,
+          "ms": 661.6999999880791
+        },
+        {
+          "n": 11,
+          "ms": 662.1999999880791
+        },
+        {
+          "n": 12,
+          "ms": 662.3999999761581
+        },
+        {
+          "n": 13,
+          "ms": 662.7999999523163
+        },
+        {
+          "n": 14,
+          "ms": 721
+        },
+        {
+          "n": 15,
+          "ms": 721.5
+        },
+        {
+          "n": 16,
+          "ms": 721.7999999523163
+        }
+      ],
+      "promptSteps": [
+        {
+          "index": 1,
+          "total": 24,
+          "ms": 20
+        }
+      ],
+      "firstFrameMs": null,
+      "tabWasHidden": true,
+      "completionMs": 735.7999999523163,
+      "reply": "One, two, three, four, five, six, seven, eight,"
+    },
+    {
+      "round": 1,
+      "warmup": false,
+      "status": "Stopped",
+      "pieces": [
+        {
+          "n": 1,
+          "ms": 266.10000002384186
+        },
+        {
+          "n": 2,
+          "ms": 353.30000001192093
+        },
+        {
+          "n": 3,
+          "ms": 353.80000001192093
+        },
+        {
+          "n": 4,
+          "ms": 354.4000000357628
+        },
+        {
+          "n": 5,
+          "ms": 354.7000000476837
+        },
+        {
+          "n": 6,
+          "ms": 424.80000001192093
+        },
+        {
+          "n": 7,
+          "ms": 425.2000000476837
+        },
+        {
+          "n": 8,
+          "ms": 425.4000000357628
+        },
+        {
+          "n": 9,
+          "ms": 425.5
+        },
+        {
+          "n": 10,
+          "ms": 483.4000000357628
+        },
+        {
+          "n": 11,
+          "ms": 483.9000000357628
+        },
+        {
+          "n": 12,
+          "ms": 484.10000002384186
+        },
+        {
+          "n": 13,
+          "ms": 484.30000001192093
+        },
+        {
+          "n": 14,
+          "ms": 543.3000000119209
+        },
+        {
+          "n": 15,
+          "ms": 543.8000000119209
+        },
+        {
+          "n": 16,
+          "ms": 544.1000000238419
+        }
+      ],
+      "promptSteps": [
+        {
+          "index": 1,
+          "total": 24,
+          "ms": 9.600000023841858
+        }
+      ],
+      "firstFrameMs": null,
+      "tabWasHidden": true,
+      "completionMs": 551.9000000357628,
+      "reply": "One, two, three, four, five, six, seven, eight,"
+    },
+    {
+      "round": 2,
+      "warmup": false,
+      "status": "Stopped",
+      "pieces": [
+        {
+          "n": 1,
+          "ms": 254.39999997615814
+        },
+        {
+          "n": 2,
+          "ms": 342
+        },
+        {
+          "n": 3,
+          "ms": 342.30000001192093
+        },
+        {
+          "n": 4,
+          "ms": 342.39999997615814
+        },
+        {
+          "n": 5,
+          "ms": 342.60000002384186
+        },
+        {
+          "n": 6,
+          "ms": 402.10000002384186
+        },
+        {
+          "n": 7,
+          "ms": 403.60000002384186
+        },
+        {
+          "n": 8,
+          "ms": 404.60000002384186
+        },
+        {
+          "n": 9,
+          "ms": 405
+        },
+        {
+          "n": 10,
+          "ms": 463
+        },
+        {
+          "n": 11,
+          "ms": 463.39999997615814
+        },
+        {
+          "n": 12,
+          "ms": 463.69999998807907
+        },
+        {
+          "n": 13,
+          "ms": 464
+        },
+        {
+          "n": 14,
+          "ms": 522.1999999880791
+        },
+        {
+          "n": 15,
+          "ms": 522.6000000238419
+        },
+        {
+          "n": 16,
+          "ms": 522.8999999761581
+        }
+      ],
+      "promptSteps": [
+        {
+          "index": 1,
+          "total": 24,
+          "ms": 7.699999988079071
+        }
+      ],
+      "firstFrameMs": null,
+      "tabWasHidden": true,
+      "completionMs": 531.3000000119209,
+      "reply": "One, two, three, four, five, six, seven, eight,"
+    },
+    {
+      "round": 3,
+      "warmup": false,
+      "status": "Stopped",
+      "pieces": [
+        {
+          "n": 1,
+          "ms": 263.89999997615814
+        },
+        {
+          "n": 2,
+          "ms": 373.5
+        },
+        {
+          "n": 3,
+          "ms": 373.7999999523163
+        },
+        {
+          "n": 4,
+          "ms": 374.0999999642372
+        },
+        {
+          "n": 5,
+          "ms": 374.2999999523163
+        },
+        {
+          "n": 6,
+          "ms": 430.19999998807907
+        },
+        {
+          "n": 7,
+          "ms": 430.5
+        },
+        {
+          "n": 8,
+          "ms": 430.7999999523163
+        },
+        {
+          "n": 9,
+          "ms": 431.0999999642372
+        },
+        {
+          "n": 10,
+          "ms": 550.6999999880791
+        },
+        {
+          "n": 11,
+          "ms": 551
+        },
+        {
+          "n": 12,
+          "ms": 553.8999999761581
+        },
+        {
+          "n": 13,
+          "ms": 558.5
+        },
+        {
+          "n": 14,
+          "ms": 616.1999999880791
+        },
+        {
+          "n": 15,
+          "ms": 617
+        },
+        {
+          "n": 16,
+          "ms": 617.1999999880791
+        }
+      ],
+      "promptSteps": [
+        {
+          "index": 1,
+          "total": 24,
+          "ms": 11.299999952316284
+        }
+      ],
+      "firstFrameMs": null,
+      "tabWasHidden": true,
+      "completionMs": 629.0999999642372,
+      "reply": "One, two, three, four, five, six, seven, eight,"
+    }
+  ],
+  "shortEos": "Complete · 50 tokens · 36.2 tok/s",
+  "followUpFirstUncached": {
+    "index": 74,
+    "total": 92,
+    "ms": 4.5
+  },
+  "benchmarkCancelPreservedChat": true,
+  "prefillCancelRestoredInput": true,
+  "postCancelTokens": 2,
+  "samples": [],
+  "load": {
+    "type": "ready",
+    "check": "GPU check passed · 513, 279, 4252, 10926",
+    "engine": "resident-mtp-signed",
+    "drafting": "checkpoint MTP with suffix proposals",
+    "memory": {
+      "gpuWeightBytes": 2176204800,
+      "gpuScratchBytes": 1998864,
+      "workerFloatWeightBytes": 36642820,
+      "nativeMathTableBytes": 15043172,
+      "embeddingCacheBytes": 65536,
+      "gpuOwnedBytes": 2287612088,
+      "workerSessionAndCodecBytes": 0,
+      "physicalFootprintBytes": null
+    },
+    "profile": false,
+    "loadMs": 3868.900000035763,
+    "firstUseMs": 265.19999998807907,
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "description": "",
+      "isFallbackAdapter": false
+    }
+  },
+  "checkpoint": {
+    "sha256": "f5c58975ec36d91fa561ee1636d41455ddd26970a9ac1f507afbc1fad0424d33",
+    "name": "dovetail-4-tok03500.2M.whittlebin",
+    "size": 4219157708,
+    "mtime": 1794210955313
+  },
+  "sourceHashes": {
+    "bench/diagnose.mjs": "f78591ecfa3e97c7aeb5307ca8558a42c56e7ca609ab679e9c034f57e9563d1c",
+    "bench/hash-worker.mjs": "4f4df6be9b7eb0fe5343490553203a820886670dfa600b1afc84b7ede3d6c16b",
+    "bench/hash.mjs": "c49bc64c47a070761c0ab6c491ea5a27e6887da15aa23415a4cfb216a9701c1f",
+    "bench/kernel-sweep.mjs": "4e0ba5205eeba622c3f14779128bb4b36cfb81b904f6974ef5b2431030f10848",
+    "bench/math-check.mjs": "ac20c3b2e7528c7ea48285a6deab9399735df6d4ad67d20cfdc87e61ef613405",
+    "bench/memory.mjs": "df5aa016392b9ab02bf169f5583f699919a206720c150f964714b64779037f8a",
+    "bench/native-trace.mjs": "882cec00ced22333043a985d2cfb9530f8894a3a3789202dbcf47248e5123fe0",
+    "bench/panel.mjs": "1776051212cd0fc575bdb48adfa097a3ef14bd9d4104670300ad670e39c3cfdd",
+    "bench/report.mjs": "dc9b48ee136f1ea37b818bfb177617466afe522f932acefa40f1c91e64d6c2c6",
+    "bench/workloads.mjs": "85f9a147e3be2fe133b2a2e0b73618fae5053aab21025bcf8d07a94e53857717",
+    "chat.mjs": "15c501ed438bdf72fe3fed9a8599763b6110209fbbb9da18b4960b99e676e1bd",
+    "embedding.mjs": "b9113a2c94c66e8eb4b6217c24dfb21d4f88731b3ce9ba8f1968de2342861485",
+    "forward.mjs": "f43ac710ab6c43782c40965f06bb29ea351930f5073a77d1704c05106841fcd7",
+    "inference.mjs": "30370d4f93be2a7fab92750c1302b4d3551815336eabfde6a206f0e8a5712170",
+    "kernels/ballot-pack.mjs": "d14ed46ff4528273ce7e9d551bb453a6ba9cabebb57d5723264b63caed04b458",
+    "kernels/batch.mjs": "169edd0c8df5a0983efa203292f53b83fbfaea93987afa7cc419fd3ea59c7d62",
+    "kernels/bulk-delta.mjs": "85266fe2ad359584a65bc8d15b7dfd7fe3bbd9d15ec214b1504e123402cae06d",
+    "kernels/decoder-shaders.mjs": "122411da767ca96d0864d9c0839eb650332f4c41462afa76c26047d92d68ff79",
+    "kernels/int8-gemm.mjs": "c1f8fb7496ebd5f4352e0f478275c9adba262f840148a406eb46369b20af06d5",
+    "kernels/lookahead.mjs": "377e2c254b6194c7032d7a3138b7ed076371e0f3e2a770e66d29ddac84c5a589",
+    "kernels/mtp.mjs": "6a30dd40ad5c566f2a46192e66ea3d0a1324d44849ec2615f752c2e1876fe1ae",
+    "kernels/native-math.bin.gz": "83c3384717ea70fe1ec8baee0bb658f24fcc9b3f1d37a99b96095624e0f64a11",
+    "kernels/native-math.mjs": "95569cf64ed4a8ae41a2e200e0e16e21ad694fdf59f03f2017b9634eb07a7f58",
+    "kernels/ordered-sum.mjs": "0d0299944289b01738b25470a4e75a18063ed3088643fd9fc0ea1e535a70e6f7",
+    "kernels/precision.mjs": "277ae3143596ad7425082b01635c9ffc75ec6818eaedc8a2d86ffc7aadfd869a",
+    "kernels/prefill.mjs": "2737b182fa21e4fc17152d3b783ff1ad3accc74c8044d67353af07696fe43fe0",
+    "kernels/quant-dot.mjs": "c99ab1ed30429e69a481efa03e6cf2c1f0d364c11620ad7a68749c4c50e556b1",
+    "kernels/recurrence.mjs": "c0e3bd7ce52fd08c7007f84836a308b764e9b9e3a1c8c144cee3dbe5ba69a505",
+    "kernels/recurrence.wasm": "63af7bc96a25f965113c4861366cb0e3302c9f329686a5a690a22c45dbe70f1c",
+    "kernels/resident.mjs": "a84379bb53ddfc851d60ee9a3a5ffd2600c7521efa887d70b71f9f5a5d5146d2",
+    "kernels/webgpu.mjs": "535e2b852d9d6373e910aaf6d69bd6b816b55910fad917965a00849d688a9cae",
+    "model.mjs": "33a6e81405c3fa0fd670d4ec39cc54c7379eedce5adae4d9e01e13944d222764",
+    "projection.mjs": "b6c435663fc69b2dcd7fbaa001ee62b09c70ff183e57aa7b3e00326741f3b66a",
+    "tokenizer.mjs": "3f73b14aba0f5caf942b4561ffe972c97f119bbe053bc18fea8a1f933d5ae56a",
+    "worker.mjs": "e3bb4c7b74ddb106234f44a9702aac083ee72ddec17ba4346c44218a273be080"
+  },
+  "automation": {
+    "headless": false,
+    "profile": "fresh temporary",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "chrome": "Chrome/158.0.8127.36",
+  "gpu": [
+    {
+      "vendorId": 4203,
+      "deviceId": 0,
+      "vendorString": "Google Inc. (Apple)",
+      "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Version 26.7.2 (Build 25G332))",
+      "driverVendor": "Apple",
+      "driverVersion": "26.7.2"
+    }
+  ],
+  "host": {
+    "start": {
+      "loadAverage": [
+        4.693359375,
+        9.265625,
+        12.701171875
+      ],
+      "availableHostMemoryBytes": 890290176,
+      "totalHostMemoryBytes": 17179869184
+    },
+    "end": {
+      "loadAverage": [
+        4.59912109375,
+        9.09228515625,
+        12.59912109375
+      ],
+      "availableHostMemoryBytes": 461799424,
+      "totalHostMemoryBytes": 17179869184
+    }
+  },
+  "hostDisplay": {
+    "start": "locked",
+    "end": "locked"
+  }
+}

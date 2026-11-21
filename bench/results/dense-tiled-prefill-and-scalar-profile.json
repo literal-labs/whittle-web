@@ -1,0 +1,749 @@
+{
+  "schema": 1,
+  "created": "2026-11-21T01:40:19.467Z",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "checkpoint": {
+    "name": "dovetail-4-tok03500.2M.whittlebin",
+    "bytes": 4219157708,
+    "sha256": "f5c58975ec36d91fa561ee1636d41455ddd26970a9ac1f507afbc1fad0424d33",
+    "hashSource": "runner file stream"
+  },
+  "sourceHashes": {
+    "index.html": "ad568a99d6380c7373620a40ce7bfc74094b6a7d3543074b17487ba242e832da",
+    "chat.mjs": "22b5e20b6a1406be74e64e38458076605b73db5b726d13a658c613a84ed8757a",
+    "worker.mjs": "3d2d364de1d01eddb1003311b80797d62a2f10fa2b08827e8bae09e52b3cd1a3",
+    "inference.mjs": "6de524c531f75c34f15b5fbadabe158e4100873ccb4fd6881741454b2dfdeeca",
+    "embedding.mjs": "b9113a2c94c66e8eb4b6217c24dfb21d4f88731b3ce9ba8f1968de2342861485",
+    "model.mjs": "033bc6a2ad4bc3fa7f59e04f7313fedca5fb02e944fb991d74e609fabf0c5e2b",
+    "kernels/mtp.mjs": "db4ef92b96ad6c2ea0223e43b0bb7b6706dbb3daa72c1393ba6fd7fb381f8862",
+    "kernels/lookahead.mjs": "1c978fba0457df148c9d8770b867c3a18388cc411eb988b45f9e34350c4f0d93",
+    "kernels/ballot-pack.mjs": "fe64e8bf5c6c0ae112400f85bd11cadba831e1a1e804fbf89d6e532428c1478d",
+    "kernels/bulk-delta.mjs": "52c60486d7f957c52a9257e2a82f0f6b7b0dabc5eab327bd76696cc94552c538",
+    "kernels/quant-dot.mjs": "bf0b7e863386d3b3a47565f14129ee00663a61a7c552a1805b46d5f0af7574a9",
+    "kernels/native-math.mjs": "95569cf64ed4a8ae41a2e200e0e16e21ad694fdf59f03f2017b9634eb07a7f58",
+    "kernels/native-math.bin.gz": "83c3384717ea70fe1ec8baee0bb658f24fcc9b3f1d37a99b96095624e0f64a11",
+    "kernels/prefill.mjs": "3ca3f858214a905d0132f03665f0012ef11db8ab8aa101aeb10af5c1c8d35c29",
+    "kernels/ordered-sum.mjs": "0d0299944289b01738b25470a4e75a18063ed3088643fd9fc0ea1e535a70e6f7",
+    "kernels/precision.mjs": "277ae3143596ad7425082b01635c9ffc75ec6818eaedc8a2d86ffc7aadfd869a",
+    "kernels/batch.mjs": "169edd0c8df5a0983efa203292f53b83fbfaea93987afa7cc419fd3ea59c7d62",
+    "kernels/decoder-shaders.mjs": "122411da767ca96d0864d9c0839eb650332f4c41462afa76c26047d92d68ff79",
+    "kernels/resident.mjs": "5559e3ad48a05d778f7ec6c846ca48e22e38c26bf8daa2f9dbc0578bd67f617a",
+    "kernels/webgpu.mjs": "38a39aa55a6707e1f0056e486d2eafaf8297a6f948272e02250eaa85f2c19c09",
+    "kernels/recurrence.wasm": "63af7bc96a25f965113c4861366cb0e3302c9f329686a5a690a22c45dbe70f1c",
+    "kernels/recurrence.mjs": "c0e3bd7ce52fd08c7007f84836a308b764e9b9e3a1c8c144cee3dbe5ba69a505",
+    "projection.mjs": "b6c435663fc69b2dcd7fbaa001ee62b09c70ff183e57aa7b3e00326741f3b66a",
+    "forward.mjs": "f43ac710ab6c43782c40965f06bb29ea351930f5073a77d1704c05106841fcd7",
+    "tokenizer.mjs": "3f73b14aba0f5caf942b4561ffe972c97f119bbe053bc18fea8a1f933d5ae56a",
+    "bench/workloads.mjs": "85f9a147e3be2fe133b2a2e0b73618fae5053aab21025bcf8d07a94e53857717",
+    "bench/panel.mjs": "bc7b4e5212aa5ac5989a4cdb907f5decdbe21b63e5eab38bd0a685c1e6caa68b",
+    "bench/memory.mjs": "304cadbd8d05fdf83eb90204d104d52aef995e66ef47d1172a814602809a977c",
+    "bench/report.mjs": "dc9b48ee136f1ea37b818bfb177617466afe522f932acefa40f1c91e64d6c2c6",
+    "bench/fixtures/ios.json": "02ded402f52dcb888a2ca5968b574e99c0efa37a123417f81b734b9187f46751",
+    "bench/hash.mjs": "c49bc64c47a070761c0ab6c491ea5a27e6887da15aa23415a4cfb216a9701c1f",
+    "bench/hash-worker.mjs": "4f4df6be9b7eb0fe5343490553203a820886670dfa600b1afc84b7ede3d6c16b"
+  },
+  "load": {
+    "type": "ready",
+    "check": "GPU check passed · 513, 279, 4252, 10926",
+    "engine": "resident-tiled",
+    "drafting": "disabled",
+    "memory": {
+      "gpuWeightBytes": 2078883840,
+      "gpuScratchBytes": 1998880,
+      "workerFloatWeightBytes": 36370436,
+      "nativeMathTableBytes": 15043172,
+      "gpuOwnedBytes": 2164185664,
+      "workerSessionAndCodecBytes": 0,
+      "physicalFootprintBytes": null
+    },
+    "profile": true,
+    "loadMs": 2539.399999976158,
+    "firstUseMs": 391.4000000357628,
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "description": "",
+      "isFallbackAdapter": false
+    }
+  },
+  "archive": "iphone_bench_iPhone_17_Pro_Max_2026-11-20.zip",
+  "archiveSha256": "5e1d0ca3cfd48b7aca47ea44422297556a8bd3de779585fee53142dcd3684413",
+  "nativeComparison": {
+    "device": "iPhone 17 Pro Max",
+    "checkpoint": {
+      "file": "whittle-9b.whittlebin",
+      "sha256": "10983aac71a78452dae9380f161e6a3a9adb54a9d2afc9aece42ede6d2a09331",
+      "bytes": 2470984844
+    },
+    "measurements": {
+      "phone": {
+        "device": "iPhone 17 Pro Max",
+        "product": "iPhone18,2",
+        "os": "26.5.2",
+        "os_build": "23F84",
+        "gpu": "Apple A19 Pro GPU",
+        "apple10": true,
+        "apple9": true,
+        "gpu_budget": 8589950976,
+        "ram": 12262113280,
+        "lowpower": false,
+        "battery": {
+          "level": 1,
+          "state": "full"
+        }
+      },
+      "synthetic": {
+        "tg128": {
+          "tps": 27.330600984969237,
+          "thermal": [
+            "nominal",
+            "nominal"
+          ],
+          "battery": {
+            "level": 1,
+            "state": "full"
+          },
+          "footprint": {
+            "now": 113706456,
+            "peak": 114214360
+          }
+        },
+        "pp512": {
+          "tps": 661.6089761730315,
+          "thermal": [
+            "nominal",
+            "nominal"
+          ]
+        },
+        "ttft128": {
+          "s": 0.229155,
+          "thermal": [
+            "nominal",
+            "nominal"
+          ]
+        },
+        "ttft512": {
+          "s": 0.805343,
+          "thermal": [
+            "nominal",
+            "nominal"
+          ]
+        },
+        "ttft1024": {
+          "s": 1.555401,
+          "thermal": [
+            "nominal",
+            "nominal"
+          ]
+        },
+        "ttft4096": {
+          "s": 6.359056,
+          "thermal": [
+            "nominal",
+            "nominal"
+          ]
+        },
+        "depth4096": {
+          "tps": 25.393474868891307,
+          "thermal": [
+            "nominal",
+            "nominal"
+          ],
+          "footprint": {
+            "now": 518505944,
+            "peak": 547341784
+          }
+        }
+      },
+      "generation": {
+        "runs": [
+          {
+            "prompt": "code",
+            "sampler": "greedy",
+            "line": "prompt 42 tok, 244.6 tok/s prefill | 512 generated, 26.77 tok/s decode | ttft 0.172s | steps 511, drafts 0 accepted 0 (0%)",
+            "n_gen": 512,
+            "tps": 26.77,
+            "ttft_s": 0.172,
+            "drafts": 0,
+            "accepted": 0,
+            "thermal": [
+              "nominal",
+              "fair"
+            ],
+            "battery": {
+              "level": 1,
+              "state": "full"
+            }
+          },
+          {
+            "prompt": "arith",
+            "sampler": "greedy",
+            "line": "prompt 61 tok, 309.5 tok/s prefill | 512 generated, 26.45 tok/s decode | ttft 0.197s | steps 511, drafts 0 accepted 0 (0%)",
+            "n_gen": 512,
+            "tps": 26.45,
+            "ttft_s": 0.197,
+            "drafts": 0,
+            "accepted": 0,
+            "thermal": [
+              "nominal",
+              "nominal"
+            ],
+            "battery": {
+              "level": 1,
+              "state": "full"
+            }
+          },
+          {
+            "prompt": "prose",
+            "sampler": "greedy",
+            "line": "prompt 25 tok, 143.6 tok/s prefill | 512 generated, 26.50 tok/s decode | ttft 0.174s | steps 511, drafts 0 accepted 0 (0%)",
+            "n_gen": 512,
+            "tps": 26.5,
+            "ttft_s": 0.174,
+            "drafts": 0,
+            "accepted": 0,
+            "thermal": [
+              "nominal",
+              "nominal"
+            ],
+            "battery": {
+              "level": 1,
+              "state": "full"
+            }
+          },
+          {
+            "prompt": "copy",
+            "sampler": "greedy",
+            "line": "prompt 485 tok, 615.0 tok/s prefill | 447 generated, 27.29 tok/s decode | ttft 0.789s | steps 446, drafts 0 accepted 0 (0%)",
+            "n_gen": 447,
+            "tps": 27.29,
+            "ttft_s": 0.789,
+            "drafts": 0,
+            "accepted": 0,
+            "thermal": [
+              "nominal",
+              "nominal"
+            ],
+            "battery": {
+              "level": 1,
+              "state": "full"
+            }
+          }
+        ],
+        "tps_mean": 26.752499999999998,
+        "tps_weighted": 26.73099502911245,
+        "ttft_median_s": 0.1855,
+        "accepted": "0 of 0"
+      },
+      "drafting": {
+        "mtp1": {
+          "runs": [
+            {
+              "prompt": "code",
+              "sampler": "greedy",
+              "line": "prompt 42 tok, 210.8 tok/s prefill | 512 generated, 40.32 tok/s decode | ttft 0.199s | steps 272, drafts 272 accepted 240 (88%)",
+              "n_gen": 512,
+              "tps": 40.32,
+              "ttft_s": 0.199,
+              "drafts": 272,
+              "accepted": 240,
+              "thermal": [
+                "fair",
+                "fair"
+              ],
+              "battery": {
+                "level": 1,
+                "state": "full"
+              }
+            },
+            {
+              "prompt": "arith",
+              "sampler": "greedy",
+              "line": "prompt 61 tok, 266.9 tok/s prefill | 512 generated, 42.40 tok/s decode | ttft 0.229s | steps 265, drafts 265 accepted 246 (93%)",
+              "n_gen": 512,
+              "tps": 42.4,
+              "ttft_s": 0.229,
+              "drafts": 265,
+              "accepted": 246,
+              "thermal": [
+                "nominal",
+                "nominal"
+              ],
+              "battery": {
+                "level": 1,
+                "state": "full"
+              }
+            },
+            {
+              "prompt": "prose",
+              "sampler": "greedy",
+              "line": "prompt 25 tok, 137.1 tok/s prefill | 512 generated, 36.65 tok/s decode | ttft 0.182s | steps 297, drafts 297 accepted 215 (72%)",
+              "n_gen": 512,
+              "tps": 36.65,
+              "ttft_s": 0.182,
+              "drafts": 297,
+              "accepted": 215,
+              "thermal": [
+                "nominal",
+                "nominal"
+              ],
+              "battery": {
+                "level": 1,
+                "state": "full"
+              }
+            },
+            {
+              "prompt": "copy",
+              "sampler": "greedy",
+              "line": "prompt 485 tok, 574.1 tok/s prefill | 447 generated, 42.57 tok/s decode | ttft 0.845s | steps 225, drafts 225 accepted 221 (98%)",
+              "n_gen": 447,
+              "tps": 42.57,
+              "ttft_s": 0.845,
+              "drafts": 225,
+              "accepted": 221,
+              "thermal": [
+                "nominal",
+                "nominal"
+              ],
+              "battery": {
+                "level": 1,
+                "state": "full"
+              }
+            }
+          ],
+          "tps_mean": 40.485,
+          "tps_weighted": 40.26868279306626,
+          "ttft_median_s": 0.21400000000000002,
+          "accepted": "922 of 1059"
+        },
+        "mtp2": {
+          "runs": [
+            {
+              "prompt": "code",
+              "sampler": "greedy",
+              "line": "prompt 42 tok, 230.0 tok/s prefill | 512 generated, 46.32 tok/s decode | ttft 0.183s | steps 197, drafts 394 accepted 314 (80%)",
+              "n_gen": 512,
+              "tps": 46.32,
+              "ttft_s": 0.183,
+              "drafts": 394,
+              "accepted": 314,
+              "thermal": [
+                "fair",
+                "fair"
+              ],
+              "battery": {
+                "level": 1,
+                "state": "full"
+              }
+            },
+            {
+              "prompt": "arith",
+              "sampler": "greedy",
+              "line": "prompt 61 tok, 292.1 tok/s prefill | 512 generated, 51.69 tok/s decode | ttft 0.209s | steps 186, drafts 372 accepted 326 (88%)",
+              "n_gen": 512,
+              "tps": 51.69,
+              "ttft_s": 0.209,
+              "drafts": 372,
+              "accepted": 326,
+              "thermal": [
+                "nominal",
+                "nominal"
+              ],
+              "battery": {
+                "level": 1,
+                "state": "full"
+              }
+            },
+            {
+              "prompt": "prose",
+              "sampler": "greedy",
+              "line": "prompt 25 tok, 138.7 tok/s prefill | 512 generated, 40.03 tok/s decode | ttft 0.180s | steps 230, drafts 460 accepted 282 (61%)",
+              "n_gen": 512,
+              "tps": 40.03,
+              "ttft_s": 0.18,
+              "drafts": 460,
+              "accepted": 282,
+              "thermal": [
+                "nominal",
+                "nominal"
+              ],
+              "battery": {
+                "level": 1,
+                "state": "full"
+              }
+            },
+            {
+              "prompt": "copy",
+              "sampler": "greedy",
+              "line": "prompt 485 tok, 573.0 tok/s prefill | 447 generated, 52.08 tok/s decode | ttft 0.846s | steps 152, drafts 304 accepted 294 (97%)",
+              "n_gen": 447,
+              "tps": 52.08,
+              "ttft_s": 0.846,
+              "drafts": 304,
+              "accepted": 294,
+              "thermal": [
+                "nominal",
+                "nominal"
+              ],
+              "battery": {
+                "level": 1,
+                "state": "full"
+              }
+            }
+          ],
+          "tps_mean": 47.53,
+          "tps_weighted": 46.84388310913718,
+          "ttft_median_s": 0.196,
+          "accepted": "1216 of 1530"
+        }
+      }
+    }
+  },
+  "hostThermalState": "unavailable",
+  "mode": "single",
+  "suite": "ttft128,profile-decode",
+  "cooldownSeconds": 0,
+  "settings": {
+    "sampling": "greedy",
+    "archivedMtp": 0,
+    "seed": 1,
+    "contexts": "per archived job",
+    "weightsRetained": true,
+    "sessionResetPerRun": true
+  },
+  "workloads": [
+    {
+      "name": "ttft128",
+      "kind": "synthetic",
+      "context": 144,
+      "timing": "prompt:128",
+      "argsSha256": "a7adc763b00208d4725afaec20240167177d4b4a03d905e160d9edab26145070"
+    },
+    {
+      "name": "profile-decode",
+      "kind": "synthetic",
+      "context": 64,
+      "timing": "decode:0:4"
+    }
+  ],
+  "firstVisibleMethod": "Time to first foreground animation-frame callback after appending nonempty output. Occluded observations are null.",
+  "samples": [
+    {
+      "promptTokens": 128,
+      "prefillMs": 1109.199999988079,
+      "ttftMs": 1109.199999988079,
+      "decodeMs": null,
+      "engineMs": 1109.199999988079,
+      "tokens": [],
+      "lastId": 220,
+      "reason": "complete",
+      "profile": {
+        "promptStages": {
+          "norm": {
+            "gpuMs": 10.223615999999982,
+            "passCount": 128
+          },
+          "rotate4096": {
+            "gpuMs": 19.070976000000066,
+            "passCount": 192
+          },
+          "scale4096": {
+            "gpuMs": 15.204351999999968,
+            "passCount": 192
+          },
+          "pack4096": {
+            "gpuMs": 3.604479999999998,
+            "passCount": 192
+          },
+          "dot": {
+            "gpuMs": 739.5737600000009,
+            "passCount": 256
+          },
+          "bulkConv": {
+            "gpuMs": 20.905984000000014,
+            "passCount": 48
+          },
+          "history": {
+            "gpuMs": 0.131072,
+            "passCount": 48
+          },
+          "bulkQK": {
+            "gpuMs": 5.963775999999999,
+            "passCount": 48
+          },
+          "bulkDecay": {
+            "gpuMs": 124.25625600000002,
+            "passCount": 48
+          },
+          "bulkRecurrent": {
+            "gpuMs": 70.51673600000001,
+            "passCount": 48
+          },
+          "residual": {
+            "gpuMs": 2.4903679999999992,
+            "passCount": 128
+          },
+          "gateUp": {
+            "gpuMs": 2.949119999999998,
+            "passCount": 64
+          },
+          "rotate12288": {
+            "gpuMs": 8.978431999999987,
+            "passCount": 64
+          },
+          "scale12288": {
+            "gpuMs": 10.420223999999992,
+            "passCount": 64
+          },
+          "pack12288": {
+            "gpuMs": 5.963775999999996,
+            "passCount": 64
+          },
+          "batchQ": {
+            "gpuMs": 1.572864,
+            "passCount": 16
+          },
+          "batchKV": {
+            "gpuMs": 0.45875199999999994,
+            "passCount": 16
+          },
+          "batchScores": {
+            "gpuMs": 4.390912,
+            "passCount": 16
+          },
+          "batchSoftmax": {
+            "gpuMs": 1.179648,
+            "passCount": 16
+          },
+          "batchAttend": {
+            "gpuMs": 3.6700160000000004,
+            "passCount": 16
+          }
+        },
+        "promptBatches": {
+          "tokens": 128,
+          "submissions": 2,
+          "wallMs": 1105.4000000357628
+        }
+      },
+      "memory": {
+        "gpuWeightBytes": 2078883840,
+        "gpuScratchBytes": 1998880,
+        "workerFloatWeightBytes": 36370436,
+        "nativeMathTableBytes": 15043172,
+        "gpuOwnedBytes": 2222228580,
+        "workerSessionAndCodecBytes": 0,
+        "physicalFootprintBytes": null
+      },
+      "outputTextSha256": null,
+      "name": "ttft128",
+      "kind": "synthetic",
+      "round": 1,
+      "warmup": false,
+      "generatedTokens": 0,
+      "visibleTtftMs": null,
+      "completionMs": 1111.699999988079,
+      "tabWasHidden": false,
+      "arrivalsMs": [],
+      "interTokenGapMs": null,
+      "promptTps": 115.39848539611941,
+      "decodeTps": null,
+      "streamTps": null,
+      "inputParity": "unverified",
+      "parity": "unverified"
+    },
+    {
+      "promptTokens": 0,
+      "prefillMs": 0,
+      "ttftMs": null,
+      "decodeMs": 160.30000001192093,
+      "engineMs": 160.30000001192093,
+      "tokens": [
+        513,
+        279,
+        2614,
+        25
+      ],
+      "lastId": 25,
+      "reason": "complete",
+      "profile": {
+        "command": {
+          "tokens": 4,
+          "submissions": 4,
+          "readbacks": 4,
+          "uploadBytes": 66576,
+          "downloadBytes": 16,
+          "embeddingMs": 3.200000047683716,
+          "encodeAndSubmitMs": 1.5999999642372131,
+          "wallMs": 159.70000004768372,
+          "dispatches": 3584
+        },
+        "attention input norm/encoding": {
+          "gpuMs": 16.12185599999997,
+          "dispatches": 512
+        },
+        "DeltaNet input projections": {
+          "gpuMs": 8.847359999999988,
+          "dispatches": 192
+        },
+        "DeltaNet convolution and QK norm": {
+          "gpuMs": 3.2112639999999977,
+          "dispatches": 192
+        },
+        "DeltaNet gate projections": {
+          "gpuMs": 8.912895999999986,
+          "dispatches": 96
+        },
+        "DeltaNet recurrent state and output norm": {
+          "gpuMs": 7.143423999999988,
+          "dispatches": 96
+        },
+        "attention output encoding and projection": {
+          "gpuMs": 17.43257599999998,
+          "dispatches": 512
+        },
+        "FFN input norm": {
+          "gpuMs": 7.798783999999985,
+          "dispatches": 256
+        },
+        "feed-forward": {
+          "gpuMs": 55.83667200000005,
+          "dispatches": 1408
+        },
+        "attention input projections": {
+          "gpuMs": 2.29376,
+          "dispatches": 96
+        },
+        "attention and KV": {
+          "gpuMs": 2.0316160000000005,
+          "dispatches": 160
+        },
+        "vocabulary and argmax": {
+          "gpuMs": 8.650752,
+          "dispatches": 64
+        }
+      },
+      "kernelProbe": [
+        {
+          "name": "blk.0.ffn_gate",
+          "repetitions": 24,
+          "weightBytes": 12976128,
+          "wallMs": 0.09166666616996129,
+          "gpuMs": 0.060074666666666665,
+          "effectiveWeightGBps": 216
+        },
+        {
+          "name": "blk.0.ffn_down",
+          "repetitions": 24,
+          "weightBytes": 12976128,
+          "wallMs": 0.07500000049670537,
+          "gpuMs": 0.060074666666666665,
+          "effectiveWeightGBps": 216
+        },
+        {
+          "name": "blk.0.la_in_qkv",
+          "repetitions": 24,
+          "weightBytes": 8650752,
+          "wallMs": 0.11249999950329463,
+          "gpuMs": 0.05188266666666667,
+          "effectiveWeightGBps": 166.73684210526315
+        },
+        {
+          "name": "output",
+          "repetitions": 24,
+          "weightBytes": 262225920,
+          "wallMs": 1.5416666666666667,
+          "gpuMs": 1.5045973333333331,
+          "effectiveWeightGBps": 174.2831215970962
+        }
+      ],
+      "memory": {
+        "gpuWeightBytes": 2078883840,
+        "gpuScratchBytes": 1998880,
+        "workerFloatWeightBytes": 36370436,
+        "nativeMathTableBytes": 15043172,
+        "gpuOwnedBytes": 2219247716,
+        "workerSessionAndCodecBytes": 0,
+        "physicalFootprintBytes": null
+      },
+      "outputTextSha256": null,
+      "name": "profile-decode",
+      "kind": "synthetic",
+      "round": 1,
+      "warmup": false,
+      "generatedTokens": 4,
+      "visibleTtftMs": null,
+      "completionMs": 210.89999997615814,
+      "tabWasHidden": false,
+      "arrivalsMs": [],
+      "interTokenGapMs": null,
+      "promptTps": null,
+      "decodeTps": 24.95321272428281,
+      "streamTps": null,
+      "inputParity": "unverified",
+      "parity": "unverified"
+    }
+  ],
+  "summary": [
+    {
+      "name": "ttft128",
+      "runs": 1,
+      "metrics": {
+        "completionMs": {
+          "min": 1111.699999988079,
+          "median": 1111.699999988079,
+          "max": 1111.699999988079
+        },
+        "ttftMs": {
+          "min": 1109.199999988079,
+          "median": 1109.199999988079,
+          "max": 1109.199999988079
+        },
+        "promptTps": {
+          "min": 115.39848539611941,
+          "median": 115.39848539611941,
+          "max": 115.39848539611941
+        }
+      },
+      "tokenWeightedDecodeTps": null
+    },
+    {
+      "name": "profile-decode",
+      "runs": 1,
+      "metrics": {
+        "completionMs": {
+          "min": 210.89999997615814,
+          "median": 210.89999997615814,
+          "max": 210.89999997615814
+        },
+        "decodeTps": {
+          "min": 24.95321272428281,
+          "median": 24.95321272428281,
+          "max": 24.95321272428281
+        }
+      },
+      "tokenWeightedDecodeTps": 24.95321272428281
+    }
+  ],
+  "automation": {
+    "headless": true,
+    "profile": "fresh temporary",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "chrome": "Chrome/158.0.8127.36",
+  "gpu": [
+    {
+      "vendorId": 4203,
+      "deviceId": 0,
+      "vendorString": "Google Inc. (Apple)",
+      "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Version 26.7.2 (Build 25G332))",
+      "driverVendor": "Apple",
+      "driverVersion": "26.7.2"
+    }
+  ],
+  "hostDisplay": {
+    "start": "headless",
+    "end": "headless"
+  }
+}

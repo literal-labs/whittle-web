@@ -1,0 +1,62 @@
+{
+  "rows": [
+    {
+      "batched": false,
+      "positions": 93,
+      "first": {},
+      "counts": {}
+    },
+    {
+      "batched": true,
+      "positions": 93,
+      "first": {},
+      "counts": {}
+    }
+  ],
+  "samples": [],
+  "load": {
+    "type": "ready",
+    "engine": "resident-tiled",
+    "memory": {
+      "gpuWeightBytes": 2078883840,
+      "gpuScratchBytes": 1998864,
+      "workerFloatWeightBytes": 36370436,
+      "nativeMathTableBytes": 15043172,
+      "gpuOwnedBytes": 2157356448,
+      "workerSessionAndCodecBytes": 0,
+      "physicalFootprintBytes": null
+    },
+    "profile": false,
+    "loadMs": 2891.199999988079,
+    "firstUseMs": 0.19999998807907104,
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "description": "",
+      "isFallbackAdapter": false
+    }
+  },
+  "checkpoint": {
+    "sha256": "f5c58975ec36d91fa561ee1636d41455ddd26970a9ac1f507afbc1fad0424d33",
+    "name": "dovetail-4-tok03500.2M.whittlebin",
+    "size": 4219157708,
+    "mtime": 1794210955313
+  },
+  "automation": {
+    "headless": true,
+    "profile": "fresh temporary",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "chrome": "Chrome/158.0.8127.36",
+  "gpu": [
+    {
+      "vendorId": 4203,
+      "deviceId": 0,
+      "vendorString": "Google Inc. (Apple)",
+      "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Version 26.7.2 (Build 25G332))",
+      "driverVendor": "Apple",
+      "driverVersion": "26.7.2"
+    }
+  ]
+}

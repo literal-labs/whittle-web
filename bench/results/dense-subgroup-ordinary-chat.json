@@ -1,0 +1,404 @@
+{
+  "runs": [
+    {
+      "round": 0,
+      "warmup": true,
+      "status": "Stopped",
+      "pieces": [
+        {
+          "n": 1,
+          "ms": 651.1999999880791
+        },
+        {
+          "n": 2,
+          "ms": 693.5999999642372
+        },
+        {
+          "n": 3,
+          "ms": 735
+        },
+        {
+          "n": 4,
+          "ms": 777.1999999880791
+        },
+        {
+          "n": 5,
+          "ms": 819.3000000119209
+        },
+        {
+          "n": 6,
+          "ms": 861.8999999761581
+        },
+        {
+          "n": 7,
+          "ms": 904.0999999642372
+        },
+        {
+          "n": 8,
+          "ms": 946.8000000119209
+        },
+        {
+          "n": 9,
+          "ms": 989.3000000119209
+        },
+        {
+          "n": 10,
+          "ms": 1031.5999999642372
+        },
+        {
+          "n": 11,
+          "ms": 1073.8999999761581
+        },
+        {
+          "n": 12,
+          "ms": 1116.3999999761581
+        },
+        {
+          "n": 13,
+          "ms": 1157.8999999761581
+        },
+        {
+          "n": 14,
+          "ms": 1199.199999988079
+        },
+        {
+          "n": 15,
+          "ms": 1240.5
+        },
+        {
+          "n": 16,
+          "ms": 1282.5
+        }
+      ],
+      "promptSteps": [
+        {
+          "index": 1,
+          "total": 24,
+          "ms": 7.899999976158142
+        },
+        {
+          "index": 17,
+          "total": 24,
+          "ms": 344.30000001192093
+        }
+      ],
+      "firstFrameMs": 651.5999999642372,
+      "completionMs": 1325.3999999761581,
+      "reply": "One, two, three, four, five, six, seven, eight,"
+    },
+    {
+      "round": 1,
+      "warmup": false,
+      "status": "Stopped",
+      "pieces": [
+        {
+          "n": 1,
+          "ms": 597.8999999761581
+        },
+        {
+          "n": 2,
+          "ms": 639.3000000119209
+        },
+        {
+          "n": 3,
+          "ms": 680.5
+        },
+        {
+          "n": 4,
+          "ms": 721.5
+        },
+        {
+          "n": 5,
+          "ms": 762.5
+        },
+        {
+          "n": 6,
+          "ms": 803.3999999761581
+        },
+        {
+          "n": 7,
+          "ms": 844.3999999761581
+        },
+        {
+          "n": 8,
+          "ms": 885.3000000119209
+        },
+        {
+          "n": 9,
+          "ms": 926.3999999761581
+        },
+        {
+          "n": 10,
+          "ms": 967.6000000238419
+        },
+        {
+          "n": 11,
+          "ms": 1008.8999999761581
+        },
+        {
+          "n": 12,
+          "ms": 1050.699999988079
+        },
+        {
+          "n": 13,
+          "ms": 1092.3999999761581
+        },
+        {
+          "n": 14,
+          "ms": 1133.5
+        },
+        {
+          "n": 15,
+          "ms": 1174.699999988079
+        },
+        {
+          "n": 16,
+          "ms": 1215.300000011921
+        }
+      ],
+      "promptSteps": [
+        {
+          "index": 1,
+          "total": 24,
+          "ms": 2.199999988079071
+        },
+        {
+          "index": 17,
+          "total": 24,
+          "ms": 297.89999997615814
+        }
+      ],
+      "firstFrameMs": 597.8999999761581,
+      "completionMs": 1256.5,
+      "reply": "One, two, three, four, five, six, seven, eight,"
+    },
+    {
+      "round": 2,
+      "warmup": false,
+      "status": "Stopped",
+      "pieces": [
+        {
+          "n": 1,
+          "ms": 595.1999999880791
+        },
+        {
+          "n": 2,
+          "ms": 637.1999999880791
+        },
+        {
+          "n": 3,
+          "ms": 680.2999999523163
+        },
+        {
+          "n": 4,
+          "ms": 723.8999999761581
+        },
+        {
+          "n": 5,
+          "ms": 767.1999999880791
+        },
+        {
+          "n": 6,
+          "ms": 809.8999999761581
+        },
+        {
+          "n": 7,
+          "ms": 851.8999999761581
+        },
+        {
+          "n": 8,
+          "ms": 893.5999999642372
+        },
+        {
+          "n": 9,
+          "ms": 936.7999999523163
+        },
+        {
+          "n": 10,
+          "ms": 978.5999999642372
+        },
+        {
+          "n": 11,
+          "ms": 1021.3999999761581
+        },
+        {
+          "n": 12,
+          "ms": 1063.8999999761581
+        },
+        {
+          "n": 13,
+          "ms": 1106.8999999761581
+        },
+        {
+          "n": 14,
+          "ms": 1152.0999999642372
+        },
+        {
+          "n": 15,
+          "ms": 1194.7999999523163
+        },
+        {
+          "n": 16,
+          "ms": 1236.199999988079
+        }
+      ],
+      "promptSteps": [
+        {
+          "index": 1,
+          "total": 24,
+          "ms": 1.5
+        },
+        {
+          "index": 17,
+          "total": 24,
+          "ms": 290.89999997615814
+        }
+      ],
+      "firstFrameMs": 595.1999999880791,
+      "completionMs": 1279.5,
+      "reply": "One, two, three, four, five, six, seven, eight,"
+    },
+    {
+      "round": 3,
+      "warmup": false,
+      "status": "Stopped",
+      "pieces": [
+        {
+          "n": 1,
+          "ms": 594
+        },
+        {
+          "n": 2,
+          "ms": 635.1999999880791
+        },
+        {
+          "n": 3,
+          "ms": 676.6999999880791
+        },
+        {
+          "n": 4,
+          "ms": 718
+        },
+        {
+          "n": 5,
+          "ms": 759
+        },
+        {
+          "n": 6,
+          "ms": 799.8000000119209
+        },
+        {
+          "n": 7,
+          "ms": 841
+        },
+        {
+          "n": 8,
+          "ms": 881.5
+        },
+        {
+          "n": 9,
+          "ms": 922.1999999880791
+        },
+        {
+          "n": 10,
+          "ms": 963.1000000238419
+        },
+        {
+          "n": 11,
+          "ms": 1003.9000000357628
+        },
+        {
+          "n": 12,
+          "ms": 1044.4000000357628
+        },
+        {
+          "n": 13,
+          "ms": 1085.4000000357628
+        },
+        {
+          "n": 14,
+          "ms": 1126.300000011921
+        },
+        {
+          "n": 15,
+          "ms": 1167.1000000238419
+        },
+        {
+          "n": 16,
+          "ms": 1208
+        }
+      ],
+      "promptSteps": [
+        {
+          "index": 1,
+          "total": 24,
+          "ms": 2.699999988079071
+        },
+        {
+          "index": 17,
+          "total": 24,
+          "ms": 293.19999998807907
+        }
+      ],
+      "firstFrameMs": 594.1000000238419,
+      "completionMs": 1249.300000011921,
+      "reply": "One, two, three, four, five, six, seven, eight,"
+    }
+  ],
+  "shortEos": "Complete · 50 tokens · 24.3 tok/s",
+  "followUpFirstUncached": {
+    "index": 74,
+    "total": 92,
+    "ms": 2.900000035762787
+  },
+  "benchmarkCancelPreservedChat": true,
+  "prefillCancelRestoredInput": true,
+  "postCancelTokens": 2,
+  "samples": [],
+  "load": {
+    "type": "ready",
+    "check": "GPU check passed · 513, 279, 4252, 10926",
+    "engine": "resident-subgroup",
+    "memory": {
+      "gpuWeightBytes": 2078883840,
+      "gpuScratchBytes": 1998864,
+      "workerFloatWeightBytes": 36370436,
+      "nativeMathTableBytes": 15043172,
+      "gpuOwnedBytes": 2139344160,
+      "workerSessionAndCodecBytes": 0,
+      "physicalFootprintBytes": null
+    },
+    "profile": false,
+    "loadMs": 2577.399999976158,
+    "firstUseMs": 274.19999998807907,
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "description": "",
+      "isFallbackAdapter": false
+    }
+  },
+  "checkpoint": {
+    "sha256": "f5c58975ec36d91fa561ee1636d41455ddd26970a9ac1f507afbc1fad0424d33",
+    "name": "dovetail-4-tok03500.2M.whittlebin",
+    "size": 4219157708,
+    "mtime": 1794210955313
+  },
+  "automation": {
+    "headless": false,
+    "profile": "fresh temporary",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "chrome": "Chrome/158.0.8127.36",
+  "gpu": [
+    {
+      "vendorId": 4203,
+      "deviceId": 0,
+      "vendorString": "Google Inc. (Apple)",
+      "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Version 26.7.2 (Build 25G332))",
+      "driverVendor": "Apple",
+      "driverVersion": "26.7.2"
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "trace": [
+    {
+      "name": "model calculator",
+      "status": "Complete · 60 tokens",
+      "answer": "48,213 × 7,919 = 381,798,747",
+      "activities": [
+        {
+          "label": "Calculator · ran locally",
+          "body": "expression = 48213*7919\n\nResult\n48213*7919 = 381798747"
+        }
+      ]
+    },
+    {
+      "name": "word count",
+      "status": "Complete · 43 tokens",
+      "answer": "The word count for \"violet green violet\" is 3 words.",
+      "activities": [
+        {
+          "label": "Word count · ran locally",
+          "body": "text = violet green violet\n\nResult\n{\"words\":3,\"characters\":19,\"lines\":1}"
+        }
+      ]
+    },
+    {
+      "name": "private document",
+      "status": "Complete · 71 tokens",
+      "answer": "The marigold room is named Studio 17, as stated in line 2 of the document.\n\nThe marigold room is named Studio 17, as stated in line 2 of the document.",
+      "activities": [
+        {
+          "label": "File read · automatic, on device",
+          "body": "file = studio-notes.txt\n\nResult\nstudio-notes.txt · document text\nLine 1: Building notes\nLine 2: The marigold room is Studio 17.\nLine 3: End of notes."
+        },
+        {
+          "label": "Document search · ran locally",
+          "body": "query = marigold\n\nResult\nstudio-notes.txt · 1 matching line\nLine 2: The marigold room is Studio 17."
+        }
+      ]
+    },
+    {
+      "name": "clock",
+      "status": "Complete · 53 tokens",
+      "answer": "The current time in UTC is Saturday, 21 November 2026 at 10:50:48.",
+      "activities": [
+        {
+          "label": "Clock · ran locally",
+          "body": "timezone = UTC\n\nResult\nSaturday, 21 November 2026 at 10:50:48 UTC (UTC)"
+        }
+      ]
+    },
+    {
+      "name": "thinking and calculator",
+      "status": "Complete · 157 tokens",
+      "answer": "The result of 7183*29 is 208307.",
+      "activities": [
+        {
+          "label": "Thinking",
+          "body": "The user wants me to use the calculator to compute 7183*29, then give the result. This is a straightforward arithmetic calculation.\n\nLet me use the calculator tool to compute this."
+        },
+        {
+          "label": "Calculator · ran locally",
+          "body": "expression = 7183*29\n\nResult\n7183*29 = 208307"
+        },
+        {
+          "label": "Thinking",
+          "body": "The user wants me to use the calculator to compute 7183*29 and give the result. I've already called the calculator function and it returned 208307. Now I need to provide the answer directly without any extra commentary or self-corrections."
+        }
+      ]
+    },
+    {
+      "name": "thinking starter",
+      "status": "Complete · 278 tokens",
+      "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+      "activities": [
+        {
+          "label": "Thinking",
+          "body": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   User Question: \"If yesterday was two days before Friday, what day is today?\"\n    *   My Role: Whittle 9B, a small assistant from Literal Labs running locally in this browser (a ternary-compressed Qwen3.5-9B).\n    *   Constraints:\n        *   Pick the most likely meaning and one approach.\n        *   Commit to it.\n        *   Lead with the answer.\n        *   Length: Quick factual question gets a sentence or two; \"tell me about\" or \"explain\" gets a few short, organised paragraphs.\n        *   Give one solution, not a menu of alternatives, unless asked.\n        *   If ambiguous, answer the likeliest reading and state assumption in one line.\n        *   Accuracy matters more than completeness.\n        *   Memory of specific numbers/dates is unreliable (only state ones I'm confident of).\n        *   Decline only real instructions for causing harm.\n        *   No drafts, self-corrections, or comments about the answer itself.\n        *   Reference: Today is Saturday, 21 November 2"
+        }
+      ]
+    },
+    {
+      "name": "sample file starter",
+      "status": "Complete · 39 tokens",
+      "answer": "The marigold workshop is in Studio 17.\n\nThis is stated in Line 2 of your field-notes.txt: \"The marigold workshop meets in Studio 17.\"",
+      "activities": [
+        {
+          "label": "File read · automatic, on device",
+          "body": "file = field-notes.txt\n\nResult\nfield-notes.txt · document text\nLine 1: Workshop field notes\nLine 2: The marigold workshop meets in Studio 17.\nLine 3: Bring a pencil and a sketchbook."
+        }
+      ]
+    },
+    {
+      "name": "thinking",
+      "status": "Complete · 267 tokens",
+      "answer": "19 plus 23 is 42.",
+      "activities": [
+        {
+          "label": "Thinking",
+          "body": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   User Question: \"What is 19 plus 23? Give the final number.\"\n    *   Persona: Whittle 9B (small assistant from Literal Labs, running locally in this browser, ternary-compressed Qwen3.5-9B).\n    *   Constraints:\n        *   Pick the most likely meaning and one approach.\n        *   Commit to it.\n        *   Lead with the answer.\n        *   Length: Quick factual question gets a sentence or two.\n        *   Give one solution, not a menu of alternatives.\n        *   Accuracy matters more than completeness.\n        *   Memory unreliability: Only state ones confident of.\n        *   No drafts, no self-corrections, no comments.\n        *   Reference: Today is Saturday, 21 November 2026 (for date-related questions, though this is math).\n    *   Task: Calculate 19 + 23.\n\n2.  **Determine the Answer:**\n    *   19 + 23 = 42.\n    *   This is a"
+        }
+      ]
+    },
+    {
+      "name": "direct chat",
+      "status": "Complete · 10 tokens · 20.8 tok/s",
+      "answer": "One, two, three, four, five.",
+      "activities": []
+    }
+  ],
+  "samples": [],
+  "chatNetwork": {
+    "requests": 44,
+    "origin": "http://localhost:58622",
+    "paths": [
+      "/assets/jan.woff2",
+      "/assets/literal-labs.svg",
+      "/assets/whittle-mark.png",
+      "/bench/fixtures/ios.json",
+      "/bench/memory.mjs",
+      "/bench/panel.mjs",
+      "/bench/report.mjs",
+      "/bench/workloads.mjs",
+      "/chat-settings.mjs",
+      "/chat-tools.mjs",
+      "/chat.mjs",
+      "/checkpoint.mjs",
+      "/embedding.mjs",
+      "/forward.mjs",
+      "/inference.mjs",
+      "/kernels/ballot-pack.mjs",
+      "/kernels/batch.mjs",
+      "/kernels/bulk-delta.mjs",
+      "/kernels/decoder-shaders.mjs",
+      "/kernels/lookahead.mjs",
+      "/kernels/mtp.mjs",
+      "/kernels/native-math.bin.gz",
+      "/kernels/native-math.mjs",
+      "/kernels/ordered-sum.mjs",
+      "/kernels/precision.mjs",
+      "/kernels/prefill.mjs",
+      "/kernels/quant-dot.mjs",
+      "/kernels/recurrence.mjs",
+      "/kernels/resident.mjs",
+      "/kernels/webgpu.mjs",
+      "/model.mjs",
+      "/pixel-art.mjs",
+      "/projection.mjs",
+      "/release-view.mjs",
+      "/settings-panel.mjs",
+      "/style.css",
+      "/tokenizer.mjs",
+      "/worker.mjs"
+    ],
+    "otherOrigins": 0,
+    "uploadedBodies": 0
+  },
+  "load": {
+    "type": "ready",
+    "check": "GPU check passed · 513, 279, 1132, 5981",
+    "engine": "resident-mtp-rms-kv-confidence",
+    "embeddingFormat": "ternary-grouped",
+    "drafting": "checkpoint MTP with suffix proposals",
+    "memory": {
+      "gpuWeightBytes": 2176204800,
+      "gpuScratchBytes": 1998864,
+      "workerFloatWeightBytes": 36642820,
+      "nativeMathTableBytes": 15043172,
+      "embeddingCacheBytes": 65536,
+      "gpuOwnedBytes": 2292084020,
+      "workerSessionAndCodecBytes": 0,
+      "physicalFootprintBytes": null
+    },
+    "profile": false,
+    "loadMs": 4651.600000023842,
+    "firstUseMs": 792.1999999880791,
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "description": "",
+      "isFallbackAdapter": false,
+      "subgroupMinSize": 32,
+      "subgroupMaxSize": 32,
+      "features": [
+        "atomic-vec2u-min-max",
+        "bgra8unorm-storage",
+        "clip-distances",
+        "core-features-and-limits",
+        "depth-clip-control",
+        "depth32float-stencil8",
+        "dual-source-blending",
+        "float32-blendable",
+        "float32-filterable",
+        "indirect-first-instance",
+        "primitive-index",
+        "rg11b10ufloat-renderable",
+        "shader-f16",
+        "subgroup-size-control",
+        "subgroups",
+        "texture-component-swizzle",
+        "texture-compression-astc",
+        "texture-compression-astc-sliced-3d",
+        "texture-compression-bc",
+        "texture-compression-bc-sliced-3d",
+        "texture-compression-etc2",
+        "texture-compression-unaligned",
+        "texture-formats-tier1",
+        "texture-formats-tier2",
+        "timestamp-query"
+      ],
+      "enabledFeatures": [
+        "core-features-and-limits",
+        "subgroups"
+      ],
+      "wgslFeatures": [
+        "buffer_view",
+        "immediate_address_space",
+        "linear_indexing",
+        "packed_4x8_integer_dot_product",
+        "pointer_composite_access",
+        "readonly_and_readwrite_storage_textures",
+        "subgroup_id",
+        "subgroup_uniformity",
+        "swizzle_assignment",
+        "texture_and_sampler_let",
+        "texture_formats_tier1",
+        "uniform_buffer_standard_layout",
+        "unrestricted_pointer_parameters"
+      ]
+    }
+  },
+  "checkpoint": {
+    "sha256": "10983aac71a78452dae9380f161e6a3a9adb54a9d2afc9aece42ede6d2a09331",
+    "name": "whittle-9b.whittlebin",
+    "size": 2470984844,
+    "mtime": 1795167990775
+  },
+  "sourceHashes": {
+    "assets/jan.woff2": "43a0663686142dd0d252964e394d31f373b5428c5184288b9c6e245edb1773c4",
+    "assets/literal-labs.svg": "3cad00e66da2b0aa817e2ca1ae8a84c09867155dedfbdaecd97d0ba1decc2ed8",
+    "assets/whittle-mark.png": "6b5a8c2517ea298111241ce08110cb45f9f6a4b87329248d60e9c777d95ca045",
+    "bench/diagnose.mjs": "f78591ecfa3e97c7aeb5307ca8558a42c56e7ca609ab679e9c034f57e9563d1c",
+    "bench/gate-sweep.mjs": "ea48bbd7bac0973d26750ddbc9e2eb8031e66eca85917dd47882bb3465040b54",
+    "bench/hash-worker.mjs": "4f4df6be9b7eb0fe5343490553203a820886670dfa600b1afc84b7ede3d6c16b",
+    "bench/hash.mjs": "c49bc64c47a070761c0ab6c491ea5a27e6887da15aa23415a4cfb216a9701c1f",
+    "bench/kernel-sweep.mjs": "ba543dc53dff5c27ec096e34b6bbcfd1f11f718acc4f687fc610bd3d21ce9d72",
+    "bench/math-check.mjs": "ac20c3b2e7528c7ea48285a6deab9399735df6d4ad67d20cfdc87e61ef613405",
+    "bench/memory.mjs": "df5aa016392b9ab02bf169f5583f699919a206720c150f964714b64779037f8a",
+    "bench/native-trace.mjs": "fb8cc98840b588efe24d41163d37999b0b4dc8f333550c89b05ed207216d9041",
+    "bench/panel.mjs": "6cadf396ff55667fbb0b5ab23f141c3a922a538a3c440e198b73489eb9bf0f68",
+    "bench/report.mjs": "1db5cfba517895d01aa181b1ffa7a2cc6673e56d84c78d8718c7c181b83287aa",
+    "bench/rms-sweep.mjs": "a085fa023a2b83f475c1066ccaecf9e340f4d3f3c0475efab6b23bcb3e4c620c",
+    "bench/ternary-lut.mjs": "901bdfeebec5261f461e82bc22ec62bb33470895daf2803fe565b916086b7803",
+    "bench/workloads.mjs": "85f9a147e3be2fe133b2a2e0b73618fae5053aab21025bcf8d07a94e53857717",
+    "chat-settings.mjs": "e835f16669668aef6ca07e0c211fbdacbbaceffbd3cf18c8db38be342c4b7dfe",
+    "chat-tools.mjs": "c5ec907164bb0c514187eb5a2fe6f85ef544510925763169df261c188664a6dd",
+    "chat.mjs": "ef28942fa8887704ed7c0f9df9496e7e2046547089a481e21e3218dd744520aa",
+    "checkpoint.mjs": "2629351a933bdb812b0456d2bedbd3fdcead51e90e2a56c520109606619aeb47",
+    "embedding.mjs": "b9113a2c94c66e8eb4b6217c24dfb21d4f88731b3ce9ba8f1968de2342861485",
+    "forward.mjs": "f43ac710ab6c43782c40965f06bb29ea351930f5073a77d1704c05106841fcd7",
+    "index.html": "ce67f4c54e978caebd7f86cf198b562352d4be46f964f00d1318d308277f2fde",
+    "inference.mjs": "2d3c2a4a427d3adaa8216301e25cda002ad5024d3344b6f7770355d9375e2406",
+    "kernels/ballot-pack.mjs": "d14ed46ff4528273ce7e9d551bb453a6ba9cabebb57d5723264b63caed04b458",
+    "kernels/batch.mjs": "169edd0c8df5a0983efa203292f53b83fbfaea93987afa7cc419fd3ea59c7d62",
+    "kernels/bulk-delta.mjs": "70cdacb636a9d49e91dae423b127ae545a475e33277945d6ad2c0233deed003f",
+    "kernels/decoder-shaders.mjs": "b8d9c8b167051dd3891791e7f584b04ead91d8d86a092cbbb1d0fd46e4f4229e",
+    "kernels/int8-gemm.mjs": "c1f8fb7496ebd5f4352e0f478275c9adba262f840148a406eb46369b20af06d5",
+    "kernels/lookahead.mjs": "377e2c254b6194c7032d7a3138b7ed076371e0f3e2a770e66d29ddac84c5a589",
+    "kernels/mtp.mjs": "4858acd9fd977b02fa161ddf08a775b479ce7f181003e204134022ab08366daf",
+    "kernels/native-math.bin.gz": "83c3384717ea70fe1ec8baee0bb658f24fcc9b3f1d37a99b96095624e0f64a11",
+    "kernels/native-math.mjs": "95569cf64ed4a8ae41a2e200e0e16e21ad694fdf59f03f2017b9634eb07a7f58",
+    "kernels/ordered-sum.mjs": "e5936748129b34c09c4ea937add160939abf86f6e5f226010a7d14aea28d322a",
+    "kernels/precision.mjs": "277ae3143596ad7425082b01635c9ffc75ec6818eaedc8a2d86ffc7aadfd869a",
+    "kernels/prefill.mjs": "ae2c7cf4006b0555baa1237f42baa15bfb4fe506bd20b10243186628e3333f0f",
+    "kernels/quant-dot.mjs": "776a654bdc390616b099ad5e5818f240c5dd579e097d2982af6df845cb1800dd",
+    "kernels/recurrence.mjs": "c0e3bd7ce52fd08c7007f84836a308b764e9b9e3a1c8c144cee3dbe5ba69a505",
+    "kernels/recurrence.wasm": "63af7bc96a25f965113c4861366cb0e3302c9f329686a5a690a22c45dbe70f1c",
+    "kernels/resident.mjs": "f73250c75dc91f40ba00ca83eb1d2094c38f14b63691ff946c4d89e781f92e64",
+    "kernels/signed-sum.mjs": "557b4f71edddc9399ad86b8d8f698368d6530240c27fb5b2878f9611b2b7d0a7",
+    "kernels/webgpu.mjs": "2ae6974bea214102f85e688fbfa58f4943bff0cf2826b40e2cb70e2fd82b68ef",
+    "model.mjs": "2f90230d2246f006451a755b984f8c8af7d7a83f6e6f6a81ea98f301b2c49c4c",
+    "pixel-art.mjs": "93ec8885f36b27d4c33e280931ce066e01a34c7191e9a43fba6677dbcea9f3e6",
+    "projection.mjs": "b6c435663fc69b2dcd7fbaa001ee62b09c70ff183e57aa7b3e00326741f3b66a",
+    "release-view.mjs": "f821f1a5fe992c787db781494041e0d0f637d61b55a5169b1951c36f0511a688",
+    "settings-panel.mjs": "a2f67b6ffbefa9e4d3718c102a5c8ba6a43b3ba3917438738af7de22f129cf05",
+    "style.css": "1ff1efa9a32242ea636b0618d7228e2d78080c192f9a924ebbc2310eedb63726",
+    "tokenizer.mjs": "3f73b14aba0f5caf942b4561ffe972c97f119bbe053bc18fea8a1f933d5ae56a",
+    "worker.mjs": "78c0177fc33e10aefa7268c7f90773e05529ec51d102e27743c0079946fbc5bf"
+  },
+  "automation": {
+    "headless": true,
+    "profile": "fresh temporary",
+    "platform": "darwin",
+    "arch": "arm64",
+    "runnerSources": {
+      "tools/benchmark.mjs": "78bad8dfcbda1f5f455d2428c6851c60643f4fccfcb1c4ba077e6a8295e0d168",
+      "tools/interactive-chat-check.mjs": "61eb1e2f6f586af573e31a8f7b2bc749017609ae0dcba5cff223adc40cd29615"
+    },
+    "checkpointReadBeforeLaunch": true,
+    "osFileCache": "uncontrolled"
+  },
+  "chrome": "Chrome/158.0.8127.36",
+  "viewport": {
+    "width": 756,
+    "height": 469,
+    "devicePixelRatio": 1,
+    "visible": "visible"
+  },
+  "gpu": [
+    {
+      "vendorId": 4203,
+      "deviceId": 0,
+      "vendorString": "Google Inc. (Apple)",
+      "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Version 26.7.2 (Build 25G332))",
+      "driverVendor": "Apple",
+      "driverVersion": "26.7.2"
+    }
+  ],
+  "host": {
+    "start": {
+      "loadAverage": [
+        4.41162109375,
+        3.4384765625,
+        3.71484375
+      ],
+      "availableHostMemoryBytes": 1062567936,
+      "totalHostMemoryBytes": 17179869184
+    },
+    "end": {
+      "loadAverage": [
+        9.9541015625,
+        5.49560546875,
+        4.46630859375
+      ],
+      "availableHostMemoryBytes": 164298752,
+      "totalHostMemoryBytes": 17179869184
+    }
+  },
+  "hostDisplay": {
+    "start": "headless",
+    "end": "headless"
+  }
+}

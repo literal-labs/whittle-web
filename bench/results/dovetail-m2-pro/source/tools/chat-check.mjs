@@ -1,0 +1,75 @@
+// This function runs inside the foreground demo tab. The runner uses the same
+// form, Stop button, status messages and rendered transcript as a person.
+export async function checkChat(checkpointProof) {
+  const q=s=>document.querySelector(s), form=q('form'),input=q('#prompt'),status=q('#status');
+  const assert=(condition,message)=>{if(!condition)throw Error(message);};
+  const testStatus=(element,predicate)=>new Promise(resolve=>{
+    const observe=new MutationObserver(()=>{if(predicate(element.textContent)){observe.disconnect();resolve();}});
+    observe.observe(element,{childList:true,subtree:true,characterData:true});
+    if(predicate(element.textContent)){observe.disconnect();resolve();}
+  });
+  const reset=()=>{if(!q('#reset').disabled)q('#reset').click();};
+  async function turn(prompt,{stopAfter,stopPrefill=false}={}){
+    const pieces=[],promptSteps=[];
+    let firstFrame=null,firstVisible=false,stopSent=false,tabWasHidden=document.hidden;
+    const start=performance.now();
+    return new Promise((resolve,reject)=>{
+      const observer=new MutationObserver(()=>{
+        tabWasHidden||=document.hidden;
+        const s=status.textContent,t=performance.now()-start;
+        const pre=s.match(/^Reading prompt · (\d+) \/ (\d+)/);
+        if(pre){promptSteps.push({index:+pre[1],total:+pre[2],ms:t});if(stopPrefill&&!stopSent){stopSent=true;form.requestSubmit();}}
+        const gen=s.match(/^Generating · (\d+)/);
+        if(gen){
+          const n=Number(gen[1]);
+          if(pieces.at(-1)?.n!==n)pieces.push({n,ms:t});
+          if(!firstVisible && q('#log').lastElementChild?.lastChild?.textContent){
+            firstVisible=true;requestAnimationFrame(()=>{firstFrame=performance.now()-start;});
+          }
+          if(stopAfter && n>=stopAfter && !stopSent){stopSent=true;form.requestSubmit();}
+        }
+        if(!input.disabled || s.includes('retry')){
+          observer.disconnect();
+          if(s.includes('retry')){reject(Error(s));return;}
+          resolve({status:s,pieces,promptSteps,firstFrameMs:tabWasHidden?null:firstFrame,tabWasHidden,completionMs:t,
+            reply:q('#log').lastElementChild?.lastChild?.textContent??''});
+        }
+      });
+      observer.observe(status,{childList:true,subtree:true,characterData:true});
+      input.value=prompt;input.dispatchEvent(new Event('input'));form.requestSubmit();
+    });
+  }
+  assert(!q('#conversation').hidden && q('#benchmark').hidden,'Chat must open by default');
+  const counting='Count from one to twenty in words, separated by commas.';
+  const runs=[];
+  for(let round=0;round<4;round++){
+    reset();
+    const r=await turn(counting,{stopAfter:16});
+    assert(r.status==='Stopped' && r.pieces.at(-1)?.n===16,
+      'Streaming or Stop failed, status '+r.status+', last token '+r.pieces.at(-1)?.n);
+    runs.push({round,warmup:round===0,...r});
+  }
+  reset();
+  assert(q('#empty') && !input.value,'New chat did not clear the transcript');
+  const first=await turn('Explain what a hash map is in two sentences.');
+  assert(first.status.startsWith('Complete'),'Expected a natural EOS on the short native case');
+  const transcript=q('#log').textContent;
+  q('#bench-open').click();
+  const run=window.whittleBenchmark.start({suite:'ttft4096',mode:'single',checkpointProof}).then(()=>false,()=>true);
+  await testStatus(q('#bench-status'),s=>s.includes('prefill'));
+  q('#bench-stop').click();
+  assert(await run,'Benchmark cancellation did not settle');
+  q('#bench-back').click();
+  assert(q('#log').textContent===transcript,'Benchmark overwrote the chat transcript');
+  const follow=await turn('What is a collision?',{stopAfter:2});
+  assert(follow.promptSteps[0]?.index>1,'Chat lost its evaluated prefix across benchmark mode');
+  reset();
+  const long='A long prefill to cancel. '.repeat(64).trim();
+  const cancel=await turn(long,{stopPrefill:true});
+  assert(cancel.status==='Stopped' && input.value===long && !q('#log .message'),'Cancelled input was not restored');
+  const recover=await turn('Count to five.',{stopAfter:2});
+  assert(recover.pieces.length>=2,'Chat did not recover after cancelling prefill');
+  reset();
+  return {runs,shortEos:first.status,followUpFirstUncached:follow.promptSteps[0],
+    benchmarkCancelPreservedChat:true,prefillCancelRestoredInput:true,postCancelTokens:recover.pieces.length,samples:[]};
+}

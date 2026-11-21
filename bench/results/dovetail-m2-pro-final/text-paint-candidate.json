@@ -1,0 +1,567 @@
+{
+  "runs": [
+    {
+      "round": 0,
+      "warmup": true,
+      "status": "Stopped",
+      "pieces": [
+        {
+          "n": 1,
+          "ms": 322.69999998807907
+        },
+        {
+          "n": 2,
+          "ms": 466.80000001192093
+        },
+        {
+          "n": 3,
+          "ms": 467.19999998807907
+        },
+        {
+          "n": 4,
+          "ms": 467.30000001192093
+        },
+        {
+          "n": 5,
+          "ms": 467.39999997615814
+        },
+        {
+          "n": 6,
+          "ms": 517.5999999642372
+        },
+        {
+          "n": 7,
+          "ms": 517.8000000119209
+        },
+        {
+          "n": 8,
+          "ms": 517.8999999761581
+        },
+        {
+          "n": 9,
+          "ms": 558.1999999880791
+        },
+        {
+          "n": 10,
+          "ms": 558.3000000119209
+        },
+        {
+          "n": 11,
+          "ms": 597.3999999761581
+        },
+        {
+          "n": 12,
+          "ms": 597.5
+        },
+        {
+          "n": 13,
+          "ms": 635.3999999761581
+        },
+        {
+          "n": 14,
+          "ms": 635.5
+        },
+        {
+          "n": 15,
+          "ms": 674.3999999761581
+        },
+        {
+          "n": 16,
+          "ms": 674.5
+        }
+      ],
+      "promptSteps": [
+        {
+          "index": 1,
+          "total": 24,
+          "ms": 13.800000011920929
+        }
+      ],
+      "firstFrameMs": null,
+      "firstTextPaintMs": 334.30000001192093,
+      "firstTextPaintSource": "presentationTime",
+      "paintRect": {
+        "x": 59,
+        "y": 221,
+        "width": 31,
+        "height": 24,
+        "top": 221,
+        "right": 90,
+        "bottom": 245,
+        "left": 59
+      },
+      "browserAnimationFrameMs": 322.80000001192093,
+      "tabWasHidden": false,
+      "completionMs": 684.0999999642372,
+      "reply": "One, two, three, four, five, six, seven, eight,"
+    },
+    {
+      "round": 1,
+      "warmup": false,
+      "status": "Stopped",
+      "pieces": [
+        {
+          "n": 1,
+          "ms": 181.69999998807907
+        },
+        {
+          "n": 2,
+          "ms": 247.69999998807907
+        },
+        {
+          "n": 3,
+          "ms": 247.80000001192093
+        },
+        {
+          "n": 4,
+          "ms": 247.80000001192093
+        },
+        {
+          "n": 5,
+          "ms": 247.89999997615814
+        },
+        {
+          "n": 6,
+          "ms": 296.30000001192093
+        },
+        {
+          "n": 7,
+          "ms": 296.39999997615814
+        },
+        {
+          "n": 8,
+          "ms": 296.5
+        },
+        {
+          "n": 9,
+          "ms": 336.60000002384186
+        },
+        {
+          "n": 10,
+          "ms": 336.60000002384186
+        },
+        {
+          "n": 11,
+          "ms": 373.5
+        },
+        {
+          "n": 12,
+          "ms": 373.5
+        },
+        {
+          "n": 13,
+          "ms": 411.39999997615814
+        },
+        {
+          "n": 14,
+          "ms": 411.5
+        },
+        {
+          "n": 15,
+          "ms": 449.19999998807907
+        },
+        {
+          "n": 16,
+          "ms": 449.39999997615814
+        }
+      ],
+      "promptSteps": [
+        {
+          "index": 1,
+          "total": 24,
+          "ms": 2.300000011920929
+        }
+      ],
+      "firstFrameMs": null,
+      "firstTextPaintMs": 185.60000002384186,
+      "firstTextPaintSource": "presentationTime",
+      "paintRect": {
+        "x": 59,
+        "y": 221,
+        "width": 31,
+        "height": 24,
+        "top": 221,
+        "right": 90,
+        "bottom": 245,
+        "left": 59
+      },
+      "browserAnimationFrameMs": 181.80000001192093,
+      "tabWasHidden": false,
+      "completionMs": 455.30000001192093,
+      "reply": "One, two, three, four, five, six, seven, eight,"
+    },
+    {
+      "round": 2,
+      "warmup": false,
+      "status": "Stopped",
+      "pieces": [
+        {
+          "n": 1,
+          "ms": 175.60000002384186
+        },
+        {
+          "n": 2,
+          "ms": 238.60000002384186
+        },
+        {
+          "n": 3,
+          "ms": 238.80000001192093
+        },
+        {
+          "n": 4,
+          "ms": 238.80000001192093
+        },
+        {
+          "n": 5,
+          "ms": 238.80000001192093
+        },
+        {
+          "n": 6,
+          "ms": 286.60000002384186
+        },
+        {
+          "n": 7,
+          "ms": 286.69999998807907
+        },
+        {
+          "n": 8,
+          "ms": 286.69999998807907
+        },
+        {
+          "n": 9,
+          "ms": 326.5
+        },
+        {
+          "n": 10,
+          "ms": 326.60000002384186
+        },
+        {
+          "n": 11,
+          "ms": 363.19999998807907
+        },
+        {
+          "n": 12,
+          "ms": 363.39999997615814
+        },
+        {
+          "n": 13,
+          "ms": 399.69999998807907
+        },
+        {
+          "n": 14,
+          "ms": 399.80000001192093
+        },
+        {
+          "n": 15,
+          "ms": 435.30000001192093
+        },
+        {
+          "n": 16,
+          "ms": 435.39999997615814
+        }
+      ],
+      "promptSteps": [
+        {
+          "index": 1,
+          "total": 24,
+          "ms": 2.100000023841858
+        }
+      ],
+      "firstFrameMs": null,
+      "firstTextPaintMs": 178.10000002384186,
+      "firstTextPaintSource": "presentationTime",
+      "paintRect": {
+        "x": 59,
+        "y": 221,
+        "width": 31,
+        "height": 24,
+        "top": 221,
+        "right": 90,
+        "bottom": 245,
+        "left": 59
+      },
+      "browserAnimationFrameMs": 175.69999998807907,
+      "tabWasHidden": false,
+      "completionMs": 442.5,
+      "reply": "One, two, three, four, five, six, seven, eight,"
+    },
+    {
+      "round": 3,
+      "warmup": false,
+      "status": "Stopped",
+      "pieces": [
+        {
+          "n": 1,
+          "ms": 172.29999995231628
+        },
+        {
+          "n": 2,
+          "ms": 236.19999998807907
+        },
+        {
+          "n": 3,
+          "ms": 236.29999995231628
+        },
+        {
+          "n": 4,
+          "ms": 236.29999995231628
+        },
+        {
+          "n": 5,
+          "ms": 236.39999997615814
+        },
+        {
+          "n": 6,
+          "ms": 283
+        },
+        {
+          "n": 7,
+          "ms": 283.19999998807907
+        },
+        {
+          "n": 8,
+          "ms": 283.19999998807907
+        },
+        {
+          "n": 9,
+          "ms": 323.0999999642372
+        },
+        {
+          "n": 10,
+          "ms": 323.0999999642372
+        },
+        {
+          "n": 11,
+          "ms": 358.5999999642372
+        },
+        {
+          "n": 12,
+          "ms": 358.5999999642372
+        },
+        {
+          "n": 13,
+          "ms": 396.5999999642372
+        },
+        {
+          "n": 14,
+          "ms": 396.69999998807907
+        },
+        {
+          "n": 15,
+          "ms": 433.2999999523163
+        },
+        {
+          "n": 16,
+          "ms": 433.2999999523163
+        }
+      ],
+      "promptSteps": [
+        {
+          "index": 1,
+          "total": 24,
+          "ms": 1.5
+        }
+      ],
+      "firstFrameMs": null,
+      "firstTextPaintMs": 175.5,
+      "firstTextPaintSource": "presentationTime",
+      "paintRect": {
+        "x": 59,
+        "y": 221,
+        "width": 31,
+        "height": 24,
+        "top": 221,
+        "right": 90,
+        "bottom": 245,
+        "left": 59
+      },
+      "browserAnimationFrameMs": 172.29999995231628,
+      "tabWasHidden": false,
+      "completionMs": 439.2999999523163,
+      "reply": "One, two, three, four, five, six, seven, eight,"
+    }
+  ],
+  "shortEos": "Complete · 50 tokens · 43.8 tok/s",
+  "followUpFirstUncached": {
+    "index": 74,
+    "total": 92,
+    "ms": 1.5
+  },
+  "benchmarkCancelPreservedChat": true,
+  "prefillCancelRestoredInput": true,
+  "postCancelTokens": 2,
+  "samples": [],
+  "load": {
+    "type": "ready",
+    "check": "GPU check passed · 513, 279, 4252, 10926",
+    "engine": "resident-mtp-rms-kv-confidence",
+    "embeddingFormat": "dense-bf16",
+    "drafting": "checkpoint MTP with suffix proposals",
+    "memory": {
+      "gpuWeightBytes": 2176204800,
+      "gpuScratchBytes": 1998864,
+      "workerFloatWeightBytes": 36642820,
+      "nativeMathTableBytes": 15043172,
+      "embeddingCacheBytes": 65536,
+      "gpuOwnedBytes": 2292084020,
+      "workerSessionAndCodecBytes": 0,
+      "physicalFootprintBytes": null
+    },
+    "profile": false,
+    "loadMs": 2932.7000000476837,
+    "firstUseMs": 306,
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "description": "",
+      "isFallbackAdapter": false,
+      "subgroupMinSize": 32,
+      "subgroupMaxSize": 32,
+      "features": [
+        "atomic-vec2u-min-max",
+        "bgra8unorm-storage",
+        "clip-distances",
+        "core-features-and-limits",
+        "depth-clip-control",
+        "depth32float-stencil8",
+        "dual-source-blending",
+        "float32-blendable",
+        "float32-filterable",
+        "indirect-first-instance",
+        "primitive-index",
+        "rg11b10ufloat-renderable",
+        "shader-f16",
+        "subgroup-size-control",
+        "subgroups",
+        "texture-component-swizzle",
+        "texture-compression-astc",
+        "texture-compression-astc-sliced-3d",
+        "texture-compression-bc",
+        "texture-compression-bc-sliced-3d",
+        "texture-compression-etc2",
+        "texture-compression-unaligned",
+        "texture-formats-tier1",
+        "texture-formats-tier2",
+        "timestamp-query"
+      ],
+      "enabledFeatures": [
+        "core-features-and-limits",
+        "subgroups"
+      ],
+      "wgslFeatures": [
+        "buffer_view",
+        "immediate_address_space",
+        "linear_indexing",
+        "packed_4x8_integer_dot_product",
+        "pointer_composite_access",
+        "readonly_and_readwrite_storage_textures",
+        "subgroup_id",
+        "subgroup_uniformity",
+        "swizzle_assignment",
+        "texture_and_sampler_let",
+        "texture_formats_tier1",
+        "uniform_buffer_standard_layout",
+        "unrestricted_pointer_parameters"
+      ]
+    }
+  },
+  "textPaintMethod": "First nonempty answer text with a nonzero intersection, timed by Chrome Element Timing on a dedicated answer block. Headless runs measure the browser compositor.",
+  "checkpoint": {
+    "sha256": "f5c58975ec36d91fa561ee1636d41455ddd26970a9ac1f507afbc1fad0424d33",
+    "name": "dovetail-4-tok03500.2M.whittlebin",
+    "size": 4219157708,
+    "mtime": 1794210955313
+  },
+  "sourceHashes": {
+    "assets/jan.woff2": "43a0663686142dd0d252964e394d31f373b5428c5184288b9c6e245edb1773c4",
+    "assets/literal-labs.svg": "3cad00e66da2b0aa817e2ca1ae8a84c09867155dedfbdaecd97d0ba1decc2ed8",
+    "bench/diagnose.mjs": "f78591ecfa3e97c7aeb5307ca8558a42c56e7ca609ab679e9c034f57e9563d1c",
+    "bench/gate-sweep.mjs": "ea48bbd7bac0973d26750ddbc9e2eb8031e66eca85917dd47882bb3465040b54",
+    "bench/hash-worker.mjs": "4f4df6be9b7eb0fe5343490553203a820886670dfa600b1afc84b7ede3d6c16b",
+    "bench/hash.mjs": "c49bc64c47a070761c0ab6c491ea5a27e6887da15aa23415a4cfb216a9701c1f",
+    "bench/kernel-sweep.mjs": "ba543dc53dff5c27ec096e34b6bbcfd1f11f718acc4f687fc610bd3d21ce9d72",
+    "bench/math-check.mjs": "ac20c3b2e7528c7ea48285a6deab9399735df6d4ad67d20cfdc87e61ef613405",
+    "bench/memory.mjs": "df5aa016392b9ab02bf169f5583f699919a206720c150f964714b64779037f8a",
+    "bench/native-trace.mjs": "fb8cc98840b588efe24d41163d37999b0b4dc8f333550c89b05ed207216d9041",
+    "bench/panel.mjs": "3b52008e1e09f19dc11e7c7d389ab330080ccb774e3e969a70c49b408fd35805",
+    "bench/report.mjs": "b5097cc0ad43ed79820783da70e03b4b9701e19301e3f28f977a65aa88584f26",
+    "bench/rms-sweep.mjs": "a085fa023a2b83f475c1066ccaecf9e340f4d3f3c0475efab6b23bcb3e4c620c",
+    "bench/ternary-lut.mjs": "901bdfeebec5261f461e82bc22ec62bb33470895daf2803fe565b916086b7803",
+    "bench/workloads.mjs": "85f9a147e3be2fe133b2a2e0b73618fae5053aab21025bcf8d07a94e53857717",
+    "chat.mjs": "15c501ed438bdf72fe3fed9a8599763b6110209fbbb9da18b4960b99e676e1bd",
+    "embedding.mjs": "b9113a2c94c66e8eb4b6217c24dfb21d4f88731b3ce9ba8f1968de2342861485",
+    "forward.mjs": "f43ac710ab6c43782c40965f06bb29ea351930f5073a77d1704c05106841fcd7",
+    "index.html": "3b4e13ccfa30d8e9ac3cca3d9a792ddaf0aa9e95b0e28bfc6c56f75d7810f804",
+    "inference.mjs": "2d3c2a4a427d3adaa8216301e25cda002ad5024d3344b6f7770355d9375e2406",
+    "kernels/ballot-pack.mjs": "d14ed46ff4528273ce7e9d551bb453a6ba9cabebb57d5723264b63caed04b458",
+    "kernels/batch.mjs": "169edd0c8df5a0983efa203292f53b83fbfaea93987afa7cc419fd3ea59c7d62",
+    "kernels/bulk-delta.mjs": "70cdacb636a9d49e91dae423b127ae545a475e33277945d6ad2c0233deed003f",
+    "kernels/decoder-shaders.mjs": "b8d9c8b167051dd3891791e7f584b04ead91d8d86a092cbbb1d0fd46e4f4229e",
+    "kernels/int8-gemm.mjs": "c1f8fb7496ebd5f4352e0f478275c9adba262f840148a406eb46369b20af06d5",
+    "kernels/lookahead.mjs": "377e2c254b6194c7032d7a3138b7ed076371e0f3e2a770e66d29ddac84c5a589",
+    "kernels/mtp.mjs": "4858acd9fd977b02fa161ddf08a775b479ce7f181003e204134022ab08366daf",
+    "kernels/native-math.bin.gz": "83c3384717ea70fe1ec8baee0bb658f24fcc9b3f1d37a99b96095624e0f64a11",
+    "kernels/native-math.mjs": "95569cf64ed4a8ae41a2e200e0e16e21ad694fdf59f03f2017b9634eb07a7f58",
+    "kernels/ordered-sum.mjs": "e5936748129b34c09c4ea937add160939abf86f6e5f226010a7d14aea28d322a",
+    "kernels/precision.mjs": "277ae3143596ad7425082b01635c9ffc75ec6818eaedc8a2d86ffc7aadfd869a",
+    "kernels/prefill.mjs": "ae2c7cf4006b0555baa1237f42baa15bfb4fe506bd20b10243186628e3333f0f",
+    "kernels/quant-dot.mjs": "776a654bdc390616b099ad5e5818f240c5dd579e097d2982af6df845cb1800dd",
+    "kernels/recurrence.mjs": "c0e3bd7ce52fd08c7007f84836a308b764e9b9e3a1c8c144cee3dbe5ba69a505",
+    "kernels/recurrence.wasm": "63af7bc96a25f965113c4861366cb0e3302c9f329686a5a690a22c45dbe70f1c",
+    "kernels/resident.mjs": "394f61a2a6e4322841c9613bcdf576ffa4fbe7577d75a07798c97c7296ab629e",
+    "kernels/signed-sum.mjs": "557b4f71edddc9399ad86b8d8f698368d6530240c27fb5b2878f9611b2b7d0a7",
+    "kernels/webgpu.mjs": "2ae6974bea214102f85e688fbfa58f4943bff0cf2826b40e2cb70e2fd82b68ef",
+    "model.mjs": "2f90230d2246f006451a755b984f8c8af7d7a83f6e6f6a81ea98f301b2c49c4c",
+    "projection.mjs": "b6c435663fc69b2dcd7fbaa001ee62b09c70ff183e57aa7b3e00326741f3b66a",
+    "style.css": "895f6c84a87ffa4fec956e1f72b30db8880d23e80669c79a0d104192f5e80251",
+    "tokenizer.mjs": "3f73b14aba0f5caf942b4561ffe972c97f119bbe053bc18fea8a1f933d5ae56a",
+    "worker.mjs": "1c911040ccf2568caf5e36efd367c2680d93d73a6e197a4c369672a01258c0a5"
+  },
+  "automation": {
+    "headless": true,
+    "profile": "fresh temporary",
+    "platform": "darwin",
+    "arch": "arm64",
+    "runnerSources": {
+      "tools/benchmark.mjs": "f3530e074de89be3d8e33d2909d766b8fc520ac122aa88a181ba3c115b78f741",
+      "tools/chat-check.mjs": "3fe581664267c5f63d5ccda6a4d9d756055d7f4bfa7dc1225203e8dd475acfde"
+    },
+    "checkpointReadBeforeLaunch": true,
+    "osFileCache": "uncontrolled"
+  },
+  "chrome": "Chrome/158.0.8127.36",
+  "gpu": [
+    {
+      "vendorId": 4203,
+      "deviceId": 0,
+      "vendorString": "Google Inc. (Apple)",
+      "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Version 26.7.2 (Build 25G332))",
+      "driverVendor": "Apple",
+      "driverVersion": "26.7.2"
+    }
+  ],
+  "host": {
+    "start": {
+      "loadAverage": [
+        12.4111328125,
+        6.56005859375,
+        5.03955078125
+      ],
+      "availableHostMemoryBytes": 2227847168,
+      "totalHostMemoryBytes": 17179869184
+    },
+    "end": {
+      "loadAverage": [
+        11.4248046875,
+        6.541015625,
+        5.05029296875
+      ],
+      "availableHostMemoryBytes": 235094016,
+      "totalHostMemoryBytes": 17179869184
+    }
+  },
+  "hostDisplay": {
+    "start": "headless",
+    "end": "headless"
+  }
+}

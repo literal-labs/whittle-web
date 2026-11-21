@@ -1,0 +1,86 @@
+{
+  "checkpointSha256": "f5c58975ec36d91fa561ee1636d41455ddd26970a9ac1f507afbc1fad0424d33",
+  "chrome": "Chrome/158.0.8127.36",
+  "gpu": [
+    {
+      "vendorId": 4203,
+      "deviceId": 0,
+      "vendorString": "Google Inc. (Apple)",
+      "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Version 26.7.2 (Build 25G332))",
+      "driverVendor": "Apple",
+      "driverVersion": "26.7.2"
+    }
+  ],
+  "headless": true,
+  "reply": "One, two, three, four, five, six, seven, eight,",
+  "reference": {
+    "path": "../dense-reference-headless-chat.json",
+    "sha256": "b5eae16ed85085fcd2327f37f07487b608a73667a15fc6e807f6905f84c6f1b8",
+    "engine": "reference",
+    "firstDomMs": {
+      "runs": [
+        8001.300000011921,
+        7896.199999988079,
+        7819.100000023842
+      ],
+      "min": 7819.100000023842,
+      "median": 7896.199999988079,
+      "max": 8001.300000011921
+    },
+    "firstFrameMs": null,
+    "firstTextPaintMs": null,
+    "completionMs": {
+      "runs": [
+        13444.300000011921,
+        13255.100000023842,
+        13221.800000011921
+      ],
+      "min": 13221.800000011921,
+      "median": 13255.100000023842,
+      "max": 13444.300000011921
+    },
+    "followUpFirstUncached": {
+      "index": 74,
+      "total": 92,
+      "ms": 2.5
+    },
+    "shortEos": "Complete · 50 tokens · 2.9 tok/s"
+  },
+  "candidate": {
+    "path": "ordinary-chat-default.json",
+    "sha256": "29a7bc10ff70ccb4e51463c89b3cd1a124da1e7ccf56e7b2ba5ab9183730e0fe",
+    "engine": "resident-mtp-rms-kv-confidence",
+    "firstDomMs": {
+      "runs": [
+        175.9000000357628,
+        174.19999998807907,
+        176.19999998807907
+      ],
+      "min": 174.19999998807907,
+      "median": 175.9000000357628,
+      "max": 176.19999998807907
+    },
+    "firstFrameMs": null,
+    "firstTextPaintMs": null,
+    "completionMs": {
+      "runs": [
+        466.2000000476837,
+        443,
+        454.30000001192093
+      ],
+      "min": 443,
+      "median": 454.30000001192093,
+      "max": 466.2000000476837
+    },
+    "followUpFirstUncached": {
+      "index": 74,
+      "total": 92,
+      "ms": 1.2000000476837158
+    },
+    "shortEos": "Complete · 50 tokens · 42.0 tok/s"
+  },
+  "speedup": {
+    "firstDomMs": 44.890278558173264,
+    "completionMs": 29.176975566092946
+  }
+}

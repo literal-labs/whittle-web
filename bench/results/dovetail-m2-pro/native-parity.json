@@ -1,0 +1,17 @@
+{
+  "gen_mtp0_code_greedy": "pass",
+  "parity_short_mtp0": "pass",
+  "gen_mtp0_arith_greedy": "pass",
+  "gen_mtp0_prose_greedy": "pass",
+  "parity_think_mtp0": "pass",
+  "gen_mtp0_copy_greedy": "pass",
+  "parity_long_mtp0": "pass",
+  "counting": "pass",
+  "tg128": "pass",
+  "pp512": "pass",
+  "ttft128": "pass",
+  "ttft512": "pass",
+  "ttft1024": "pass",
+  "ttft4096": "pass",
+  "depth4096": "pass"
+}

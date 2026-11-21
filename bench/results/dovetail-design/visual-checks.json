@@ -1,0 +1,85 @@
+{
+  "motionChangesAtRest": true,
+  "transparentCornerAlpha": 0,
+  "reducedMotionStatic": true,
+  "screens": [
+    {
+      "viewport": 320,
+      "page": 320,
+      "welcome": true,
+      "buttons": [
+        {
+          "x": 18.390625,
+          "right": 156.375,
+          "height": 42.390625
+        },
+        {
+          "x": 164.375,
+          "right": 282.25,
+          "height": 42.390625
+        }
+      ]
+    },
+    {
+      "viewport": 375,
+      "page": 375,
+      "welcome": true,
+      "buttons": [
+        {
+          "x": 20.625,
+          "right": 177.578125,
+          "height": 42.390625
+        },
+        {
+          "x": 185.578125,
+          "right": 317.875,
+          "height": 42.390625
+        }
+      ]
+    },
+    {
+      "viewport": 768,
+      "page": 768,
+      "welcome": true,
+      "buttons": [
+        {
+          "x": 49.90625,
+          "right": 238.5625,
+          "height": 46.78125
+        },
+        {
+          "x": 49.90625,
+          "right": 203.4375,
+          "height": 46.78125
+        }
+      ]
+    },
+    {
+      "viewport": 1280,
+      "page": 1280,
+      "welcome": true,
+      "buttons": [
+        {
+          "x": 83.1875,
+          "right": 271.84375,
+          "height": 46.78125
+        },
+        {
+          "x": 282.234375,
+          "right": 435.765625,
+          "height": 46.78125
+        }
+      ]
+    }
+  ],
+  "previewTransition": {
+    "chat": true,
+    "dock": "chat-art",
+    "pixels": 48
+  },
+  "liveHandoff": {
+    "framesObserved": 10,
+    "fromCssWidth": 602.140625,
+    "toCssWidth": 47.644256591796875
+  }
+}

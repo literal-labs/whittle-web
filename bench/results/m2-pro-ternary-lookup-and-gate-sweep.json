@@ -1,0 +1,2602 @@
+{
+  "rows": [
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "bitplanes-workgroup",
+      "weightBytes": 103809024,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        2.162688,
+        0.589824,
+        0.524288
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "bitplanes-r1-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        1.31072,
+        0.524288,
+        0.524288
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "bitplanes-r2-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        1.245184,
+        0.589824,
+        0.524288
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "bitplanes-r4-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        1.31072,
+        0.589824,
+        0.589824
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "dp4a-r1-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        7.929856,
+        1.96608,
+        1.96608
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "dp4a-r2-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        2.424832,
+        3.145728,
+        2.818048
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "dp4a-r4-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        2.228224,
+        1.572864,
+        1.507328
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "signed-k8-r2-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        0.720896,
+        0.589824,
+        0.589824
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "signed-k8-r4-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        0.65536,
+        0.589824,
+        0.65536
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "signed-k16-r2-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        2.359296,
+        0.589824,
+        0.589824
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "signed-k16-r4-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        0.589824,
+        0.65536,
+        0.65536
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "signed-k32-r2-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        0.589824,
+        1.572864,
+        0.524288
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "signed-k32-r4-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        0.589824,
+        0.589824,
+        0.589824
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "prebiased-k8-r2-m1",
+      "weightBytes": 104202240,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        0.589824,
+        0.589824,
+        0.589824
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "prebiased-k8-r4-m1",
+      "weightBytes": 104202240,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        0.589824,
+        0.65536,
+        0.589824
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "prebiased-k16-r2-m1",
+      "weightBytes": 104202240,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        0.589824,
+        0.589824,
+        0.589824
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "prebiased-k16-r4-m1",
+      "weightBytes": 104202240,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        0.589824,
+        0.589824,
+        0.589824
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "prebiased-k32-r2-m1",
+      "weightBytes": 104202240,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        0.524288,
+        0.524288,
+        0.589824
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 1,
+      "variant": "prebiased-k32-r4-m1",
+      "weightBytes": 104202240,
+      "correctOutputs": 12288,
+      "gpuMs": [
+        0.524288,
+        0.720896,
+        0.524288
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "bitplanes-workgroup",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        15.40096,
+        7.733248,
+        8.716288
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "bitplanes-r1-m2",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        7.602176,
+        6.946816,
+        5.767168
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "bitplanes-r1-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        6.291456,
+        6.291456,
+        7.20896
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "bitplanes-r1-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        6.029312,
+        6.094848,
+        6.094848
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "bitplanes-r2-m2",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        5.963776,
+        5.046272,
+        5.111808
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "bitplanes-r2-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        5.046272,
+        4.849664,
+        6.356992
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "bitplanes-r2-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        6.946816,
+        7.012352,
+        5.89824
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "bitplanes-r4-m2",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        4.849664,
+        6.160384,
+        5.963776
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "bitplanes-r4-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        5.111808,
+        5.177344,
+        4.9152
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "bitplanes-r4-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        40.435712,
+        40.30464,
+        39.059456
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "dp4a-r1-m2",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        26.148864,
+        26.411008,
+        27.131904
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "dp4a-r1-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        23.068672,
+        22.9376,
+        22.740992
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "dp4a-r1-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        21.561344,
+        21.2992,
+        21.430272
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "dp4a-r2-m2",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        20.905984,
+        20.97152,
+        20.905984
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "dp4a-r2-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        91.160576,
+        90.76736,
+        88.932352
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "dp4a-r2-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        186.712064,
+        188.809216,
+        198.770688
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "dp4a-r4-m2",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        18.939904,
+        18.546688,
+        18.67776
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "dp4a-r4-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        89.849856,
+        89.653248,
+        89.12896
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "dp4a-r4-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        177.209344,
+        181.53472,
+        178.978816
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "bitplanes-k4-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        6.160384,
+        4.653056,
+        5.636096
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "bitplanes-k4-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        5.111808,
+        4.9152,
+        5.24288
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "bitplanes-k8-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        4.521984,
+        5.832704,
+        4.456448
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "bitplanes-k8-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        4.9152,
+        5.111808,
+        6.422528
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "bitplanes-k16-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        4.849664,
+        4.58752,
+        4.849664
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "bitplanes-k16-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        6.88128,
+        6.422528,
+        5.24288
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "signed-k8-r2-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        3.2768,
+        3.538944,
+        4.784128
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "signed-k8-r2-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        3.735552,
+        3.407872,
+        3.538944
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "signed-k8-r4-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        3.211264,
+        4.9152,
+        3.211264
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "signed-k8-r4-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        12.713984,
+        11.4688,
+        12.517376
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "signed-k16-r2-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        3.407872,
+        5.111808,
+        3.342336
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "signed-k16-r2-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        5.373952,
+        3.670016,
+        3.801088
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "signed-k16-r4-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        3.2768,
+        3.342336,
+        3.342336
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "signed-k16-r4-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        13.959168,
+        13.959168,
+        14.09024
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "signed-k32-r2-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        3.801088,
+        3.670016,
+        3.670016
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "signed-k32-r2-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        4.194304,
+        5.767168,
+        4.456448
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "signed-k32-r4-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        5.24288,
+        3.473408,
+        3.60448
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "signed-k32-r4-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        14.352384,
+        14.483456,
+        13.238272
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "prebiased-k8-r2-m4",
+      "weightBytes": 104202240,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        4.456448,
+        3.473408,
+        4.653056
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "prebiased-k8-r4-m4",
+      "weightBytes": 104202240,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        3.473408,
+        3.2768,
+        3.2768
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "prebiased-k16-r2-m4",
+      "weightBytes": 104202240,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        3.60448,
+        4.849664,
+        3.670016
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "prebiased-k16-r4-m4",
+      "weightBytes": 104202240,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        3.473408,
+        3.473408,
+        3.473408
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "prebiased-k32-r2-m4",
+      "weightBytes": 104202240,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        5.111808,
+        4.063232,
+        5.24288
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "prebiased-k32-r4-m4",
+      "weightBytes": 104202240,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        3.866624,
+        3.866624,
+        3.93216
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "expanded-i8-k4-m4",
+      "weightBytes": 402653184,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        17.760256,
+        19.529728,
+        17.956864
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "expanded-i8-k4-m8",
+      "weightBytes": 402653184,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        49.283072,
+        48.955392,
+        48.955392
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "expanded-i8-k8-m4",
+      "weightBytes": 402653184,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        18.481152,
+        18.481152,
+        18.219008
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "expanded-i8-k8-m8",
+      "weightBytes": 402653184,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        47.5136,
+        47.906816,
+        47.84128
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "expanded-i8-k16-m4",
+      "weightBytes": 402653184,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        17.69472,
+        17.825792,
+        17.760256
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "expanded-i8-k16-m8",
+      "weightBytes": 402653184,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        47.710208,
+        47.84128,
+        47.382528
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "expanded-i8-k32-m4",
+      "weightBytes": 402653184,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        18.219008,
+        17.956864,
+        18.087936
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "expanded-i8-k32-m8",
+      "weightBytes": 402653184,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        50.003968,
+        49.938432,
+        49.676288
+      ]
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "ternary-lookup-k8-r1",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        7.274496,
+        7.405568,
+        8.257536
+      ],
+      "tableBytes": 2654208,
+      "tableGpuMs": 0.196608
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "ternary-lookup-k8-r2",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        5.57056,
+        6.750208,
+        5.57056
+      ],
+      "tableBytes": 2654208,
+      "tableGpuMs": 0.196608
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "ternary-lookup-k8-r4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        4.9152,
+        3.801088,
+        4.980736
+      ],
+      "tableBytes": 2654208,
+      "tableGpuMs": 0.196608
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "ternary-lookup-k16-r1",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        10.289152,
+        11.534336,
+        10.616832
+      ],
+      "tableBytes": 2654208,
+      "tableGpuMs": 0.196608
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "ternary-lookup-k16-r2",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        9.17504,
+        7.995392,
+        8.650752
+      ],
+      "tableBytes": 2654208,
+      "tableGpuMs": 0.196608
+    },
+    {
+      "field": "ffn_gate",
+      "width": 4096,
+      "channels": 12288,
+      "batch": 16,
+      "variant": "ternary-lookup-k16-r4",
+      "weightBytes": 103809024,
+      "correctOutputs": 196608,
+      "gpuMs": [
+        6.488064,
+        7.340032,
+        6.619136
+      ],
+      "tableBytes": 2654208,
+      "tableGpuMs": 0.196608
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "bitplanes-workgroup",
+      "weightBytes": 103809024,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        0.65536,
+        0.720896,
+        0.851968
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "bitplanes-r1-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        0.589824,
+        0.589824,
+        0.589824
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "bitplanes-r2-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        0.589824,
+        0.589824,
+        0.589824
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "bitplanes-r4-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        0.65536,
+        0.589824,
+        0.65536
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "dp4a-r1-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        2.031616,
+        1.96608,
+        1.96608
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "dp4a-r2-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        1.769472,
+        1.769472,
+        1.769472
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "dp4a-r4-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        1.572864,
+        2.686976,
+        3.014656
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "signed-k8-r2-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        0.65536,
+        0.65536,
+        0.65536
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "signed-k8-r4-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        0.65536,
+        0.65536,
+        0.65536
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "signed-k16-r2-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        1.703936,
+        0.589824,
+        0.589824
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "signed-k16-r4-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        0.720896,
+        0.65536,
+        0.65536
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "signed-k32-r2-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        0.589824,
+        0.65536,
+        0.589824
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "signed-k32-r4-m1",
+      "weightBytes": 103809024,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        0.65536,
+        1.703936,
+        0.65536
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "prebiased-k8-r2-m1",
+      "weightBytes": 103940096,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        0.65536,
+        0.65536,
+        0.65536
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "prebiased-k8-r4-m1",
+      "weightBytes": 103940096,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        0.65536,
+        0.65536,
+        0.720896
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "prebiased-k16-r2-m1",
+      "weightBytes": 103940096,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        0.589824,
+        0.589824,
+        0.65536
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "prebiased-k16-r4-m1",
+      "weightBytes": 103940096,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        0.65536,
+        0.589824,
+        0.65536
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "prebiased-k32-r2-m1",
+      "weightBytes": 103940096,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        0.65536,
+        0.589824,
+        0.589824
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 1,
+      "variant": "prebiased-k32-r4-m1",
+      "weightBytes": 103940096,
+      "correctOutputs": 4096,
+      "gpuMs": [
+        0.589824,
+        0.65536,
+        0.65536
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "bitplanes-workgroup",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        6.946816,
+        8.323072,
+        8.060928
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "bitplanes-r1-m2",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        7.143424,
+        5.89824,
+        5.89824
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "bitplanes-r1-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        6.946816,
+        6.88128,
+        8.060928
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "bitplanes-r1-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        7.929856,
+        6.619136,
+        6.5536
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "bitplanes-r2-m2",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        5.046272,
+        4.718592,
+        4.784128
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "bitplanes-r2-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        4.521984,
+        5.963776,
+        5.963776
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "bitplanes-r2-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        6.22592,
+        5.439488,
+        5.373952
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "bitplanes-r4-m2",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        4.849664,
+        4.653056,
+        4.653056
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "bitplanes-r4-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        5.046272,
+        4.58752,
+        6.094848
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "bitplanes-r4-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        38.207488,
+        38.207488,
+        38.535168
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "dp4a-r1-m2",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        25.821184,
+        27.590656,
+        27.19744
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "dp4a-r1-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        22.413312,
+        22.478848,
+        22.413312
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "dp4a-r1-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        21.168128,
+        21.037056,
+        20.840448
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "dp4a-r2-m2",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        20.840448,
+        21.2992,
+        20.64384
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "dp4a-r2-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        82.640896,
+        83.5584,
+        83.5584
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "dp4a-r2-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        189.202432,
+        190.0544,
+        189.857792
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "dp4a-r4-m2",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        18.153472,
+        18.612224,
+        18.415616
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "dp4a-r4-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        87.687168,
+        86.048768,
+        86.376448
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "dp4a-r4-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        183.894016,
+        183.762944,
+        186.44992
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "bitplanes-k4-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        4.9152,
+        5.373952,
+        6.029312
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "bitplanes-k4-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        5.767168,
+        5.832704,
+        5.701632
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "bitplanes-k8-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        5.701632,
+        4.58752,
+        4.58752
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "bitplanes-k8-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        5.177344,
+        6.684672,
+        6.5536
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "bitplanes-k16-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        4.521984,
+        4.521984,
+        4.58752
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "bitplanes-k16-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        6.356992,
+        5.046272,
+        5.111808
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "signed-k8-r2-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        3.342336,
+        4.521984,
+        4.456448
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "signed-k8-r2-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        3.866624,
+        3.670016,
+        3.670016
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "signed-k8-r4-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        3.473408,
+        3.538944,
+        3.735552
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "signed-k8-r4-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        13.893632,
+        13.828096,
+        13.1072
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "signed-k16-r2-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        3.2768,
+        3.2768,
+        3.407872
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "signed-k16-r2-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        3.60448,
+        3.60448,
+        3.60448
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "signed-k16-r4-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        3.342336,
+        3.211264,
+        4.784128
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "signed-k16-r4-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        13.959168,
+        13.828096,
+        13.43488
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "signed-k32-r2-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        3.801088,
+        3.735552,
+        3.735552
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "signed-k32-r2-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        3.997696,
+        4.194304,
+        4.194304
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "signed-k32-r4-m4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        3.2768,
+        3.2768,
+        3.2768
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "signed-k32-r4-m8",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        13.172736,
+        13.172736,
+        13.697024
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "prebiased-k8-r2-m4",
+      "weightBytes": 103940096,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        3.342336,
+        3.342336,
+        3.2768
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "prebiased-k8-r4-m4",
+      "weightBytes": 103940096,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        3.801088,
+        3.538944,
+        5.24288
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "prebiased-k16-r2-m4",
+      "weightBytes": 103940096,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        3.2768,
+        3.2768,
+        3.342336
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "prebiased-k16-r4-m4",
+      "weightBytes": 103940096,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        4.784128,
+        3.342336,
+        3.407872
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "prebiased-k32-r2-m4",
+      "weightBytes": 103940096,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        3.801088,
+        3.735552,
+        3.866624
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "prebiased-k32-r4-m4",
+      "weightBytes": 103940096,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        3.473408,
+        3.407872,
+        4.194304
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "expanded-i8-k4-m4",
+      "weightBytes": 402653184,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        19.529728,
+        19.791872,
+        20.512768
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "expanded-i8-k4-m8",
+      "weightBytes": 402653184,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        53.870592,
+        53.41184,
+        54.132736
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "expanded-i8-k8-m4",
+      "weightBytes": 402653184,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        18.874368,
+        18.874368,
+        19.070976
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "expanded-i8-k8-m8",
+      "weightBytes": 402653184,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        53.73952,
+        54.0672,
+        53.08416
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "expanded-i8-k16-m4",
+      "weightBytes": 402653184,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        17.69472,
+        18.087936,
+        17.760256
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "expanded-i8-k16-m8",
+      "weightBytes": 402653184,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        49.545216,
+        49.545216,
+        49.47968
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "expanded-i8-k32-m4",
+      "weightBytes": 402653184,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        17.69472,
+        18.087936,
+        18.153472
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "expanded-i8-k32-m8",
+      "weightBytes": 402653184,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        48.16896,
+        48.49664,
+        48.300032
+      ]
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "ternary-lookup-k8-r1",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        9.306112,
+        9.699328,
+        9.109504
+      ],
+      "tableBytes": 7962624,
+      "tableGpuMs": 0.262144
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "ternary-lookup-k8-r2",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        10.551296,
+        9.633792,
+        9.633792
+      ],
+      "tableBytes": 7962624,
+      "tableGpuMs": 0.262144
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "ternary-lookup-k8-r4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        11.010048,
+        11.14112,
+        11.665408
+      ],
+      "tableBytes": 7962624,
+      "tableGpuMs": 0.262144
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "ternary-lookup-k16-r1",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        16.384,
+        16.515072,
+        16.252928
+      ],
+      "tableBytes": 7962624,
+      "tableGpuMs": 0.262144
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "ternary-lookup-k16-r2",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        9.764864,
+        10.616832,
+        9.961472
+      ],
+      "tableBytes": 7962624,
+      "tableGpuMs": 0.262144
+    },
+    {
+      "field": "ffn_down",
+      "width": 12288,
+      "channels": 4096,
+      "batch": 16,
+      "variant": "ternary-lookup-k16-r4",
+      "weightBytes": 103809024,
+      "correctOutputs": 65536,
+      "gpuMs": [
+        11.599872,
+        10.551296,
+        10.616832
+      ],
+      "tableBytes": 7962624,
+      "tableGpuMs": 0.262144
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "bitplanes-workgroup",
+      "weightBytes": 262225920,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        1.376256,
+        1.441792,
+        1.376256
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "bitplanes-r1-m1",
+      "weightBytes": 262225920,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        1.441792,
+        1.376256,
+        1.507328
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "bitplanes-r2-m1",
+      "weightBytes": 262225920,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        2.490368,
+        1.441792,
+        1.376256
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "bitplanes-r4-m1",
+      "weightBytes": 262225920,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        1.507328,
+        1.376256,
+        1.441792
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "dp4a-r1-m1",
+      "weightBytes": 262225920,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        4.9152,
+        4.849664,
+        4.9152
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "dp4a-r2-m1",
+      "weightBytes": 262225920,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        4.128768,
+        4.128768,
+        4.128768
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "dp4a-r4-m1",
+      "weightBytes": 262225920,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        5.111808,
+        3.93216,
+        3.997696
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "signed-k8-r2-m1",
+      "weightBytes": 262225920,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        1.507328,
+        1.441792,
+        1.441792
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "signed-k8-r4-m1",
+      "weightBytes": 262225920,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        1.507328,
+        1.441792,
+        1.441792
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "signed-k16-r2-m1",
+      "weightBytes": 262225920,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        1.376256,
+        3.014656,
+        1.441792
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "signed-k16-r4-m1",
+      "weightBytes": 262225920,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        1.376256,
+        1.441792,
+        2.490368
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "signed-k32-r2-m1",
+      "weightBytes": 262225920,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        1.376256,
+        1.507328,
+        1.31072
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "signed-k32-r4-m1",
+      "weightBytes": 262225920,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        1.441792,
+        1.441792,
+        1.376256
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "prebiased-k8-r2-m1",
+      "weightBytes": 263219200,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        3.145728,
+        1.441792,
+        1.441792
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "prebiased-k8-r4-m1",
+      "weightBytes": 263219200,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        1.507328,
+        1.441792,
+        1.441792
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "prebiased-k16-r2-m1",
+      "weightBytes": 263219200,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        1.376256,
+        1.376256,
+        1.376256
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "prebiased-k16-r4-m1",
+      "weightBytes": 263219200,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        1.441792,
+        1.376256,
+        1.441792
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "prebiased-k32-r2-m1",
+      "weightBytes": 263219200,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        1.376256,
+        2.62144,
+        2.62144
+      ]
+    },
+    {
+      "field": "output",
+      "width": 4096,
+      "channels": 248320,
+      "batch": 1,
+      "variant": "prebiased-k32-r4-m1",
+      "weightBytes": 263219200,
+      "correctOutputs": 248320,
+      "gpuMs": [
+        1.376256,
+        1.376256,
+        1.376256
+      ]
+    },
+    {
+      "field": "gate reductions",
+      "batch": 1,
+      "correctOutputs": 512,
+      "serialGpuMs": [
+        0.720896,
+        0.65536,
+        0.65536,
+        0.720896
+      ],
+      "scanGpuMs": [
+        1.96608,
+        1.900544,
+        3.014656,
+        2.031616
+      ]
+    },
+    {
+      "field": "gate reductions",
+      "batch": 4,
+      "correctOutputs": 2048,
+      "serialGpuMs": [
+        1.376256,
+        1.507328,
+        1.376256,
+        1.507328
+      ],
+      "scanGpuMs": [
+        5.177344,
+        6.684672,
+        5.24288,
+        6.356992
+      ]
+    },
+    {
+      "field": "gate reductions",
+      "batch": 16,
+      "correctOutputs": 8192,
+      "serialGpuMs": [
+        5.767168,
+        4.849664,
+        5.701632,
+        4.784128
+      ],
+      "scanGpuMs": [
+        18.284544,
+        18.284544,
+        18.0224,
+        18.0224
+      ]
+    },
+    {
+      "field": "gate reductions",
+      "batch": 64,
+      "correctOutputs": 32768,
+      "serialGpuMs": [
+        19.33312,
+        17.760256,
+        17.760256,
+        17.69472
+      ],
+      "scanGpuMs": [
+        72.155136,
+        69.79584,
+        70.647808,
+        70.713344
+      ]
+    }
+  ],
+  "samples": [],
+  "load": {
+    "type": "ready",
+    "engine": "kernel-sweep",
+    "drafting": "disabled",
+    "memory": {
+      "gpuWeightBytes": 2078883840,
+      "gpuScratchBytes": 1998880,
+      "workerFloatWeightBytes": 36370436,
+      "nativeMathTableBytes": 0,
+      "embeddingCacheBytes": 0,
+      "gpuOwnedBytes": 2080882720,
+      "workerSessionAndCodecBytes": 0,
+      "physicalFootprintBytes": null
+    },
+    "profile": true,
+    "loadMs": 2745.099999964237,
+    "firstUseMs": 0.40000003576278687,
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "description": "",
+      "isFallbackAdapter": false
+    }
+  },
+  "checkpoint": {
+    "sha256": "f5c58975ec36d91fa561ee1636d41455ddd26970a9ac1f507afbc1fad0424d33",
+    "name": "dovetail-4-tok03500.2M.whittlebin",
+    "size": 4219157708,
+    "mtime": 1794210955313
+  },
+  "sourceHashes": {
+    "bench/diagnose.mjs": "f78591ecfa3e97c7aeb5307ca8558a42c56e7ca609ab679e9c034f57e9563d1c",
+    "bench/gate-sweep.mjs": "ea48bbd7bac0973d26750ddbc9e2eb8031e66eca85917dd47882bb3465040b54",
+    "bench/hash-worker.mjs": "4f4df6be9b7eb0fe5343490553203a820886670dfa600b1afc84b7ede3d6c16b",
+    "bench/hash.mjs": "c49bc64c47a070761c0ab6c491ea5a27e6887da15aa23415a4cfb216a9701c1f",
+    "bench/kernel-sweep.mjs": "ba543dc53dff5c27ec096e34b6bbcfd1f11f718acc4f687fc610bd3d21ce9d72",
+    "bench/math-check.mjs": "ac20c3b2e7528c7ea48285a6deab9399735df6d4ad67d20cfdc87e61ef613405",
+    "bench/memory.mjs": "df5aa016392b9ab02bf169f5583f699919a206720c150f964714b64779037f8a",
+    "bench/native-trace.mjs": "882cec00ced22333043a985d2cfb9530f8894a3a3789202dbcf47248e5123fe0",
+    "bench/panel.mjs": "afe08b4721448c3bc54703a0bc7903dcd1f1dc415cf0b3d9888cf4d576afb76b",
+    "bench/report.mjs": "6c4c6573e7f70af830a08f6248e89547fa20197c7ab5c3f61869052d30a8a616",
+    "bench/ternary-lut.mjs": "901bdfeebec5261f461e82bc22ec62bb33470895daf2803fe565b916086b7803",
+    "bench/workloads.mjs": "85f9a147e3be2fe133b2a2e0b73618fae5053aab21025bcf8d07a94e53857717",
+    "chat.mjs": "15c501ed438bdf72fe3fed9a8599763b6110209fbbb9da18b4960b99e676e1bd",
+    "embedding.mjs": "b9113a2c94c66e8eb4b6217c24dfb21d4f88731b3ce9ba8f1968de2342861485",
+    "forward.mjs": "f43ac710ab6c43782c40965f06bb29ea351930f5073a77d1704c05106841fcd7",
+    "inference.mjs": "30370d4f93be2a7fab92750c1302b4d3551815336eabfde6a206f0e8a5712170",
+    "kernels/ballot-pack.mjs": "d14ed46ff4528273ce7e9d551bb453a6ba9cabebb57d5723264b63caed04b458",
+    "kernels/batch.mjs": "169edd0c8df5a0983efa203292f53b83fbfaea93987afa7cc419fd3ea59c7d62",
+    "kernels/bulk-delta.mjs": "70cdacb636a9d49e91dae423b127ae545a475e33277945d6ad2c0233deed003f",
+    "kernels/decoder-shaders.mjs": "122411da767ca96d0864d9c0839eb650332f4c41462afa76c26047d92d68ff79",
+    "kernels/int8-gemm.mjs": "c1f8fb7496ebd5f4352e0f478275c9adba262f840148a406eb46369b20af06d5",
+    "kernels/lookahead.mjs": "377e2c254b6194c7032d7a3138b7ed076371e0f3e2a770e66d29ddac84c5a589",
+    "kernels/mtp.mjs": "6a30dd40ad5c566f2a46192e66ea3d0a1324d44849ec2615f752c2e1876fe1ae",
+    "kernels/native-math.bin.gz": "83c3384717ea70fe1ec8baee0bb658f24fcc9b3f1d37a99b96095624e0f64a11",
+    "kernels/native-math.mjs": "95569cf64ed4a8ae41a2e200e0e16e21ad694fdf59f03f2017b9634eb07a7f58",
+    "kernels/ordered-sum.mjs": "0d0299944289b01738b25470a4e75a18063ed3088643fd9fc0ea1e535a70e6f7",
+    "kernels/precision.mjs": "277ae3143596ad7425082b01635c9ffc75ec6818eaedc8a2d86ffc7aadfd869a",
+    "kernels/prefill.mjs": "27cdb815aa4e1a31c46dc476f45f60c2876d8f1c578a8fcbbab38332267144b3",
+    "kernels/quant-dot.mjs": "776a654bdc390616b099ad5e5818f240c5dd579e097d2982af6df845cb1800dd",
+    "kernels/recurrence.mjs": "c0e3bd7ce52fd08c7007f84836a308b764e9b9e3a1c8c144cee3dbe5ba69a505",
+    "kernels/recurrence.wasm": "63af7bc96a25f965113c4861366cb0e3302c9f329686a5a690a22c45dbe70f1c",
+    "kernels/resident.mjs": "a84379bb53ddfc851d60ee9a3a5ffd2600c7521efa887d70b71f9f5a5d5146d2",
+    "kernels/signed-sum.mjs": "557b4f71edddc9399ad86b8d8f698368d6530240c27fb5b2878f9611b2b7d0a7",
+    "kernels/webgpu.mjs": "4c022eba8e88e110b2ac72778536336967fed971182acda0f0bebbf552e97de7",
+    "model.mjs": "33a6e81405c3fa0fd670d4ec39cc54c7379eedce5adae4d9e01e13944d222764",
+    "projection.mjs": "b6c435663fc69b2dcd7fbaa001ee62b09c70ff183e57aa7b3e00326741f3b66a",
+    "tokenizer.mjs": "3f73b14aba0f5caf942b4561ffe972c97f119bbe053bc18fea8a1f933d5ae56a",
+    "worker.mjs": "18bdad5119afcb77789f586344111ca98c81fe905f6538b15a29d8a7f9e297bf"
+  },
+  "automation": {
+    "headless": true,
+    "profile": "fresh temporary",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "chrome": "Chrome/158.0.8127.36",
+  "gpu": [
+    {
+      "vendorId": 4203,
+      "deviceId": 0,
+      "vendorString": "Google Inc. (Apple)",
+      "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Version 26.7.2 (Build 25G332))",
+      "driverVendor": "Apple",
+      "driverVersion": "26.7.2"
+    }
+  ],
+  "host": {
+    "start": {
+      "loadAverage": [
+        7.57421875,
+        7.49609375,
+        7.83642578125
+      ],
+      "availableHostMemoryBytes": 116408320,
+      "totalHostMemoryBytes": 17179869184
+    },
+    "end": {
+      "loadAverage": [
+        7.5048828125,
+        7.50634765625,
+        7.83251953125
+      ],
+      "availableHostMemoryBytes": 651083776,
+      "totalHostMemoryBytes": 17179869184
+    }
+  },
+  "hostDisplay": {
+    "start": "headless",
+    "end": "headless"
+  }
+}

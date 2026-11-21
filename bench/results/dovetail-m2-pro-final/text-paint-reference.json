@@ -1,0 +1,1026 @@
+{
+  "runs": [
+    {
+      "round": 0,
+      "warmup": true,
+      "status": "Stopped",
+      "pieces": [
+        {
+          "n": 1,
+          "ms": 8012
+        },
+        {
+          "n": 2,
+          "ms": 8370.700000047684
+        },
+        {
+          "n": 3,
+          "ms": 8721.400000035763
+        },
+        {
+          "n": 4,
+          "ms": 9056.800000011921
+        },
+        {
+          "n": 5,
+          "ms": 9416.5
+        },
+        {
+          "n": 6,
+          "ms": 9765
+        },
+        {
+          "n": 7,
+          "ms": 10101.800000011921
+        },
+        {
+          "n": 8,
+          "ms": 10443.900000035763
+        },
+        {
+          "n": 9,
+          "ms": 10786.5
+        },
+        {
+          "n": 10,
+          "ms": 11146.100000023842
+        },
+        {
+          "n": 11,
+          "ms": 11484.400000035763
+        },
+        {
+          "n": 12,
+          "ms": 11815.700000047684
+        },
+        {
+          "n": 13,
+          "ms": 12147
+        },
+        {
+          "n": 14,
+          "ms": 12484.5
+        },
+        {
+          "n": 15,
+          "ms": 12814.100000023842
+        },
+        {
+          "n": 16,
+          "ms": 13154
+        }
+      ],
+      "promptSteps": [
+        {
+          "index": 1,
+          "total": 24,
+          "ms": 3.800000011920929
+        },
+        {
+          "index": 2,
+          "total": 24,
+          "ms": 361.30000001192093
+        },
+        {
+          "index": 3,
+          "total": 24,
+          "ms": 708.2000000476837
+        },
+        {
+          "index": 4,
+          "total": 24,
+          "ms": 1044.4000000357628
+        },
+        {
+          "index": 5,
+          "total": 24,
+          "ms": 1360.9000000357628
+        },
+        {
+          "index": 6,
+          "total": 24,
+          "ms": 1686.5
+        },
+        {
+          "index": 7,
+          "total": 24,
+          "ms": 2013.6000000238419
+        },
+        {
+          "index": 8,
+          "total": 24,
+          "ms": 2343.5
+        },
+        {
+          "index": 9,
+          "total": 24,
+          "ms": 2676.2000000476837
+        },
+        {
+          "index": 10,
+          "total": 24,
+          "ms": 2990.100000023842
+        },
+        {
+          "index": 11,
+          "total": 24,
+          "ms": 3309.5
+        },
+        {
+          "index": 12,
+          "total": 24,
+          "ms": 3624.2000000476837
+        },
+        {
+          "index": 13,
+          "total": 24,
+          "ms": 3948.5
+        },
+        {
+          "index": 14,
+          "total": 24,
+          "ms": 4268.5
+        },
+        {
+          "index": 15,
+          "total": 24,
+          "ms": 4582.5
+        },
+        {
+          "index": 16,
+          "total": 24,
+          "ms": 4910.200000047684
+        },
+        {
+          "index": 17,
+          "total": 24,
+          "ms": 5250.200000047684
+        },
+        {
+          "index": 18,
+          "total": 24,
+          "ms": 5577
+        },
+        {
+          "index": 19,
+          "total": 24,
+          "ms": 5895.400000035763
+        },
+        {
+          "index": 20,
+          "total": 24,
+          "ms": 6227.400000035763
+        },
+        {
+          "index": 21,
+          "total": 24,
+          "ms": 6558.300000011921
+        },
+        {
+          "index": 22,
+          "total": 24,
+          "ms": 6904.800000011921
+        },
+        {
+          "index": 23,
+          "total": 24,
+          "ms": 7241
+        },
+        {
+          "index": 24,
+          "total": 24,
+          "ms": 7560.100000023842
+        }
+      ],
+      "firstFrameMs": null,
+      "firstTextPaintMs": 8015.900000035763,
+      "firstTextPaintSource": "presentationTime",
+      "paintRect": {
+        "x": 59,
+        "y": 221,
+        "width": 31,
+        "height": 24,
+        "top": 221,
+        "right": 90,
+        "bottom": 245,
+        "left": 59
+      },
+      "browserAnimationFrameMs": 8012.100000023842,
+      "tabWasHidden": false,
+      "completionMs": 13490.900000035763,
+      "reply": "One, two, three, four, five, six, seven, eight,"
+    },
+    {
+      "round": 1,
+      "warmup": false,
+      "status": "Stopped",
+      "pieces": [
+        {
+          "n": 1,
+          "ms": 7918.800000011921
+        },
+        {
+          "n": 2,
+          "ms": 8272.699999988079
+        },
+        {
+          "n": 3,
+          "ms": 8597.699999988079
+        },
+        {
+          "n": 4,
+          "ms": 8927.800000011921
+        },
+        {
+          "n": 5,
+          "ms": 9257.5
+        },
+        {
+          "n": 6,
+          "ms": 9589.100000023842
+        },
+        {
+          "n": 7,
+          "ms": 9931.800000011921
+        },
+        {
+          "n": 8,
+          "ms": 10262.600000023842
+        },
+        {
+          "n": 9,
+          "ms": 10595.5
+        },
+        {
+          "n": 10,
+          "ms": 10945.199999988079
+        },
+        {
+          "n": 11,
+          "ms": 11281.900000035763
+        },
+        {
+          "n": 12,
+          "ms": 11622.400000035763
+        },
+        {
+          "n": 13,
+          "ms": 11965
+        },
+        {
+          "n": 14,
+          "ms": 12291.900000035763
+        },
+        {
+          "n": 15,
+          "ms": 12622.199999988079
+        },
+        {
+          "n": 16,
+          "ms": 12990
+        }
+      ],
+      "promptSteps": [
+        {
+          "index": 1,
+          "total": 24,
+          "ms": 2.400000035762787
+        },
+        {
+          "index": 2,
+          "total": 24,
+          "ms": 339.60000002384186
+        },
+        {
+          "index": 3,
+          "total": 24,
+          "ms": 669.5
+        },
+        {
+          "index": 4,
+          "total": 24,
+          "ms": 987.1000000238419
+        },
+        {
+          "index": 5,
+          "total": 24,
+          "ms": 1317.5
+        },
+        {
+          "index": 6,
+          "total": 24,
+          "ms": 1656.1000000238419
+        },
+        {
+          "index": 7,
+          "total": 24,
+          "ms": 2000.6000000238419
+        },
+        {
+          "index": 8,
+          "total": 24,
+          "ms": 2323.699999988079
+        },
+        {
+          "index": 9,
+          "total": 24,
+          "ms": 2641.699999988079
+        },
+        {
+          "index": 10,
+          "total": 24,
+          "ms": 2970.699999988079
+        },
+        {
+          "index": 11,
+          "total": 24,
+          "ms": 3300.5
+        },
+        {
+          "index": 12,
+          "total": 24,
+          "ms": 3618.100000023842
+        },
+        {
+          "index": 13,
+          "total": 24,
+          "ms": 3936.5
+        },
+        {
+          "index": 14,
+          "total": 24,
+          "ms": 4263.5
+        },
+        {
+          "index": 15,
+          "total": 24,
+          "ms": 4592.600000023842
+        },
+        {
+          "index": 16,
+          "total": 24,
+          "ms": 4920.199999988079
+        },
+        {
+          "index": 17,
+          "total": 24,
+          "ms": 5237.900000035763
+        },
+        {
+          "index": 18,
+          "total": 24,
+          "ms": 5553.100000023842
+        },
+        {
+          "index": 19,
+          "total": 24,
+          "ms": 5873.400000035763
+        },
+        {
+          "index": 20,
+          "total": 24,
+          "ms": 6197.5
+        },
+        {
+          "index": 21,
+          "total": 24,
+          "ms": 6517.300000011921
+        },
+        {
+          "index": 22,
+          "total": 24,
+          "ms": 6832.900000035763
+        },
+        {
+          "index": 23,
+          "total": 24,
+          "ms": 7156.600000023842
+        },
+        {
+          "index": 24,
+          "total": 24,
+          "ms": 7474.900000035763
+        }
+      ],
+      "firstFrameMs": null,
+      "firstTextPaintMs": 7920.600000023842,
+      "firstTextPaintSource": "presentationTime",
+      "paintRect": {
+        "x": 59,
+        "y": 221,
+        "width": 31,
+        "height": 24,
+        "top": 221,
+        "right": 90,
+        "bottom": 245,
+        "left": 59
+      },
+      "browserAnimationFrameMs": 7918.800000011921,
+      "tabWasHidden": false,
+      "completionMs": 13322.600000023842,
+      "reply": "One, two, three, four, five, six, seven, eight,"
+    },
+    {
+      "round": 2,
+      "warmup": false,
+      "status": "Stopped",
+      "pieces": [
+        {
+          "n": 1,
+          "ms": 7777.600000023842
+        },
+        {
+          "n": 2,
+          "ms": 8106.899999976158
+        },
+        {
+          "n": 3,
+          "ms": 8431
+        },
+        {
+          "n": 4,
+          "ms": 8759.100000023842
+        },
+        {
+          "n": 5,
+          "ms": 9086.5
+        },
+        {
+          "n": 6,
+          "ms": 9416.199999988079
+        },
+        {
+          "n": 7,
+          "ms": 9756.699999988079
+        },
+        {
+          "n": 8,
+          "ms": 10080.399999976158
+        },
+        {
+          "n": 9,
+          "ms": 10404.5
+        },
+        {
+          "n": 10,
+          "ms": 10736.5
+        },
+        {
+          "n": 11,
+          "ms": 11067
+        },
+        {
+          "n": 12,
+          "ms": 11401.100000023842
+        },
+        {
+          "n": 13,
+          "ms": 11731.300000011921
+        },
+        {
+          "n": 14,
+          "ms": 12060.100000023842
+        },
+        {
+          "n": 15,
+          "ms": 12405.699999988079
+        },
+        {
+          "n": 16,
+          "ms": 12738.699999988079
+        }
+      ],
+      "promptSteps": [
+        {
+          "index": 1,
+          "total": 24,
+          "ms": 2.5
+        },
+        {
+          "index": 2,
+          "total": 24,
+          "ms": 327.10000002384186
+        },
+        {
+          "index": 3,
+          "total": 24,
+          "ms": 646.8000000119209
+        },
+        {
+          "index": 4,
+          "total": 24,
+          "ms": 966.8000000119209
+        },
+        {
+          "index": 5,
+          "total": 24,
+          "ms": 1300.699999988079
+        },
+        {
+          "index": 6,
+          "total": 24,
+          "ms": 1641.6000000238419
+        },
+        {
+          "index": 7,
+          "total": 24,
+          "ms": 1950.6000000238419
+        },
+        {
+          "index": 8,
+          "total": 24,
+          "ms": 2271.199999988079
+        },
+        {
+          "index": 9,
+          "total": 24,
+          "ms": 2579.5
+        },
+        {
+          "index": 10,
+          "total": 24,
+          "ms": 2892.899999976158
+        },
+        {
+          "index": 11,
+          "total": 24,
+          "ms": 3210.800000011921
+        },
+        {
+          "index": 12,
+          "total": 24,
+          "ms": 3525.5
+        },
+        {
+          "index": 13,
+          "total": 24,
+          "ms": 3843.600000023842
+        },
+        {
+          "index": 14,
+          "total": 24,
+          "ms": 4151.899999976158
+        },
+        {
+          "index": 15,
+          "total": 24,
+          "ms": 4473.899999976158
+        },
+        {
+          "index": 16,
+          "total": 24,
+          "ms": 4795.800000011921
+        },
+        {
+          "index": 17,
+          "total": 24,
+          "ms": 5110.5
+        },
+        {
+          "index": 18,
+          "total": 24,
+          "ms": 5417.600000023842
+        },
+        {
+          "index": 19,
+          "total": 24,
+          "ms": 5730.600000023842
+        },
+        {
+          "index": 20,
+          "total": 24,
+          "ms": 6059.600000023842
+        },
+        {
+          "index": 21,
+          "total": 24,
+          "ms": 6380
+        },
+        {
+          "index": 22,
+          "total": 24,
+          "ms": 6693.100000023842
+        },
+        {
+          "index": 23,
+          "total": 24,
+          "ms": 7011.899999976158
+        },
+        {
+          "index": 24,
+          "total": 24,
+          "ms": 7334.5
+        }
+      ],
+      "firstFrameMs": null,
+      "firstTextPaintMs": 7781.800000011921,
+      "firstTextPaintSource": "presentationTime",
+      "paintRect": {
+        "x": 59,
+        "y": 221,
+        "width": 31,
+        "height": 24,
+        "top": 221,
+        "right": 90,
+        "bottom": 245,
+        "left": 59
+      },
+      "browserAnimationFrameMs": 7777.600000023842,
+      "tabWasHidden": false,
+      "completionMs": 13072.5,
+      "reply": "One, two, three, four, five, six, seven, eight,"
+    },
+    {
+      "round": 3,
+      "warmup": false,
+      "status": "Stopped",
+      "pieces": [
+        {
+          "n": 1,
+          "ms": 7644.800000011921
+        },
+        {
+          "n": 2,
+          "ms": 7975.900000035763
+        },
+        {
+          "n": 3,
+          "ms": 8310.199999988079
+        },
+        {
+          "n": 4,
+          "ms": 8648.400000035763
+        },
+        {
+          "n": 5,
+          "ms": 8979.900000035763
+        },
+        {
+          "n": 6,
+          "ms": 9312.600000023842
+        },
+        {
+          "n": 7,
+          "ms": 9656.600000023842
+        },
+        {
+          "n": 8,
+          "ms": 9986.400000035763
+        },
+        {
+          "n": 9,
+          "ms": 10316.300000011921
+        },
+        {
+          "n": 10,
+          "ms": 10650.100000023842
+        },
+        {
+          "n": 11,
+          "ms": 10976.699999988079
+        },
+        {
+          "n": 12,
+          "ms": 11303
+        },
+        {
+          "n": 13,
+          "ms": 11649.5
+        },
+        {
+          "n": 14,
+          "ms": 11981.699999988079
+        },
+        {
+          "n": 15,
+          "ms": 12313.699999988079
+        },
+        {
+          "n": 16,
+          "ms": 12646.900000035763
+        }
+      ],
+      "promptSteps": [
+        {
+          "index": 1,
+          "total": 24,
+          "ms": 3.300000011920929
+        },
+        {
+          "index": 2,
+          "total": 24,
+          "ms": 324.80000001192093
+        },
+        {
+          "index": 3,
+          "total": 24,
+          "ms": 635.9000000357628
+        },
+        {
+          "index": 4,
+          "total": 24,
+          "ms": 945.6000000238419
+        },
+        {
+          "index": 5,
+          "total": 24,
+          "ms": 1268.199999988079
+        },
+        {
+          "index": 6,
+          "total": 24,
+          "ms": 1589.300000011921
+        },
+        {
+          "index": 7,
+          "total": 24,
+          "ms": 1909.800000011921
+        },
+        {
+          "index": 8,
+          "total": 24,
+          "ms": 2222.5
+        },
+        {
+          "index": 9,
+          "total": 24,
+          "ms": 2540.100000023842
+        },
+        {
+          "index": 10,
+          "total": 24,
+          "ms": 2851.199999988079
+        },
+        {
+          "index": 11,
+          "total": 24,
+          "ms": 3175.800000011921
+        },
+        {
+          "index": 12,
+          "total": 24,
+          "ms": 3490.699999988079
+        },
+        {
+          "index": 13,
+          "total": 24,
+          "ms": 3806.100000023842
+        },
+        {
+          "index": 14,
+          "total": 24,
+          "ms": 4124.300000011921
+        },
+        {
+          "index": 15,
+          "total": 24,
+          "ms": 4446.100000023842
+        },
+        {
+          "index": 16,
+          "total": 24,
+          "ms": 4764.699999988079
+        },
+        {
+          "index": 17,
+          "total": 24,
+          "ms": 5078.800000011921
+        },
+        {
+          "index": 18,
+          "total": 24,
+          "ms": 5398
+        },
+        {
+          "index": 19,
+          "total": 24,
+          "ms": 5712.400000035763
+        },
+        {
+          "index": 20,
+          "total": 24,
+          "ms": 6038.600000023842
+        },
+        {
+          "index": 21,
+          "total": 24,
+          "ms": 6352
+        },
+        {
+          "index": 22,
+          "total": 24,
+          "ms": 6675.100000023842
+        },
+        {
+          "index": 23,
+          "total": 24,
+          "ms": 6991.800000011921
+        },
+        {
+          "index": 24,
+          "total": 24,
+          "ms": 7307.900000035763
+        }
+      ],
+      "firstFrameMs": null,
+      "firstTextPaintMs": 7649.100000023842,
+      "firstTextPaintSource": "presentationTime",
+      "paintRect": {
+        "x": 59,
+        "y": 221,
+        "width": 31,
+        "height": 24,
+        "top": 221,
+        "right": 90,
+        "bottom": 245,
+        "left": 59
+      },
+      "browserAnimationFrameMs": 7644.900000035763,
+      "tabWasHidden": false,
+      "completionMs": 12976.699999988079,
+      "reply": "One, two, three, four, five, six, seven, eight,"
+    }
+  ],
+  "shortEos": "Complete · 50 tokens · 2.9 tok/s",
+  "followUpFirstUncached": {
+    "index": 74,
+    "total": 92,
+    "ms": 1.899999976158142
+  },
+  "benchmarkCancelPreservedChat": true,
+  "prefillCancelRestoredInput": true,
+  "postCancelTokens": 2,
+  "samples": [],
+  "load": {
+    "type": "ready",
+    "check": "GPU check passed · 513, 279, 4252, 10926",
+    "engine": "reference",
+    "embeddingFormat": "dense-bf16",
+    "drafting": "disabled",
+    "memory": {
+      "gpuWeightBytes": 2078883840,
+      "gpuScratchBytes": 1998864,
+      "workerFloatWeightBytes": 36370436,
+      "nativeMathTableBytes": 0,
+      "embeddingCacheBytes": 0,
+      "gpuOwnedBytes": 2080882704,
+      "workerSessionAndCodecBytes": 0,
+      "physicalFootprintBytes": null
+    },
+    "profile": false,
+    "loadMs": 1932,
+    "firstUseMs": 1697.0999999642372,
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "description": "",
+      "isFallbackAdapter": false,
+      "subgroupMinSize": 32,
+      "subgroupMaxSize": 32,
+      "features": [
+        "atomic-vec2u-min-max",
+        "bgra8unorm-storage",
+        "clip-distances",
+        "core-features-and-limits",
+        "depth-clip-control",
+        "depth32float-stencil8",
+        "dual-source-blending",
+        "float32-blendable",
+        "float32-filterable",
+        "indirect-first-instance",
+        "primitive-index",
+        "rg11b10ufloat-renderable",
+        "shader-f16",
+        "subgroup-size-control",
+        "subgroups",
+        "texture-component-swizzle",
+        "texture-compression-astc",
+        "texture-compression-astc-sliced-3d",
+        "texture-compression-bc",
+        "texture-compression-bc-sliced-3d",
+        "texture-compression-etc2",
+        "texture-compression-unaligned",
+        "texture-formats-tier1",
+        "texture-formats-tier2",
+        "timestamp-query"
+      ],
+      "enabledFeatures": [
+        "core-features-and-limits"
+      ],
+      "wgslFeatures": [
+        "buffer_view",
+        "immediate_address_space",
+        "linear_indexing",
+        "packed_4x8_integer_dot_product",
+        "pointer_composite_access",
+        "readonly_and_readwrite_storage_textures",
+        "subgroup_id",
+        "subgroup_uniformity",
+        "swizzle_assignment",
+        "texture_and_sampler_let",
+        "texture_formats_tier1",
+        "uniform_buffer_standard_layout",
+        "unrestricted_pointer_parameters"
+      ]
+    }
+  },
+  "textPaintMethod": "First nonempty answer text with a nonzero intersection, timed by Chrome Element Timing on a dedicated answer block. Headless runs measure the browser compositor.",
+  "checkpoint": {
+    "sha256": "f5c58975ec36d91fa561ee1636d41455ddd26970a9ac1f507afbc1fad0424d33",
+    "name": "dovetail-4-tok03500.2M.whittlebin",
+    "size": 4219157708,
+    "mtime": 1794210955313
+  },
+  "sourceHashes": {
+    "assets/jan.woff2": "43a0663686142dd0d252964e394d31f373b5428c5184288b9c6e245edb1773c4",
+    "assets/literal-labs.svg": "3cad00e66da2b0aa817e2ca1ae8a84c09867155dedfbdaecd97d0ba1decc2ed8",
+    "bench/diagnose.mjs": "f78591ecfa3e97c7aeb5307ca8558a42c56e7ca609ab679e9c034f57e9563d1c",
+    "bench/gate-sweep.mjs": "ea48bbd7bac0973d26750ddbc9e2eb8031e66eca85917dd47882bb3465040b54",
+    "bench/hash-worker.mjs": "4f4df6be9b7eb0fe5343490553203a820886670dfa600b1afc84b7ede3d6c16b",
+    "bench/hash.mjs": "c49bc64c47a070761c0ab6c491ea5a27e6887da15aa23415a4cfb216a9701c1f",
+    "bench/kernel-sweep.mjs": "ba543dc53dff5c27ec096e34b6bbcfd1f11f718acc4f687fc610bd3d21ce9d72",
+    "bench/math-check.mjs": "ac20c3b2e7528c7ea48285a6deab9399735df6d4ad67d20cfdc87e61ef613405",
+    "bench/memory.mjs": "df5aa016392b9ab02bf169f5583f699919a206720c150f964714b64779037f8a",
+    "bench/native-trace.mjs": "fb8cc98840b588efe24d41163d37999b0b4dc8f333550c89b05ed207216d9041",
+    "bench/panel.mjs": "3b52008e1e09f19dc11e7c7d389ab330080ccb774e3e969a70c49b408fd35805",
+    "bench/report.mjs": "b5097cc0ad43ed79820783da70e03b4b9701e19301e3f28f977a65aa88584f26",
+    "bench/rms-sweep.mjs": "a085fa023a2b83f475c1066ccaecf9e340f4d3f3c0475efab6b23bcb3e4c620c",
+    "bench/ternary-lut.mjs": "901bdfeebec5261f461e82bc22ec62bb33470895daf2803fe565b916086b7803",
+    "bench/workloads.mjs": "85f9a147e3be2fe133b2a2e0b73618fae5053aab21025bcf8d07a94e53857717",
+    "chat.mjs": "15c501ed438bdf72fe3fed9a8599763b6110209fbbb9da18b4960b99e676e1bd",
+    "embedding.mjs": "b9113a2c94c66e8eb4b6217c24dfb21d4f88731b3ce9ba8f1968de2342861485",
+    "forward.mjs": "f43ac710ab6c43782c40965f06bb29ea351930f5073a77d1704c05106841fcd7",
+    "index.html": "3b4e13ccfa30d8e9ac3cca3d9a792ddaf0aa9e95b0e28bfc6c56f75d7810f804",
+    "inference.mjs": "2d3c2a4a427d3adaa8216301e25cda002ad5024d3344b6f7770355d9375e2406",
+    "kernels/ballot-pack.mjs": "d14ed46ff4528273ce7e9d551bb453a6ba9cabebb57d5723264b63caed04b458",
+    "kernels/batch.mjs": "169edd0c8df5a0983efa203292f53b83fbfaea93987afa7cc419fd3ea59c7d62",
+    "kernels/bulk-delta.mjs": "70cdacb636a9d49e91dae423b127ae545a475e33277945d6ad2c0233deed003f",
+    "kernels/decoder-shaders.mjs": "b8d9c8b167051dd3891791e7f584b04ead91d8d86a092cbbb1d0fd46e4f4229e",
+    "kernels/int8-gemm.mjs": "c1f8fb7496ebd5f4352e0f478275c9adba262f840148a406eb46369b20af06d5",
+    "kernels/lookahead.mjs": "377e2c254b6194c7032d7a3138b7ed076371e0f3e2a770e66d29ddac84c5a589",
+    "kernels/mtp.mjs": "4858acd9fd977b02fa161ddf08a775b479ce7f181003e204134022ab08366daf",
+    "kernels/native-math.bin.gz": "83c3384717ea70fe1ec8baee0bb658f24fcc9b3f1d37a99b96095624e0f64a11",
+    "kernels/native-math.mjs": "95569cf64ed4a8ae41a2e200e0e16e21ad694fdf59f03f2017b9634eb07a7f58",
+    "kernels/ordered-sum.mjs": "e5936748129b34c09c4ea937add160939abf86f6e5f226010a7d14aea28d322a",
+    "kernels/precision.mjs": "277ae3143596ad7425082b01635c9ffc75ec6818eaedc8a2d86ffc7aadfd869a",
+    "kernels/prefill.mjs": "ae2c7cf4006b0555baa1237f42baa15bfb4fe506bd20b10243186628e3333f0f",
+    "kernels/quant-dot.mjs": "776a654bdc390616b099ad5e5818f240c5dd579e097d2982af6df845cb1800dd",
+    "kernels/recurrence.mjs": "c0e3bd7ce52fd08c7007f84836a308b764e9b9e3a1c8c144cee3dbe5ba69a505",
+    "kernels/recurrence.wasm": "63af7bc96a25f965113c4861366cb0e3302c9f329686a5a690a22c45dbe70f1c",
+    "kernels/resident.mjs": "394f61a2a6e4322841c9613bcdf576ffa4fbe7577d75a07798c97c7296ab629e",
+    "kernels/signed-sum.mjs": "557b4f71edddc9399ad86b8d8f698368d6530240c27fb5b2878f9611b2b7d0a7",
+    "kernels/webgpu.mjs": "2ae6974bea214102f85e688fbfa58f4943bff0cf2826b40e2cb70e2fd82b68ef",
+    "model.mjs": "2f90230d2246f006451a755b984f8c8af7d7a83f6e6f6a81ea98f301b2c49c4c",
+    "projection.mjs": "b6c435663fc69b2dcd7fbaa001ee62b09c70ff183e57aa7b3e00326741f3b66a",
+    "style.css": "895f6c84a87ffa4fec956e1f72b30db8880d23e80669c79a0d104192f5e80251",
+    "tokenizer.mjs": "3f73b14aba0f5caf942b4561ffe972c97f119bbe053bc18fea8a1f933d5ae56a",
+    "worker.mjs": "1c911040ccf2568caf5e36efd367c2680d93d73a6e197a4c369672a01258c0a5"
+  },
+  "automation": {
+    "headless": true,
+    "profile": "fresh temporary",
+    "platform": "darwin",
+    "arch": "arm64",
+    "runnerSources": {
+      "tools/benchmark.mjs": "f3530e074de89be3d8e33d2909d766b8fc520ac122aa88a181ba3c115b78f741",
+      "tools/chat-check.mjs": "3fe581664267c5f63d5ccda6a4d9d756055d7f4bfa7dc1225203e8dd475acfde"
+    },
+    "checkpointReadBeforeLaunch": true,
+    "osFileCache": "uncontrolled"
+  },
+  "chrome": "Chrome/158.0.8127.36",
+  "gpu": [
+    {
+      "vendorId": 4203,
+      "deviceId": 0,
+      "vendorString": "Google Inc. (Apple)",
+      "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Version 26.7.2 (Build 25G332))",
+      "driverVendor": "Apple",
+      "driverVersion": "26.7.2"
+    }
+  ],
+  "host": {
+    "start": {
+      "loadAverage": [
+        10.75,
+        6.48193359375,
+        5.0380859375
+      ],
+      "availableHostMemoryBytes": 5101961216,
+      "totalHostMemoryBytes": 17179869184
+    },
+    "end": {
+      "loadAverage": [
+        5.80078125,
+        6.10107421875,
+        5.06103515625
+      ],
+      "availableHostMemoryBytes": 79822848,
+      "totalHostMemoryBytes": 17179869184
+    }
+  },
+  "hostDisplay": {
+    "start": "headless",
+    "end": "headless"
+  }
+}

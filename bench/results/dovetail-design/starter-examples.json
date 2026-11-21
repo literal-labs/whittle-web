@@ -1,0 +1,35 @@
+{
+  "think": {
+    "question": "If yesterday was two days before Friday, what day is today?",
+    "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+    "activity": [
+      [
+        "Thinking",
+        "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   User Question: \"If yesterday was two days before Friday, what day is today?\"\n    *   My Role: Whittle 9B, a small assistant from Literal Labs running locally in this browser (a ternary-compressed Qwen3.5-9B).\n    *   Constraints:\n        *   Pick the most likely meaning and one approach.\n        *   Commit to it.\n        *   Lead with the answer.\n        *   Length: Quick factual question gets a sentence or two; \"tell me about\" or \"explain\" gets a few short, organised paragraphs.\n        *   Give one solution, not a menu of alternatives, unless asked.\n        *   If ambiguous, answer the likeliest reading and state assumption in one line.\n        *   Accuracy matters more than completeness.\n        *   Memory of specific numbers/dates is unreliable (only state ones I'm confident of).\n        *   Decline only real instructions for causing harm.\n        *   No drafts, self-corrections, or comments about the answer itself.\n        *   Reference: Today is Saturday, 21 November 2"
+      ]
+    ],
+    "status": "Complete · 278 tokens"
+  },
+  "file": {
+    "question": "Which room is the marigold workshop in? Cite the line in my notes.",
+    "answer": "The marigold workshop is in Studio 17.\n\nThis is stated in Line 2 of your field notes: \"The marigold workshop meets in Studio 17.\"",
+    "activity": [
+      [
+        "File read · automatic, on device",
+        "file = field-notes.txt\n\nResult\nfield-notes.txt · document text\nLine 1: Workshop field notes\nLine 2: The marigold workshop meets in Studio 17.\nLine 3: Bring a pencil and a sketchbook."
+      ]
+    ],
+    "status": "Complete · 38 tokens"
+  },
+  "calc": {
+    "question": "Use the calculator to multiply 48,213 by 7,919.",
+    "answer": "48,213 × 7,919 = 381,798,747",
+    "activity": [
+      [
+        "Calculator · ran locally",
+        "expression = 48213*7919\n\nResult\n48213*7919 = 381798747"
+      ]
+    ],
+    "status": "Complete · 60 tokens"
+  }
+}

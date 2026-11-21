@@ -1,0 +1,390 @@
+{
+  "engines": [
+    "resident-mtp-rms-kv",
+    "resident-mtp-rms-kv-confidence"
+  ],
+  "checkpoint": {
+    "name": "dovetail-4-tok03500.2M.whittlebin",
+    "bytes": 4219157708,
+    "sha256": "f5c58975ec36d91fa561ee1636d41455ddd26970a9ac1f507afbc1fad0424d33",
+    "hashSource": "runner file stream"
+  },
+  "fastestCompletion": "resident-mtp-rms-kv-confidence",
+  "selectionMetric": "Summed end-to-end completion time over the same twelve native-exact replies",
+  "summary": {
+    "resident-mtp-rms-kv": {
+      "tokens": 5949,
+      "decodeMs": 103434.90000015497,
+      "completionMs": 115002.69999998808,
+      "tokenWeightedDecodeTps": 57.51443661656836
+    },
+    "resident-mtp-rms-kv-confidence": {
+      "tokens": 5949,
+      "decodeMs": 102336.89999997616,
+      "completionMs": 113877.20000004768,
+      "tokenWeightedDecodeTps": 58.131524406166164
+    }
+  },
+  "rows": [
+    {
+      "name": "gen_mtp0_code_greedy",
+      "order": [
+        "resident-mtp-rms-kv",
+        "resident-mtp-rms-kv-confidence"
+      ],
+      "outputsAgree": true,
+      "reference": {
+        "name": "gen_mtp0_code_greedy",
+        "runs": 3,
+        "metrics": {
+          "completionMs": {
+            "min": 9958.400000035763,
+            "median": 9960.600000023842,
+            "max": 10004.899999976158
+          },
+          "ttftMs": {
+            "min": 282.80000001192093,
+            "median": 283.39999997615814,
+            "max": 293.0999999642372
+          },
+          "promptTps": {
+            "min": 143.34470989761093,
+            "median": 148.20042344224902,
+            "max": 148.56738592773632
+          },
+          "decodeTps": {
+            "min": 52.69061757095674,
+            "median": 52.93138562355726,
+            "max": 52.98780866453077
+          },
+          "streamTps": {
+            "min": 52.58716502702701,
+            "median": 52.82855016121188,
+            "max": 52.885411492099365
+          },
+          "p95GapMs": {
+            "min": 54.799999952316284,
+            "median": 55.10000002384186,
+            "max": 55.200000047683716
+          }
+        },
+        "tokenWeightedDecodeTps": 52.869622684329094
+      },
+      "candidate": {
+        "name": "gen_mtp0_code_greedy",
+        "runs": 3,
+        "metrics": {
+          "completionMs": {
+            "min": 10145.700000047684,
+            "median": 10158.099999964237,
+            "max": 10158.800000011921
+          },
+          "ttftMs": {
+            "min": 279,
+            "median": 288.7999999523163,
+            "max": 292
+          },
+          "promptTps": {
+            "min": 143.88489209808318,
+            "median": 145.42936290489826,
+            "max": 150.53763440860214
+          },
+          "decodeTps": {
+            "min": 51.84337630000669,
+            "median": 51.90065889508363,
+            "max": 51.97705700218263
+          },
+          "streamTps": {
+            "min": 51.74211970567074,
+            "median": 51.79981550763161,
+            "max": 51.878172588832484
+          },
+          "p95GapMs": {
+            "min": 55.60000002384186,
+            "median": 56,
+            "max": 56
+          }
+        },
+        "tokenWeightedDecodeTps": 51.90697297191878
+      },
+      "speedup": {
+        "completionMs": 0.980557387706255,
+        "ttftMs": 0.9813019391376394,
+        "promptTps": 0.9813019391376395,
+        "decodeTps": 0.9805271160705284,
+        "streamTps": 0.9805269186748268,
+        "p95GapMs": 0.9839285718543189
+      }
+    },
+    {
+      "name": "gen_mtp0_arith_greedy",
+      "order": [
+        "resident-mtp-rms-kv-confidence",
+        "resident-mtp-rms-kv"
+      ],
+      "outputsAgree": true,
+      "reference": {
+        "name": "gen_mtp0_arith_greedy",
+        "runs": 3,
+        "metrics": {
+          "completionMs": {
+            "min": 8913.399999976158,
+            "median": 8918.5,
+            "max": 8924.600000023842
+          },
+          "ttftMs": {
+            "min": 394.7999999523163,
+            "median": 402.19999998807907,
+            "max": 404.10000002384186
+          },
+          "promptTps": {
+            "min": 150.95273446275922,
+            "median": 151.6658378960915,
+            "max": 154.50861197408193
+          },
+          "decodeTps": {
+            "min": 60.111535074845904,
+            "median": 60.121417080420215,
+            "max": 60.17016875860448
+          },
+          "streamTps": {
+            "min": 59.994834104052224,
+            "median": 60.00469704086426,
+            "max": 60.05335464368361
+          },
+          "p95GapMs": {
+            "min": 56.700000047683716,
+            "median": 56.80000001192093,
+            "max": 56.90000003576279
+          }
+        },
+        "tokenWeightedDecodeTps": 60.13436271666705
+      },
+      "candidate": {
+        "name": "gen_mtp0_arith_greedy",
+        "runs": 3,
+        "metrics": {
+          "completionMs": {
+            "min": 8853.200000047684,
+            "median": 8879.5,
+            "max": 9003.700000047684
+          },
+          "ttftMs": {
+            "min": 387.4000000357628,
+            "median": 398.10000002384186,
+            "max": 402.19999998807907
+          },
+          "promptTps": {
+            "min": 151.7035563202763,
+            "median": 153.26633165829145,
+            "max": 157.50064548960094
+          },
+          "decodeTps": {
+            "min": 59.5155065791708,
+            "median": 60.41796962572481,
+            "max": 60.489349384979135
+          },
+          "streamTps": {
+            "min": 59.40202734137174,
+            "median": 60.30138893788866,
+            "max": 60.372632648309995
+          },
+          "p95GapMs": {
+            "min": 56.5,
+            "median": 56.69999998807907,
+            "max": 57.19999998807907
+          }
+        },
+        "tokenWeightedDecodeTps": 60.137658859649406
+      },
+      "speedup": {
+        "completionMs": 1.004392139197027,
+        "ttftMs": 1.0102989197789292,
+        "promptTps": 1.0105527637891434,
+        "decodeTps": 1.0049325608028818,
+        "streamTps": 1.0049444778768293,
+        "p95GapMs": 1.0017636688511973
+      }
+    },
+    {
+      "name": "gen_mtp0_prose_greedy",
+      "order": [
+        "resident-mtp-rms-kv",
+        "resident-mtp-rms-kv-confidence"
+      ],
+      "outputsAgree": true,
+      "reference": {
+        "name": "gen_mtp0_prose_greedy",
+        "runs": 3,
+        "metrics": {
+          "completionMs": {
+            "min": 12026.900000035763,
+            "median": 12050.299999952316,
+            "max": 12087.100000023842
+          },
+          "ttftMs": {
+            "min": 188,
+            "median": 188.5,
+            "max": 191.89999997615814
+          },
+          "promptTps": {
+            "min": 130.27618552947382,
+            "median": 132.6259946949602,
+            "max": 133.04949442880334
+          },
+          "decodeTps": {
+            "min": 43.05813689447057,
+            "median": 43.19071399636046,
+            "max": 43.262974667413225
+          },
+          "streamTps": {
+            "min": 42.97440037671878,
+            "median": 43.10599350457632,
+            "max": 43.1784766702334
+          },
+          "p95GapMs": {
+            "min": 55.69999998807907,
+            "median": 56.09999996423721,
+            "max": 56.19999998807907
+          }
+        },
+        "tokenWeightedDecodeTps": 43.17044173805668
+      },
+      "candidate": {
+        "name": "gen_mtp0_prose_greedy",
+        "runs": 3,
+        "metrics": {
+          "completionMs": {
+            "min": 11473.599999964237,
+            "median": 11497.400000035763,
+            "max": 11547.100000023842
+          },
+          "ttftMs": {
+            "min": 190.60000002384186,
+            "median": 192.5,
+            "max": 192.80000001192093
+          },
+          "promptTps": {
+            "min": 129.73533991461633,
+            "median": 129.87012987012986,
+            "max": 131.1647429006967
+          },
+          "decodeTps": {
+            "min": 45.11092706474671,
+            "median": 45.30532426061359,
+            "max": 45.39087572469892
+          },
+          "streamTps": {
+            "min": 45.02361316688928,
+            "median": 45.21723741261835,
+            "max": 45.302221670549116
+          },
+          "p95GapMs": {
+            "min": 54,
+            "median": 54.10000002384186,
+            "max": 55.40000003576279
+          }
+        },
+        "tokenWeightedDecodeTps": 45.26873892965779
+      },
+      "speedup": {
+        "completionMs": 1.0480891331879236,
+        "ttftMs": 0.9792207792207792,
+        "promptTps": 0.9792207792207791,
+        "decodeTps": 1.0489598357746834,
+        "streamTps": 1.0489779665516328,
+        "p95GapMs": 1.0369685755917553
+      }
+    },
+    {
+      "name": "gen_mtp0_copy_greedy",
+      "order": [
+        "resident-mtp-rms-kv-confidence",
+        "resident-mtp-rms-kv"
+      ],
+      "outputsAgree": true,
+      "reference": {
+        "name": "gen_mtp0_copy_greedy",
+        "runs": 3,
+        "metrics": {
+          "completionMs": {
+            "min": 7344.199999988079,
+            "median": 7388.299999952316,
+            "max": 7425.5
+          },
+          "ttftMs": {
+            "min": 2952.699999988079,
+            "median": 2960.900000035763,
+            "max": 2973
+          },
+          "promptTps": {
+            "min": 163.140367992159,
+            "median": 163.80707916713297,
+            "max": 164.26200636594314
+          },
+          "decodeTps": {
+            "min": 100.45395298638198,
+            "median": 101.02151509645537,
+            "max": 101.93842645381984
+          },
+          "streamTps": {
+            "min": 100.23598157096303,
+            "median": 100.80007232237868,
+            "max": 101.71501550784242
+          },
+          "p95GapMs": {
+            "min": 122.5,
+            "median": 123.69999998807907,
+            "max": 123.80000001192093
+          }
+        },
+        "tokenWeightedDecodeTps": 101.13427252689287
+      },
+      "candidate": {
+        "name": "gen_mtp0_copy_greedy",
+        "runs": 3,
+        "metrics": {
+          "completionMs": {
+            "min": 7340.599999964237,
+            "median": 7386.399999976158,
+            "max": 7433.099999964237
+          },
+          "ttftMs": {
+            "min": 2949.5,
+            "median": 2959.5,
+            "max": 2962.5
+          },
+          "promptTps": {
+            "min": 163.72413327416137,
+            "median": 163.88457119488376,
+            "max": 164.4346499406679
+          },
+          "decodeTps": {
+            "min": 100.12319408668384,
+            "median": 101.09005382396194,
+            "max": 101.88963096433723
+          },
+          "streamTps": {
+            "min": 99.90368030795624,
+            "median": 100.86618269018759,
+            "max": 101.6593727209181
+          },
+          "p95GapMs": {
+            "min": 123.30000001192093,
+            "median": 123.5,
+            "max": 123.89999997615814
+          }
+        },
+        "tokenWeightedDecodeTps": 101.02912592119644
+      },
+      "speedup": {
+        "completionMs": 1.0002572294996432,
+        "ttftMs": 1.0004730528926382,
+        "promptTps": 1.0004730688572483,
+        "decodeTps": 1.0006784567370735,
+        "streamTps": 1.0006558563529346,
+        "p95GapMs": 1.0016194331018549
+      }
+    }
+  ]
+}
