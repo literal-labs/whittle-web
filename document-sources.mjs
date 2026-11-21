@@ -17,8 +17,8 @@ export function parseTable(text,separator){
   if(field||row.length)rows.push([...row,field]);
   return rows;
 }
-export function tableText(rows,separator){
-  return rows.map(row=>row.map(cell=>cell.includes(separator)||/["\n\r]/.test(cell)?'"'+cell.replaceAll('"','""')+'"':cell).join(separator)).join('\n');
+export function tableText(rows,separator,lineBreak='\n'){
+  return rows.map(row=>row.map(cell=>cell.includes(separator)||/["\n\r]/.test(cell)?'"'+cell.replaceAll('"','""')+'"':cell).join(separator)).join(lineBreak);
 }
 export function documentVersion(name,text,key,revision=1,file){
   const ext=name.split('.').at(-1).toLowerCase(),separator=ext==='csv'?',':ext==='tsv'?'\t':null;

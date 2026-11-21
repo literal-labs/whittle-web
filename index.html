@@ -5,7 +5,7 @@
 <meta http-equiv="x-dns-prefetch-control" content="off"><meta name="theme-color" content="#f7f6ef"><meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/png" href="assets/whittle-mark.png">
 <title>Whittle · Private browser chat</title>
-<link rel="stylesheet" href="style.css?v=release-6"><script type="module" src="chat.mjs?v=release-6"></script>
+<link rel="stylesheet" href="assets/prosemirror.css"><link rel="stylesheet" href="style.css?v=release-6"><script type="module" src="chat.mjs?v=release-6"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -57,12 +57,12 @@
 </section>
 <dialog id="source-reader" class="sheet reader" aria-labelledby="reader-title">
 <header class="reader-heading"><div><small id="reader-kind">Local document</small><h2 id="reader-title"></h2></div><button type="button" id="reader-close" class="quiet">Back to chat</button></header>
-<div class="reader-toolbar"><span id="reader-meta"></span><div><button type="button" class="quiet" id="reader-edit">Edit copy</button><button type="button" class="quiet" id="reader-replace">Replace</button><button type="button" class="text-button" id="reader-remove">Remove</button></div></div>
+<div class="reader-toolbar"><span id="reader-meta"></span><div><button type="button" class="quiet" id="reader-edit" hidden>Edit text</button><button type="button" class="quiet" id="reader-replace">Replace</button><button type="button" class="text-button" id="reader-remove">Remove</button></div></div>
 <div id="reader-switcher" role="group" aria-label="Attached documents" hidden></div>
 <div id="pdf-controls" hidden><button type="button" id="pdf-toggle" class="quiet">View original PDF page</button><span id="pdf-status" role="status"></span></div>
 <div id="pdf-view" hidden><canvas aria-label="Original PDF page"></canvas><div><button type="button" class="quiet" id="pdf-prev">Previous page</button><button type="button" class="quiet" id="pdf-next">Next page</button></div></div>
 <div id="reader-pages" role="region" tabindex="0" aria-label="Document contents"></div><div id="reader-pager"><button type="button" class="quiet" id="reader-prev">Previous</button><span id="reader-range"></span><button type="button" class="quiet" id="reader-next">Next</button></div>
-<div id="reader-editor" hidden><div id="reader-fields"></div><p id="reader-error" role="alert"></p><div class="reader-actions"><button id="reader-discard" type="button" class="quiet">Discard changes</button><button id="reader-save" type="button">Save local copy</button></div></div>
+<div id="reader-editor" hidden><div class="editor-tools"><span id="editor-label">Editing the chat copy</span><div><button id="reader-undo" type="button" class="quiet" disabled>Undo</button><button id="reader-redo" type="button" class="quiet" disabled>Redo</button></div></div><div id="reader-fields"></div><p id="reader-error" role="alert"></p><div class="reader-actions"><button id="reader-discard" type="button" class="quiet">Discard changes</button><button id="reader-save" type="button">Save changes</button></div></div>
 </dialog>
 <section class="chat" id="benchmark" aria-label="Benchmark" hidden>
 <div class="bar"><div class="chat-brand"><span id="bench-art"></span><h2>Benchmark</h2></div><button id="bench-back">Back to chat</button></div>

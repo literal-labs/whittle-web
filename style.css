@@ -323,7 +323,7 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 #reader-pages :is(th,td),#reader-fields :is(th,td){width:auto;padding:.55rem .65rem;text-align:left;border-bottom:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
 #reader-pages th,#reader-fields th{color:#514936;font-weight:600;background:#efecdf}
 #reader-pages tbody th{width:3.2rem;color:var(--muted);font: .75rem var(--mono)}
-#reader-fields input{min-width:6rem}#reader-fields{overflow:auto}
+#reader-fields{overflow:auto;min-height:0;overscroll-behavior:contain}
 #reader-pages [data-highlight],#reader-pages [data-highlight]>*{background:#f6dfaa;box-shadow:inset 0 -1px #c99440}
 .source-line{display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:.65rem;line-height:1.55;padding:.32rem .45rem;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:.2rem}
 .source-line small{font: .7rem/1.9 var(--mono);color:#746d5b;text-align:right}
@@ -391,3 +391,18 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
   .chat-settings{column-gap:.55rem}
 }
 .source-line mark{background:#e9bc69;color:var(--ink);border-radius:.12rem}
+
+.editor-tools{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.55rem}
+.editor-tools span{color:var(--muted);font:.74rem/1.4 var(--mono)}
+.editor-tools button{padding:.3rem .5rem}
+#reader-fields .ProseMirror{padding:1rem;min-height:9rem;background:var(--paper);border:1px solid var(--line);border-radius:.25rem;line-height:1.55}
+#reader-fields .ProseMirror:focus-visible{outline:2px solid #286981;outline-offset:-2px}
+#reader-fields .ProseMirror:has(table){padding:0;min-height:0}
+#reader-fields .ProseMirror table{table-layout:auto}
+#reader-fields .ProseMirror :is(th,td){border:1px solid var(--line);min-width:5rem;cursor:text}
+#reader-fields .ProseMirror .active-cell{background:#fff7e5;box-shadow:inset 0 0 0 2px #93623b}
+#reader-pages.editable-table td{cursor:text}
+#reader-pages.editable-table td:hover{background:#f7f1e3}
+#reader-editor{display:flex;flex-direction:column;overflow:hidden}
+#reader-editor .reader-actions,.editor-tools{flex:none}
+#reader-fields .ProseMirror p{margin:0}

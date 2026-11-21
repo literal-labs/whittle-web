@@ -1,0 +1,20 @@
+{
+  "name": "whittle-document-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild library.mjs --bundle --format=esm --minify --outfile=../../assets/prosemirror.mjs && node notices.mjs"
+  },
+  "dependencies": {
+    "prosemirror-commands": "1.7.2",
+    "prosemirror-history": "1.5.2",
+    "prosemirror-keymap": "1.2.3",
+    "prosemirror-model": "1.25.13",
+    "prosemirror-state": "1.4.4",
+    "prosemirror-tables": "1.8.5",
+    "prosemirror-view": "1.43.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

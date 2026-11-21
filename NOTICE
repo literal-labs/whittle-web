@@ -67,3 +67,8 @@ https://github.com/openzim/javascript-libzim/tree/dee1790c2dd25e716fe3d136d158a4
 Marked 18.2.1, Copyright Christopher Jeffrey and contributors, MIT.
 The distributed license is in assets/marked-LICENSE.txt.
 https://github.com/markedjs/marked
+
+The local document editor uses ProseMirror and prosemirror-tables. Package
+versions and license texts for all bundled dependencies are included in
+assets/prosemirror-LICENSE.txt. Reproducible build inputs are in tools/document-editor/.
+https://github.com/ProseMirror
