@@ -63,6 +63,17 @@ export function locationLabel(doc,record){
   return record.page?'Page '+record.page+' · line '+record.number:(doc.separator?'Row ':'Line ')+record.number;
 }
 const stop=new Set('a the of and to in is it my do how for which where at by tell from as will me with i what on does an file and or before can this are please use'.split(' '));
+// A topical question or a fully specified task may be independent of an
+// attachment. Compare against the text actually read, excluding citation labels.
+export function useFileEvidence(question,excerpts,topic){
+  if(/\b(?:file|attachment|notes?|document|spreadsheet|table|itinerary|schedule|according to|summari[sz]e)\b/i.test(question))return true;
+  const independent=topic||/^\s*(?:if|suppose|assuming|imagine)\b/i.test(question)||
+    /\b(?:use|call) (?:the )?(?:calculator|clock|current_time|word_count)\b/i.test(question);
+  if(!independent)return true;
+  const words=text=>text.toLowerCase().match(/[\p{L}\p{N}]+/gu)??[];
+  const content=new Set(words(excerpts.join(' ')));
+  return words(question).some(word=>word.length>2&&!stop.has(word)&&content.has(word));
+}
 export function selectPassages(doc,question,budget){
   const terms=[...new Set(question.toLowerCase().match(/[\p{L}\p{N}]+/gu)??[])].filter(w=>!stop.has(w)).slice(0,24);
   const choices=doc.records.filter(r=>r.text.trim()&&!/^!\[.*?\]\(/.test(r.text));

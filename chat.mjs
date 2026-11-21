@@ -382,6 +382,19 @@ el('chat-form').onsubmit=async e=>{
   const submittedAt=performance.now();
   // Capture the same edition IDs displayed in the composer before changing UI state.
   const settings={config:getChatSettings(),thinking:el('thinking').checked,tools:el('local-tools').checked};
+  const fileReference=/\b(?:in|from|using|use|read|search|cite|quote|check|summari[sz]e|according to|based on)\s+(?:my|our|the attached|the uploaded)\s+(?:local\s+)?(?:notes?|files?|documents?|spreadsheets?|attachments?)\b/i.test(text);
+  const inlineSource=/[\n\r:"“`]/.test(text);
+  if(!history.length&&fileReference&&!inlineSource&&(!docs.size||!settings.tools)){
+    if(docs.size){
+      showChatOptions(true);status.textContent='Turn on Local tools and send again to read your attached files.';el('local-tools').focus();
+    }else{
+      status.textContent='Attach the notes or paste the relevant passage, then send your question.';el('attach-open').focus();
+    }
+    return;
+  }
+  if(!settings.tools&&/^(?:please\s+)?(?:use|call)\s+(?:the\s+)?(?:calculator|clock|current_time|word_count)\b/i.test(text)){
+    showChatOptions(true);status.textContent='Turn on Local tools and send again to use this tool.';el('local-tools').focus();return;
+  }
   const intent=wikipediaIntent(text);
   const ids=settings.tools&&intent!=='off'?wiki.selected():[];
   turnDocuments=settings.tools?docs.snapshot():null;

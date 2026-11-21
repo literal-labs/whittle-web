@@ -350,3 +350,15 @@ The chat now sends ordinary messages straight to inference with the local lookup
 Added an offline Chrome regression that keeps Top articles selected and asks the calendar puzzle twice, once through the Thinking starter and once typed with Thinking off. It checks for Thursday and rejects a Wikipedia call or citation on either reply.
 
 In the release check, both calendar replies identified Wednesday as yesterday and Thursday as today, with zero tool calls. The optics and Harry Potter questions each opened the correct cited article with Thinking on and off. The attached club note also triggered its requested article lookup. The local HTTP origin was stopped and Chrome recorded zero external requests. [Offline transcripts](bench/results/private-workspace/calendar-and-wikipedia.json)
+
+## Chat example permutations
+
+Ran the release examples against the 9B checkpoint using a disposable Chrome profile. The matrix crosses six prompts with Local tools, Thinking, attachment availability and the four selections of offline Wikipedia editions. Each prompt starts a fresh chat. The harness inspects the worker payload, actual tool receipts, completed answers and the documents or articles opened by citations. A question that needs an unavailable tool can keep its draft and explain how to proceed.
+
+The first runs found three errors. An unrelated packing note caused the model to claim an approximate multiplication came from the calculator. The same note displaced a relevant Wikipedia article. With file access off, the model invented a workshop room and quoted a nonexistent line. Independent questions now use their own inputs after the disclosed file read. Explicit requests for unavailable files or tools keep the draft. Short identification questions without an article ask for the defining fact, after an uncited biography supplied an incorrect birth year.
+
+The button checks exercise all 80 starting configurations for the five visible actions. The library also has real click-through checks with zero, one and two editions installed. The test origin shuts down before generation.
+
+All 192 distinct configurations passed on shell `cca081c6b0f23e9b57acfa54`. Of those, 152 produced model replies and 40 kept the draft with a next step. All 80 button-state checks and seven live starter runs passed. Chrome reported zero external requests, unexpected offline requests or uncaught browser exceptions. The run used the local Whittle 9B checkpoint, the default Fast preset and an Apple WebGPU device. [Per-turn answers, tools, citations and availability](bench/results/private-workspace/example-matrix.json)
+
+The same build also passed the existing tests for replacing the fare sheet while retaining its earlier citation, looking up an author from a private note, the clock and word counter, and opening the sourced optics and Harry Potter replies with Thinking on and off.

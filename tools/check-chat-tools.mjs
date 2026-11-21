@@ -70,3 +70,10 @@ for(const text of ['If yesterday was two days before Friday, what day is today?'
 for(const text of ['Define total internal reflection.', 'Tell me the plot of Harry Potter and Chamber of Secrets.', 'Who was Jane Austen?'])assert.equal(wikipediaIntent(text),'topic');
 assert.equal(wikipediaIntent('Look up the day of the week on Wikipedia.'),'explicit');
 assert.equal(wikipediaIntent('What is refraction? Do not use Wikipedia.'),'off');
+
+const {useFileEvidence}=await import('../document-sources.mjs');
+assert.equal(useFileEvidence('Define refraction.', ['The packing list contains pencils.'],true),false);
+assert.equal(useFileEvidence('Define refraction.', ['Refraction bends light at a boundary.'],true),true);
+assert.equal(useFileEvidence('Explain this document.', ['The workshop meets at noon.'],true),true);
+assert.equal(useFileEvidence('Use the calculator to multiply 16 by 23.', ['Pack a pencil.'],false),false);
+assert.equal(useFileEvidence('If we buy five tickets, what are the fees?', ['Each ticket carries fees of £2.'],false),true);

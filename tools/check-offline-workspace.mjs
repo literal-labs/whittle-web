@@ -9,7 +9,10 @@ import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
 import {setTimeout as delay} from 'node:timers/promises';
 import {checkTrainJourney,checkDocumentCases,checkDocumentPreviews} from './check-private-chat.mjs';
+import {exampleQuestions,checkExample,checkStarterButtons} from './check-example-matrix.mjs';
+import {trainFiles} from '../document-sources.mjs';
 import {files,revision} from '../offline-manifest.mjs';
+import {checkInteractiveChat} from './interactive-chat-check.mjs';
 import {checkStreamingMarkdown} from './check-markdown.mjs';
 import {checkWikipediaChat,checkFileAndWikipedia,checkCalendarChat} from './check-wikipedia-chat.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -17,7 +20,7 @@ const {values:opt}=parseArgs({options:{
   chrome:{type:'string',default:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'},
   model:{type:'string',default:join(homedir(),'whittle-bench/models/whittle-9b.whittlebin')},
   checks:{type:'string',default:'train,documents,previews,wikipedia,design'},out:{type:'string'},
-  'saved-model':{type:'boolean',default:false}
+  'saved-model':{type:'boolean',default:false},'matrix-cases':{type:'string'}
 }});
 const checks=new Set(opt.checks.split(','));
 const profile=await mkdtemp(join(tmpdir(),'whittle-workspace-'));
@@ -82,10 +85,11 @@ try{
   await page('Network.enable');await page('Runtime.enable');
   await page('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:false,flatten:true});
   await page('Page.navigate',{url});await wait("document.getElementById('offline-status')?.textContent.includes('App saved')");
-  if(checks.has('wikipedia')||checks.has('mixed')||checks.has('calendar')){
+  const wantsPacks=['matrix','wikipedia','mixed','calendar'].some(check=>checks.has(check));
+  if(wantsPacks&&!checks.has('starters')){
     await ev("document.querySelector('[data-wikipedia]').click()");
     for(const [id,name] of [['physics','wikipedia_en_physics_mini_2026-10.zim'],['top','wikipedia_en_top_mini_2026-09.zim']]){
-      if(!checks.has('wikipedia')&&id!=='top')continue;
+      if(!checks.has('matrix')&&!checks.has('wikipedia')&&id!=='top')continue;
       await input('#wiki-import-file',join(root,'knowledge',name));
       await wait("document.querySelector('[data-pack="+id+"]').dataset.saved==='true'");
       if(id!=='top'||(!checks.has('train')&&!checks.has('mixed')&&!checks.has('calendar')))await ev("document.querySelector('[data-pack="+id+"] input').click()");
@@ -117,6 +121,59 @@ try{
     const png=await page('Page.captureScreenshot',{format:'png'});
     await writeFile(join(opt.out,'screens',name+'.png'),Buffer.from(png.data,'base64'));
   }
+  if(checks.has('starters')){
+    const rows=report.checks.liveStarters=[];
+    async function starter(example,packs,tools,thinking,hasFiles){
+      const row={example,packs,tools,thinking,files:hasFiles,entry:'starter'};
+      const result=await ev('('+checkExample.toString()+')(...'+JSON.stringify([row,exampleQuestions[example],trainFiles])+')');
+      rows.push(result);assert.deepEqual(result.failures,[],JSON.stringify(result));console.log('Starter passed',example,packs);
+    }
+    await click('reset');
+    await ev("document.querySelector('#log .more-examples').open=true;document.querySelector('#log [data-wiki-starter]').click()");
+    assert(await ev("document.querySelector('#wiki-library').open&&[...document.querySelectorAll('.wiki-primary')].every(b=>b.textContent.includes('Download'))"));
+    await ev("document.querySelector('#wiki-library [data-close]').click()");
+    report.checks.emptyLibrary='Both editions offered for download';
+    await starter('think',0,false,true,false);await starter('calc',0,true,false,false);
+    await starter('file',0,true,false,true);await starter('train',0,true,true,true);
+    for(const [id,name,packs] of [['physics','wikipedia_en_physics_mini_2026-10.zim',1],['top','wikipedia_en_top_mini_2026-09.zim',3]]){
+      await click('wiki-source-button');await input('#wiki-import-file',join(root,'knowledge',name));
+      await wait("document.querySelector('[data-pack="+id+"]').dataset.saved==='true'");
+      await ev("document.querySelector('#wiki-library [data-close]').click()");
+      await starter(id,packs,true,false,false);
+    }
+    await click('wiki-source-button');
+    await ev("document.querySelector('[aria-label=\"Remove Physics from this device\"]').click();document.querySelector('[aria-label=\"Confirm removal of Physics\"]').click()");
+    await wait("document.querySelector('[data-pack=physics]').dataset.saved==='false'");
+    await ev("document.querySelector('#wiki-library [data-close]').click()");
+    await starter('top',2,true,false,false);
+    if(wantsPacks){
+      await click('wiki-source-button');await input('#wiki-import-file',join(root,'knowledge','wikipedia_en_physics_mini_2026-10.zim'));
+      await wait("document.querySelector('[data-pack=physics]').dataset.saved==='true'");
+      await ev("document.querySelector('[data-pack=physics] input').click();document.querySelector('#wiki-library [data-close]').click()");
+    }
+    await click('reset');
+  }
+  if(checks.has('matrix')){
+    report.checks.buttons=await ev('('+checkStarterButtons.toString()+')('+JSON.stringify(exampleQuestions)+')');
+    assert(report.checks.buttons.every(row=>!row.failures.length),JSON.stringify(report.checks.buttons.filter(r=>r.failures.length)));
+    const rows=report.checks.examples=[];
+    const subset=opt['matrix-cases']?JSON.parse(await readFile(opt['matrix-cases'],'utf8')):null;
+    for(const packs of [1,0,2,3])for(const tools of [false,true])for(const thinking of [false,true])for(const hasFiles of [false,true]){
+      for(const [example,question] of Object.entries(exampleQuestions)){
+        const row={example,packs,tools,thinking,files:hasFiles};
+        if(subset&&!subset.some(s=>Object.keys(row).every(k=>row[k]===s[k])))continue;
+        const result=await ev('('+checkExample.toString()+')(...'+JSON.stringify([row,question,trainFiles])+')');
+        rows.push(result);
+        console.log(rows.length,JSON.stringify(row),result.failures.join(', ')||'passed');
+        if(opt.out){
+          await mkdir(opt.out,{recursive:true});
+          await writeFile(join(opt.out,'checks.json'),JSON.stringify(report,null,2)+'\n');
+        }
+      }
+    }
+    assert.equal(rows.length,subset?.length??192,'Missing matrix cases');
+    assert.equal(rows.filter(r=>r.failures.length).length,0,'Example matrix has failed cases');
+  }
   if(checks.has('design')){
     await wait("!document.querySelector('.handoff-overlay,.chat-arriving,.handoff-prepare')");
     for(const width of [390,1280]){
@@ -144,6 +201,9 @@ try{
   }
   if(checks.has('mixed')||checks.has('train')&&checks.has('wikipedia'))await run('fileAndWikipedia',checkFileAndWikipedia);
   if(checks.has('calendar')||checks.has('wikipedia')&&checks.has('train'))await run('calendar',checkCalendarChat);
+  if(checks.has('interactive')){
+    await click('reset');await run('interactive',checkInteractiveChat);
+  }
   if(checks.has('previews'))await run('previews',checkDocumentPreviews);
   if(checks.has('documents'))await run('documents',checkDocumentCases);
   if(checks.has('wikipedia')){

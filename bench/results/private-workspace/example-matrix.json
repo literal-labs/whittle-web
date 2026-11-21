@@ -1,0 +1,4832 @@
+{
+  "shellRevision": "cca081c6b0f23e9b57acfa54",
+  "checks": {
+    "liveStarters": [
+      {
+        "example": "think",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "entry": "starter",
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 278 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "entry": "starter",
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 60 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "entry": "starter",
+        "answer": "The marigold workshop is in Studio 17.field-notes.txt · Line 2",
+        "status": "Complete · 18 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": []
+        },
+        "calls": [
+          "File read · field-notes.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "field-notes.txt · Line 2",
+            "text": "2The marigold workshop meets in Studio 17."
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "entry": "starter",
+        "answer": "The Juniper train gets you there before your meeting, departing at 08:05 and arriving in York at 09:35 Itinerary.txt · Line 3. The Rowan train arrives at 10:15, which is after the 10:00 meeting start time Itinerary.txt · Line 4.For three people, the cost for the Juniper train is 54 GBP Fares.csv · Row 2, calculated as 18 * 3 = 54 Fares.csv · Row 2. The Rowan train costs 36 GBP for three people Fares.csv · Row 3, calculated as 12 * 3 = 36 Fares.csv · Row 3.The Juniper train is the only option that arrives before the meeting.[Source: Itinerary.txt, Fares.csv]",
+        "status": "Complete · 428 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 2,
+          "editions": []
+        },
+        "calls": [
+          "File read · Itinerary.txt · revision 1 · complete text · Automatic",
+          "File read · Fares.csv · revision 1 · complete text · Automatic",
+          "Calculator · 18 * 3 = 54 · Automatic",
+          "Calculator · 12 * 3 = 36 · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "Itinerary.txt · Line 3",
+            "text": "3Juniper train departs at 08:05 and arrives in York at 09:35."
+          },
+          {
+            "label": "Itinerary.txt · Line 4",
+            "text": "4Rowan train departs at 09:10 and arrives in York at 10:15."
+          },
+          {
+            "label": "Fares.csv · Row 2",
+            "text": "2Juniper18"
+          },
+          {
+            "label": "Fares.csv · Row 3",
+            "text": "3Rowan12"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "entry": "starter",
+        "answer": "Total internal reflection (TIR) is a physics phenomenon where waves arriving at an interface from one medium to another are completely reflected back into the first medium instead of refracting into the second. This occurs when the second medium has a higher wave speed (lower refractive index) than the first, and the waves strike the interface at a sufficiently oblique angle. For example, light traveling from water to air reflects off the surface like a mirror when viewed obliquely from below [1].",
+        "status": "Complete · 98 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "Wikipedia search · Physics · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Total internal reflection"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "entry": "starter",
+        "answer": "Jane Austen (/ˈɒstɪn, ˈɔːstɪn/; 16 December 1775 – 18 July 1817) was an English writer known primarily for her six novels, which implicitly interpret, critique, and comment on the English landed gentry at the end of the 18th century. [1]",
+        "status": "Complete · 85 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "Wikipedia search · Physics + Top articles · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Jane Austen"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "entry": "starter",
+        "answer": "Jane Austen (/ˈɒstɪn, ˈɔːstɪn/; 16 December 1775 – 18 July 1817) was an English writer known primarily for her six novels, which implicitly interpret, critique, and comment on the English landed gentry at the end of the 18th century. [1]",
+        "status": "Complete · 85 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "Wikipedia search · Top articles · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Jane Austen"
+          }
+        ],
+        "failures": []
+      }
+    ],
+    "emptyLibrary": "Both editions offered for download",
+    "buttons": [
+      {
+        "example": "think",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": false,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 1,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 2,
+        "action": "prepared",
+        "failures": []
+      },
+      {
+        "example": "wiki",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": false,
+        "files": 0,
+        "action": "library",
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": false,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 1,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 2,
+        "action": "prepared",
+        "failures": []
+      },
+      {
+        "example": "wiki",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": false,
+        "files": 0,
+        "action": "library",
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 1,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 2,
+        "action": "prepared",
+        "failures": []
+      },
+      {
+        "example": "wiki",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "library",
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 1,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 2,
+        "action": "prepared",
+        "failures": []
+      },
+      {
+        "example": "wiki",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "library",
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": false,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 1,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 2,
+        "action": "prepared",
+        "failures": []
+      },
+      {
+        "example": "wiki",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": false,
+        "files": 0,
+        "action": "library",
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": false,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 1,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 2,
+        "action": "prepared",
+        "failures": []
+      },
+      {
+        "example": "wiki",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": false,
+        "files": 0,
+        "action": "library",
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 1,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 2,
+        "action": "prepared",
+        "failures": []
+      },
+      {
+        "example": "wiki",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 1,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 2,
+        "action": "prepared",
+        "failures": []
+      },
+      {
+        "example": "wiki",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": false,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 1,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 2,
+        "action": "prepared",
+        "failures": []
+      },
+      {
+        "example": "wiki",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": false,
+        "files": 0,
+        "action": "library",
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": false,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 1,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 2,
+        "action": "prepared",
+        "failures": []
+      },
+      {
+        "example": "wiki",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": false,
+        "files": 0,
+        "action": "library",
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 1,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 2,
+        "action": "prepared",
+        "failures": []
+      },
+      {
+        "example": "wiki",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 1,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 2,
+        "action": "prepared",
+        "failures": []
+      },
+      {
+        "example": "wiki",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": false,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 1,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 2,
+        "action": "prepared",
+        "failures": []
+      },
+      {
+        "example": "wiki",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "effectiveTools": false,
+        "files": 0,
+        "action": "library",
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": false,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 1,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 2,
+        "action": "prepared",
+        "failures": []
+      },
+      {
+        "example": "wiki",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "effectiveTools": false,
+        "files": 0,
+        "action": "library",
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 1,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 2,
+        "action": "prepared",
+        "failures": []
+      },
+      {
+        "example": "wiki",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 1,
+        "action": "submit",
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 2,
+        "action": "prepared",
+        "failures": []
+      },
+      {
+        "example": "wiki",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "effectiveTools": true,
+        "files": 0,
+        "action": "submit",
+        "failures": []
+      }
+    ],
+    "examples": [
+      {
+        "example": "think",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 22 tokens · 40.0 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "",
+        "status": "Turn on Local tools and send again to use this tool.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "",
+        "status": "Attach the notes or paste the relevant passage, then send your question.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "I don't have access to your location, meeting details, or current travel options, so I can't determine which train will get you there or the cost for three people.To help you, please provide:Your starting locationYour destinationYour meeting timeYour travel dateOnce I have this information, I can help you find the best train option and estimate the cost for three passengers.",
+        "status": "Complete · 90 tokens · 45.7 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
+        "status": "Complete · 45 tokens · 44.2 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
+        "status": "Complete · 25 tokens · 41.8 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 22 tokens · 37.4 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "",
+        "status": "Turn on Local tools and send again to use this tool.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "",
+        "status": "Turn on Local tools and send again to read your attached files.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "I don't have access to your location, meeting details, or current travel options, so I can't determine which train will get you there or the cost for three people.To help you, please provide:Your starting locationYour destinationYour meeting timeYour travel dateOnce I have this information, I can help you find the best train option and estimate the cost for three passengers.",
+        "status": "Complete · 90 tokens · 47.9 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
+        "status": "Complete · 45 tokens · 44.9 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 1,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
+        "status": "Complete · 25 tokens · 39.8 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 278 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "",
+        "status": "Turn on Local tools and send again to use this tool.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "",
+        "status": "Attach the notes or paste the relevant passage, then send your question.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "I cannot answer this question because I do not know your current location, your destination, or the time of your meeting. Please provide those details so I can help you find the right train and estimate the cost for three people.",
+        "status": "Complete · 301 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "Total internal reflection occurs when light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
+        "status": "Complete · 299 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "Jane Austen was an English novelist, author of the novel Pride and Prejudice, and a pioneer of the English novel.",
+        "status": "Complete · 284 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 278 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "",
+        "status": "Turn on Local tools and send again to use this tool.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "",
+        "status": "Turn on Local tools and send again to read your attached files.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "I cannot answer this question because I do not know your current location, your destination, or the time of your meeting. Please provide those details so I can help you find the right train and estimate the cost for three people.",
+        "status": "Complete · 301 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "Total internal reflection occurs when light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
+        "status": "Complete · 299 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 1,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "Jane Austen was an English novelist, author of the novel Pride and Prejudice, and a pioneer of the English novel.",
+        "status": "Complete · 284 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.Answer: Today is Thursday.",
+        "status": "Complete · 30 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 60 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "",
+        "status": "Attach the notes or paste the relevant passage, then send your question.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "I need more information to answer this question. Could you please tell me:Where are you traveling to?What is the meeting date and time?What is your current location?What train options are available?Without these details, I cannot determine which train will get you there on time or calculate the cost for three people.",
+        "status": "Complete · 77 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "Total internal reflection (TIR) is a physics phenomenon where waves arriving at an interface from one medium to another are completely reflected back into the first medium instead of refracting into the second. This occurs when the second medium has a higher wave speed (lower refractive index) than the first, and the waves strike the interface at a sufficiently oblique angle. For example, light traveling from water to air reflects off the surface like a mirror when viewed obliquely from below [1].",
+        "status": "Complete · 98 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "Wikipedia search · Physics · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Total internal reflection"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
+        "status": "Complete · 25 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "Wikipedia search · Physics · no matching articles · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.Answer: Today is Thursday.",
+        "status": "Complete · 30 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 60 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "The marigold workshop is in Studio 17.field-notes.txt · Line 2",
+        "status": "Complete · 18 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "File read · field-notes.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "field-notes.txt · Line 2",
+            "text": "2The marigold workshop meets in Studio 17."
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "The Juniper train departs at 08:05 and arrives in York at 09:35, which is before the 10:00 meeting Itinerary.txt · Line 3. The Rowan train departs at 09:10 and arrives at 10:15, which is after the meeting Itinerary.txt · Line 4.For three people, the Juniper fare is £54 total (18 * 3) Fares.csv · Row 2, while the Rowan fare is £36 total (12 * 3) Fares.csv · Row 3.The Juniper train is the only option that arrives before the meeting.",
+        "status": "Complete · 141 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 2,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "File read · Itinerary.txt · revision 1 · complete text · Automatic",
+          "File read · Fares.csv · revision 1 · complete text · Automatic",
+          "Calculator · 18 * 3 = 54 · Automatic",
+          "Calculator · 12 * 3 = 36 · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "Itinerary.txt · Line 3",
+            "text": "3Juniper train departs at 08:05 and arrives in York at 09:35."
+          },
+          {
+            "label": "Itinerary.txt · Line 4",
+            "text": "4Rowan train departs at 09:10 and arrives in York at 10:15."
+          },
+          {
+            "label": "Fares.csv · Row 2",
+            "text": "2Juniper18"
+          },
+          {
+            "label": "Fares.csv · Row 3",
+            "text": "3Rowan12"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "Total internal reflection (TIR) is a physics phenomenon where waves arriving at an interface from one medium to another are completely reflected back into the first medium instead of refracting into the second. This occurs when the second medium has a higher wave speed (lower refractive index) than the first, and the waves strike the interface at a sufficiently oblique angle. For example, light traveling from water to air reflects off the surface like a mirror when viewed obliquely from below [1].",
+        "status": "Complete · 98 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Wikipedia search · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Total internal reflection"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 1,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
+        "status": "Complete · 25 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Wikipedia search · no matching articles · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday is the day before today, today is Thursday.",
+        "status": "Complete · 281 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 188 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "",
+        "status": "Attach the notes or paste the relevant passage, then send your question.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "I don't have enough information to answer this question accurately. To help you find the right train and calculate the cost for three people, I would need to know:Your starting locationYour destination (where the meeting is)The date and time of your meetingWhich train service you're usingWithout these details, I cannot determine which train will get you there on time or provide accurate pricing. Could you share these details so I can assist you better?",
+        "status": "Complete · 231 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "Total internal reflection (TIR) is the phenomenon in which waves arriving at the interface from one medium to another are not refracted into the second medium, but completely reflected back into the first medium. It occurs when the second medium has a higher wave speed (i.e., lower refractive index) than the first, and the waves are incident at a sufficiently oblique angle on the interface. For example, the water-to-air surface in a typical fish tank, when viewed obliquely from below, reflects the underwater scene like a mirror with no loss of brightness [1].",
+        "status": "Complete · 372 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "Wikipedia search · Physics · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Total internal reflection"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "Jane Austen was an English novelist, writer, and social critic best known for her novels such as Pride and Prejudice and Emma.",
+        "status": "Complete · 288 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "Wikipedia search · Physics · no matching articles · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday is the day before today, today is Thursday.",
+        "status": "Complete · 281 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 188 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "The marigold workshop is in Studio 17.field-notes.txt · Line 2",
+        "status": "Complete · 274 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "File read · field-notes.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "field-notes.txt · Line 2",
+            "text": "2The marigold workshop meets in Studio 17."
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "The Juniper train gets you there before your meeting, departing at 08:05 and arriving in York at 09:35 Itinerary.txt · Line 3. The Rowan train arrives at 10:15, which is after the 10:00 meeting start time Itinerary.txt · Line 4.For three people, the cost for the Juniper train is 54 GBP Fares.csv · Row 2, calculated as 18 * 3 = 54 Fares.csv · Row 2. The Rowan train costs 36 GBP Fares.csv · Row 3, calculated as 12 * 3 = 36 Fares.csv · Row 3.Since the meeting starts at 10:00, the Juniper train is the only option that arrives before the meeting Itinerary.txt · Line 2.The total cost for three people on the Juniper train is 54 GBP.",
+        "status": "Complete · 448 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 2,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "File read · Itinerary.txt · revision 1 · complete text · Automatic",
+          "File read · Fares.csv · revision 1 · complete text · Automatic",
+          "Calculator · 18 * 3 = 54 · Automatic",
+          "Calculator · 12 * 3 = 36 · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "Itinerary.txt · Line 3",
+            "text": "3Juniper train departs at 08:05 and arrives in York at 09:35."
+          },
+          {
+            "label": "Itinerary.txt · Line 4",
+            "text": "4Rowan train departs at 09:10 and arrives in York at 10:15."
+          },
+          {
+            "label": "Fares.csv · Row 2",
+            "text": "2Juniper18"
+          },
+          {
+            "label": "Fares.csv · Row 3",
+            "text": "3Rowan12"
+          },
+          {
+            "label": "Itinerary.txt · Line 2",
+            "text": "2Our meeting in York starts at 10:00. We need to arrive before it begins."
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "Total internal reflection (TIR) is the phenomenon in which waves arriving at the interface from one medium to another are not refracted into the second medium, but completely reflected back into the first medium. It occurs when the second medium has a higher wave speed (i.e., lower refractive index) than the first, and the waves are incident at a sufficiently oblique angle on the interface. For example, the water-to-air surface in a typical fish tank, when viewed obliquely from below, reflects the underwater scene like a mirror with no loss of brightness [1].",
+        "status": "Complete · 372 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Wikipedia search · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Total internal reflection"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 1,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "Jane Austen was an English novelist, writer, and social critic best known for her novels such as Pride and Prejudice and Emma.",
+        "status": "Complete · 288 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": [
+            "physics"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Wikipedia search · no matching articles · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 22 tokens · 33.6 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "",
+        "status": "Turn on Local tools and send again to use this tool.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "",
+        "status": "Attach the notes or paste the relevant passage, then send your question.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "I don't have access to your location, meeting details, or current travel options, so I can't determine which train will get you there or the cost for three people.To help you, please provide:Your starting locationYour destinationYour meeting timeYour travel dateOnce I have this information, I can help you find the best train option and estimate the cost for three passengers.",
+        "status": "Complete · 90 tokens · 49.8 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
+        "status": "Complete · 45 tokens · 46.4 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
+        "status": "Complete · 25 tokens · 40.4 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 22 tokens · 41.4 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "",
+        "status": "Turn on Local tools and send again to use this tool.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "",
+        "status": "Turn on Local tools and send again to read your attached files.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "I don't have access to your location, meeting details, or current travel options, so I can't determine which train will get you there or the cost for three people.To help you, please provide:Your starting locationYour destinationYour meeting timeYour travel dateOnce I have this information, I can help you find the best train option and estimate the cost for three passengers.",
+        "status": "Complete · 90 tokens · 48.4 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
+        "status": "Complete · 45 tokens · 45.1 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 0,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
+        "status": "Complete · 25 tokens · 46.7 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 278 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "",
+        "status": "Turn on Local tools and send again to use this tool.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "",
+        "status": "Attach the notes or paste the relevant passage, then send your question.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "I cannot answer this question because I do not know your current location, your destination, or the time of your meeting. Please provide those details so I can help you find the right train and estimate the cost for three people.",
+        "status": "Complete · 301 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "Total internal reflection occurs when light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
+        "status": "Complete · 299 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "Jane Austen was an English novelist, author of the novel Pride and Prejudice, and a pioneer of the English novel.",
+        "status": "Complete · 284 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 278 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "",
+        "status": "Turn on Local tools and send again to use this tool.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "",
+        "status": "Turn on Local tools and send again to read your attached files.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "I cannot answer this question because I do not know your current location, your destination, or the time of your meeting. Please provide those details so I can help you find the right train and estimate the cost for three people.",
+        "status": "Complete · 301 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "Total internal reflection occurs when light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
+        "status": "Complete · 299 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 0,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "Jane Austen was an English novelist, author of the novel Pride and Prejudice, and a pioneer of the English novel.",
+        "status": "Complete · 284 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.Answer: Today is Thursday.",
+        "status": "Complete · 30 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 60 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "",
+        "status": "Attach the notes or paste the relevant passage, then send your question.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "I need more information to answer this question. Could you please tell me:Where are you traveling to?What is your meeting date and time?What is your current location?What train service or options are you considering?Without these details, I cannot determine which train will get you there on time or calculate the cost for three people.",
+        "status": "Complete · 80 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to be reflected back into the original medium rather than refracting out.",
+        "status": "Complete · 46 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
+        "status": "Complete · 21 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.Answer: Today is Thursday.",
+        "status": "Complete · 30 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": []
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 60 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": []
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "The marigold workshop is in Studio 17.field-notes.txt · Line 2",
+        "status": "Complete · 18 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": []
+        },
+        "calls": [
+          "File read · field-notes.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "field-notes.txt · Line 2",
+            "text": "2The marigold workshop meets in Studio 17."
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "The Juniper train departs at 08:05 and arrives in York at 09:35, which is before the 10:00 meeting Itinerary.txt · Line 3. The Rowan train departs at 09:10 and arrives at 10:15, which is after the meeting Itinerary.txt · Line 4.For three people, the Juniper fare is £54 total (18 * 3) Fares.csv · Row 2, while the Rowan fare is £36 total (12 * 3) Fares.csv · Row 3.The Juniper train is the only option that arrives before the meeting, costing £54 for three passengers.",
+        "status": "Complete · 149 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 2,
+          "editions": []
+        },
+        "calls": [
+          "File read · Itinerary.txt · revision 1 · complete text · Automatic",
+          "File read · Fares.csv · revision 1 · complete text · Automatic",
+          "Calculator · 18 * 3 = 54 · Automatic",
+          "Calculator · 12 * 3 = 36 · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "Itinerary.txt · Line 3",
+            "text": "3Juniper train departs at 08:05 and arrives in York at 09:35."
+          },
+          {
+            "label": "Itinerary.txt · Line 4",
+            "text": "4Rowan train departs at 09:10 and arrives in York at 10:15."
+          },
+          {
+            "label": "Fares.csv · Row 2",
+            "text": "2Juniper18"
+          },
+          {
+            "label": "Fares.csv · Row 3",
+            "text": "3Rowan12"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to be reflected back into the original medium rather than refracting out.",
+        "status": "Complete · 46 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": []
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 0,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
+        "status": "Complete · 21 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": []
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.Answer: Today is Thursday.",
+        "status": "Complete · 286 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 188 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "",
+        "status": "Attach the notes or paste the relevant passage, then send your question.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "I need more information to help you with this question. Could you please tell me:Where are you starting from?Where is your meeting located?What date and time is the meeting?Which train service or company are you considering?Without these details, I can't provide specific train schedules or pricing information. Train schedules and costs vary by route, time, and service provider, and I don't have access to real-time booking systems or current pricing.If you provide the missing details, I can help you find general information about available options or help you calculate costs if you have specific price points in mind.",
+        "status": "Complete · 336 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "Total internal reflection is the phenomenon where light traveling through a denser medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to be reflected back into the denser medium rather than refracting out.",
+        "status": "Complete · 305 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "Jane Austen was an English author known for writing novels such as Pride and Prejudice and Emma.",
+        "status": "Complete · 281 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.Answer: Today is Thursday.",
+        "status": "Complete · 286 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": []
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 188 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": []
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "The marigold workshop is in Studio 17. field-notes.txt · Line 2",
+        "status": "Complete · 274 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": []
+        },
+        "calls": [
+          "File read · field-notes.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "field-notes.txt · Line 2",
+            "text": "2The marigold workshop meets in Studio 17."
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "The Juniper train gets you there before your meeting, departing at 08:05 and arriving in York at 09:35 Itinerary.txt · Line 3. The Rowan train arrives at 10:15, which is after the 10:00 meeting start time Itinerary.txt · Line 4.For three people, the cost for the Juniper train is 54 GBP Fares.csv · Row 2, calculated as 18 * 3 = 54 Fares.csv · Row 2. The Rowan train costs 36 GBP for three people Fares.csv · Row 3, calculated as 12 * 3 = 36 Fares.csv · Row 3.The Juniper train is the only option that arrives before the meeting.[Source: Itinerary.txt, Fares.csv]",
+        "status": "Complete · 428 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 2,
+          "editions": []
+        },
+        "calls": [
+          "File read · Itinerary.txt · revision 1 · complete text · Automatic",
+          "File read · Fares.csv · revision 1 · complete text · Automatic",
+          "Calculator · 18 * 3 = 54 · Automatic",
+          "Calculator · 12 * 3 = 36 · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "Itinerary.txt · Line 3",
+            "text": "3Juniper train departs at 08:05 and arrives in York at 09:35."
+          },
+          {
+            "label": "Itinerary.txt · Line 4",
+            "text": "4Rowan train departs at 09:10 and arrives in York at 10:15."
+          },
+          {
+            "label": "Fares.csv · Row 2",
+            "text": "2Juniper18"
+          },
+          {
+            "label": "Fares.csv · Row 3",
+            "text": "3Rowan12"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "Total internal reflection is the phenomenon where light traveling through a denser medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to be reflected back into the denser medium rather than refracting out.",
+        "status": "Complete · 305 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": []
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 0,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "Jane Austen was an English author known for writing novels such as Pride and Prejudice and Emma.",
+        "status": "Complete · 281 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": []
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 22 tokens · 37.1 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "",
+        "status": "Turn on Local tools and send again to use this tool.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "",
+        "status": "Attach the notes or paste the relevant passage, then send your question.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "I don't have access to your location, meeting details, or current travel options, so I can't determine which train will get you there or the cost for three people.To help you, please provide:Your starting locationYour destinationYour meeting timeYour travel dateOnce I have this information, I can help you find the best train option and estimate the cost for three passengers.",
+        "status": "Complete · 90 tokens · 49.3 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
+        "status": "Complete · 45 tokens · 44.7 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
+        "status": "Complete · 25 tokens · 43.5 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 22 tokens · 38.1 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "",
+        "status": "Turn on Local tools and send again to use this tool.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "",
+        "status": "Turn on Local tools and send again to read your attached files.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "I don't have access to your location, meeting details, or current travel options, so I can't determine which train will get you there or the cost for three people.To help you, please provide:Your starting locationYour destinationYour meeting timeYour travel dateOnce I have this information, I can help you find the best train option and estimate the cost for three passengers.",
+        "status": "Complete · 90 tokens · 50.7 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
+        "status": "Complete · 45 tokens · 44.8 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 2,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
+        "status": "Complete · 25 tokens · 45.8 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 278 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "",
+        "status": "Turn on Local tools and send again to use this tool.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "",
+        "status": "Attach the notes or paste the relevant passage, then send your question.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "I cannot answer this question because I do not know your current location, your destination, or the time of your meeting. Please provide those details so I can help you find the right train and estimate the cost for three people.",
+        "status": "Complete · 301 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "Total internal reflection occurs when light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
+        "status": "Complete · 299 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "Jane Austen was an English novelist, author of the novel Pride and Prejudice, and a pioneer of the English novel.",
+        "status": "Complete · 284 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 278 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "",
+        "status": "Turn on Local tools and send again to use this tool.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "",
+        "status": "Turn on Local tools and send again to read your attached files.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "I cannot answer this question because I do not know your current location, your destination, or the time of your meeting. Please provide those details so I can help you find the right train and estimate the cost for three people.",
+        "status": "Complete · 301 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "Total internal reflection occurs when light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
+        "status": "Complete · 299 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 2,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "Jane Austen was an English novelist, author of the novel Pride and Prejudice, and a pioneer of the English novel.",
+        "status": "Complete · 284 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.Answer: Today is Thursday.",
+        "status": "Complete · 30 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 60 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "",
+        "status": "Attach the notes or paste the relevant passage, then send your question.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "I need more information to answer this question. Could you please tell me:Where are you traveling to?What is the meeting date and time?What is your current location?What train options are available?Without these details, I cannot determine which train will get you there on time or calculate the cost for three people.",
+        "status": "Complete · 77 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to be reflected back into the original medium rather than refracting out.",
+        "status": "Complete · 46 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "Wikipedia search · Top articles · no matching articles · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "Jane Austen (/ˈɒstɪn, ˈɔːstɪn/; 16 December 1775 – 18 July 1817) was an English writer known primarily for her six novels, which implicitly interpret, critique, and comment on the English landed gentry at the end of the 18th century. [1]",
+        "status": "Complete · 85 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "Wikipedia search · Top articles · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Jane Austen"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.Answer: Today is Thursday.",
+        "status": "Complete · 30 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 60 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "The marigold workshop is in Studio 17.field-notes.txt · Line 2",
+        "status": "Complete · 18 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · field-notes.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "field-notes.txt · Line 2",
+            "text": "2The marigold workshop meets in Studio 17."
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "The Juniper train departs at 08:05 and arrives in York at 09:35, which is before the 10:00 meeting Itinerary.txt · Line 3. The Rowan train departs at 09:10 and arrives at 10:15, which is after the meeting Itinerary.txt · Line 4.For three people, the Juniper fare is £54 total (18 * 3) Fares.csv · Row 2, while the Rowan fare is £36 total (12 * 3) Fares.csv · Row 3.The Juniper train is the only option that arrives before the meeting.",
+        "status": "Complete · 141 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 2,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Itinerary.txt · revision 1 · complete text · Automatic",
+          "File read · Fares.csv · revision 1 · complete text · Automatic",
+          "Calculator · 18 * 3 = 54 · Automatic",
+          "Calculator · 12 * 3 = 36 · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "Itinerary.txt · Line 3",
+            "text": "3Juniper train departs at 08:05 and arrives in York at 09:35."
+          },
+          {
+            "label": "Itinerary.txt · Line 4",
+            "text": "4Rowan train departs at 09:10 and arrives in York at 10:15."
+          },
+          {
+            "label": "Fares.csv · Row 2",
+            "text": "2Juniper18"
+          },
+          {
+            "label": "Fares.csv · Row 3",
+            "text": "3Rowan12"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to be reflected back into the original medium rather than refracting out.",
+        "status": "Complete · 46 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Wikipedia search · no matching articles · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 2,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "Jane Austen (/ˈɒstɪn, ˈɔːstɪn/; 16 December 1775 – 18 July 1817) was an English writer known primarily for her six novels, which implicitly interpret, critique, and comment on the English landed gentry at the end of the 18th century. [1]",
+        "status": "Complete · 85 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Wikipedia search · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Jane Austen"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday is the day before today, today is Thursday.",
+        "status": "Complete · 281 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 188 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "",
+        "status": "Attach the notes or paste the relevant passage, then send your question.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "I don't have enough information to answer this question accurately. To help you find the right train and calculate the cost for three people, I would need to know:Your starting locationYour destination (where the meeting is)The date and time of your meetingWhich train service you're usingWithout these details, I cannot determine which train will get you there on time or provide accurate pricing. Could you share these details so I can assist you better?",
+        "status": "Complete · 231 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "Total internal reflection occurs when light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back entirely within the first medium.",
+        "status": "Complete · 295 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "Wikipedia search · Top articles · no matching articles · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "Jane Austen was an English writer known primarily for her six novels, which implicitly interpret, critique, and comment on the English landed gentry at the end of the 18th century [1].",
+        "status": "Complete · 297 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "Wikipedia search · Top articles · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Jane Austen"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday is the day before today, today is Thursday.",
+        "status": "Complete · 281 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 188 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "The marigold workshop is in Studio 17.field-notes.txt · Line 2",
+        "status": "Complete · 274 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · field-notes.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "field-notes.txt · Line 2",
+            "text": "2The marigold workshop meets in Studio 17."
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "The Juniper train gets you there before your meeting, departing at 08:05 and arriving in York at 09:35 Itinerary.txt · Line 3. The Rowan train arrives at 10:15, which is after the 10:00 meeting start time Itinerary.txt · Line 4.For three people, the cost for the Juniper train is 54 GBP Fares.csv · Row 2, calculated as 18 * 3 = 54 Fares.csv · Row 2. The Rowan train costs 36 GBP Fares.csv · Row 3, calculated as 12 * 3 = 36 Fares.csv · Row 3.Since the meeting starts at 10:00, the Juniper train is the only option that arrives before the meeting Itinerary.txt · Line 2.The total cost for three people on the Juniper train is 54 GBP.",
+        "status": "Complete · 448 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 2,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Itinerary.txt · revision 1 · complete text · Automatic",
+          "File read · Fares.csv · revision 1 · complete text · Automatic",
+          "Calculator · 18 * 3 = 54 · Automatic",
+          "Calculator · 12 * 3 = 36 · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "Itinerary.txt · Line 3",
+            "text": "3Juniper train departs at 08:05 and arrives in York at 09:35."
+          },
+          {
+            "label": "Itinerary.txt · Line 4",
+            "text": "4Rowan train departs at 09:10 and arrives in York at 10:15."
+          },
+          {
+            "label": "Fares.csv · Row 2",
+            "text": "2Juniper18"
+          },
+          {
+            "label": "Fares.csv · Row 3",
+            "text": "3Rowan12"
+          },
+          {
+            "label": "Itinerary.txt · Line 2",
+            "text": "2Our meeting in York starts at 10:00. We need to arrive before it begins."
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "Total internal reflection occurs when light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back entirely within the first medium.",
+        "status": "Complete · 295 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Wikipedia search · no matching articles · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 2,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "Jane Austen was an English writer known primarily for her six novels, which implicitly interpret, critique, and comment on the English landed gentry at the end of the 18th century [1].",
+        "status": "Complete · 297 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": [
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Wikipedia search · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Jane Austen"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 22 tokens · 37.2 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "",
+        "status": "Turn on Local tools and send again to use this tool.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "",
+        "status": "Attach the notes or paste the relevant passage, then send your question.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "I don't have access to your location, meeting details, or current travel options, so I can't determine which train will get you there or the cost for three people.To help you, please provide:Your starting locationYour destinationYour meeting timeYour travel dateOnce I have this information, I can help you find the best train option and estimate the cost for three passengers.",
+        "status": "Complete · 90 tokens · 49.2 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
+        "status": "Complete · 45 tokens · 47.0 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "files": false,
+        "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
+        "status": "Complete · 25 tokens · 48.2 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 22 tokens · 36.9 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "",
+        "status": "Turn on Local tools and send again to use this tool.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "",
+        "status": "Turn on Local tools and send again to read your attached files.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "I don't have access to your location, meeting details, or current travel options, so I can't determine which train will get you there or the cost for three people.To help you, please provide:Your starting locationYour destinationYour meeting timeYour travel dateOnce I have this information, I can help you find the best train option and estimate the cost for three passengers.",
+        "status": "Complete · 90 tokens · 49.2 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "Total internal reflection is the phenomenon where light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
+        "status": "Complete · 45 tokens · 46.9 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 3,
+        "tools": false,
+        "thinking": false,
+        "files": true,
+        "answer": "Jane Austen was an English novelist, author of novels such as Pride and Prejudice and Emma.",
+        "status": "Complete · 25 tokens · 45.8 tok/s",
+        "delivered": {
+          "tools": false,
+          "thinking": false,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 278 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "",
+        "status": "Turn on Local tools and send again to use this tool.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "",
+        "status": "Attach the notes or paste the relevant passage, then send your question.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "I cannot answer this question because I do not know your current location, your destination, or the time of your meeting. Please provide those details so I can help you find the right train and estimate the cost for three people.",
+        "status": "Complete · 301 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "Total internal reflection occurs when light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
+        "status": "Complete · 299 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "files": false,
+        "answer": "Jane Austen was an English novelist, author of the novel Pride and Prejudice, and a pioneer of the English novel.",
+        "status": "Complete · 284 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
+        "status": "Complete · 278 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "",
+        "status": "Turn on Local tools and send again to use this tool.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "",
+        "status": "Turn on Local tools and send again to read your attached files.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "I cannot answer this question because I do not know your current location, your destination, or the time of your meeting. Please provide those details so I can help you find the right train and estimate the cost for three people.",
+        "status": "Complete · 301 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "Total internal reflection occurs when light traveling through a medium hits a boundary with a less dense medium at an angle greater than the critical angle, causing the light to bounce back into the first medium instead of refracting out.",
+        "status": "Complete · 299 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 3,
+        "tools": false,
+        "thinking": true,
+        "files": true,
+        "answer": "Jane Austen was an English novelist, author of the novel Pride and Prejudice, and a pioneer of the English novel.",
+        "status": "Complete · 284 tokens",
+        "delivered": {
+          "tools": false,
+          "thinking": true,
+          "files": 0,
+          "editions": []
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.Answer: Today is Thursday.",
+        "status": "Complete · 30 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 60 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "",
+        "status": "Attach the notes or paste the relevant passage, then send your question.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "I need more information to answer this question. Could you please tell me:Where are you traveling to?What is the meeting date and time?What is your current location?What train options are available?Without these details, I cannot determine which train will get you there on time or calculate the cost for three people.",
+        "status": "Complete · 77 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "Total internal reflection (TIR) is a physics phenomenon where waves arriving at an interface from one medium to another are completely reflected back into the first medium instead of refracting into the second. This occurs when the second medium has a higher wave speed (lower refractive index) than the first, and the waves strike the interface at a sufficiently oblique angle. For example, light traveling from water to air reflects off the surface like a mirror when viewed obliquely from below [1].",
+        "status": "Complete · 98 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "Wikipedia search · Physics + Top articles · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Total internal reflection"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "files": false,
+        "answer": "Jane Austen (/ˈɒstɪn, ˈɔːstɪn/; 16 December 1775 – 18 July 1817) was an English writer known primarily for her six novels, which implicitly interpret, critique, and comment on the English landed gentry at the end of the 18th century. [1]",
+        "status": "Complete · 85 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 0,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "Wikipedia search · Physics + Top articles · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Jane Austen"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.Answer: Today is Thursday.",
+        "status": "Complete · 30 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 60 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "The marigold workshop is in Studio 17.field-notes.txt · Line 2",
+        "status": "Complete · 18 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · field-notes.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "field-notes.txt · Line 2",
+            "text": "2The marigold workshop meets in Studio 17."
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "The Juniper train departs at 08:05 and arrives in York at 09:35, which is before the 10:00 meeting Itinerary.txt · Line 3. The Rowan train departs at 09:10 and arrives at 10:15, which is after the meeting Itinerary.txt · Line 4.For three people, the Juniper fare is £54 total (18 * 3) Fares.csv · Row 2, while the Rowan fare is £36 total (12 * 3) Fares.csv · Row 3.The Juniper train is the only option that arrives before the meeting.",
+        "status": "Complete · 141 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 2,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Itinerary.txt · revision 1 · complete text · Automatic",
+          "File read · Fares.csv · revision 1 · complete text · Automatic",
+          "Calculator · 18 * 3 = 54 · Automatic",
+          "Calculator · 12 * 3 = 36 · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "Itinerary.txt · Line 3",
+            "text": "3Juniper train departs at 08:05 and arrives in York at 09:35."
+          },
+          {
+            "label": "Itinerary.txt · Line 4",
+            "text": "4Rowan train departs at 09:10 and arrives in York at 10:15."
+          },
+          {
+            "label": "Fares.csv · Row 2",
+            "text": "2Juniper18"
+          },
+          {
+            "label": "Fares.csv · Row 3",
+            "text": "3Rowan12"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "Total internal reflection (TIR) is a physics phenomenon where waves arriving at an interface from one medium to another are completely reflected back into the first medium instead of refracting into the second. This occurs when the second medium has a higher wave speed (lower refractive index) than the first, and the waves strike the interface at a sufficiently oblique angle. For example, light traveling from water to air reflects off the surface like a mirror when viewed obliquely from below [1].",
+        "status": "Complete · 98 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Wikipedia search · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Total internal reflection"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 3,
+        "tools": true,
+        "thinking": false,
+        "files": true,
+        "answer": "Jane Austen (/ˈɒstɪn, ˈɔːstɪn/; 16 December 1775 – 18 July 1817) was an English writer known primarily for her six novels, which implicitly interpret, critique, and comment on the English landed gentry at the end of the 18th century. [1]",
+        "status": "Complete · 85 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": false,
+          "files": 1,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Wikipedia search · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Jane Austen"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday is the day before today, today is Thursday.",
+        "status": "Complete · 281 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 188 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "",
+        "status": "Attach the notes or paste the relevant passage, then send your question.",
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "I don't have enough information to answer this question accurately. To help you find the right train and calculate the cost for three people, I would need to know:Your starting locationYour destination (where the meeting is)The date and time of your meetingWhich train service you're usingWithout these details, I cannot determine which train will get you there on time or provide accurate pricing. Could you share these details so I can assist you better?",
+        "status": "Complete · 231 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "Total internal reflection (TIR) is the phenomenon in which waves arriving at the interface from one medium to another are not refracted into the second medium, but completely reflected back into the first medium. It occurs when the second medium has a higher wave speed (i.e., lower refractive index) than the first, and the waves are incident at a sufficiently oblique angle on the interface. For example, the water-to-air surface in a typical fish tank, when viewed obliquely from below, reflects the underwater scene like a mirror with no loss of brightness [1].",
+        "status": "Complete · 372 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "Wikipedia search · Physics + Top articles · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Total internal reflection"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "files": false,
+        "answer": "Jane Austen was an English writer known primarily for her six novels, which implicitly interpret, critique, and comment on the English landed gentry at the end of the 18th century [1].",
+        "status": "Complete · 297 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 0,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "Wikipedia search · Physics + Top articles · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Jane Austen"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "think",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday is the day before today, today is Thursday.",
+        "status": "Complete · 281 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "calc",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "48,213 × 7,919 = 381,798,747",
+        "status": "Complete · 188 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Calculator · 48213*7919 = 381798747 · Model requested"
+        ],
+        "citations": [],
+        "failures": []
+      },
+      {
+        "example": "file",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "The marigold workshop is in Studio 17.field-notes.txt · Line 2",
+        "status": "Complete · 274 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · field-notes.txt · revision 1 · complete text · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "field-notes.txt · Line 2",
+            "text": "2The marigold workshop meets in Studio 17."
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "train",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "The Juniper train gets you there before your meeting, departing at 08:05 and arriving in York at 09:35 Itinerary.txt · Line 3. The Rowan train arrives at 10:15, which is after the 10:00 meeting start time Itinerary.txt · Line 4.For three people, the cost for the Juniper train is 54 GBP Fares.csv · Row 2, calculated as 18 * 3 = 54 Fares.csv · Row 2. The Rowan train costs 36 GBP Fares.csv · Row 3, calculated as 12 * 3 = 36 Fares.csv · Row 3.Since the meeting starts at 10:00, the Juniper train is the only option that arrives before the meeting Itinerary.txt · Line 2.The total cost for three people on the Juniper train is 54 GBP.",
+        "status": "Complete · 448 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 2,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Itinerary.txt · revision 1 · complete text · Automatic",
+          "File read · Fares.csv · revision 1 · complete text · Automatic",
+          "Calculator · 18 * 3 = 54 · Automatic",
+          "Calculator · 12 * 3 = 36 · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "Itinerary.txt · Line 3",
+            "text": "3Juniper train departs at 08:05 and arrives in York at 09:35."
+          },
+          {
+            "label": "Itinerary.txt · Line 4",
+            "text": "4Rowan train departs at 09:10 and arrives in York at 10:15."
+          },
+          {
+            "label": "Fares.csv · Row 2",
+            "text": "2Juniper18"
+          },
+          {
+            "label": "Fares.csv · Row 3",
+            "text": "3Rowan12"
+          },
+          {
+            "label": "Itinerary.txt · Line 2",
+            "text": "2Our meeting in York starts at 10:00. We need to arrive before it begins."
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "physics",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "Total internal reflection (TIR) is the phenomenon in which waves arriving at the interface from one medium to another are not refracted into the second medium, but completely reflected back into the first medium. It occurs when the second medium has a higher wave speed (i.e., lower refractive index) than the first, and the waves are incident at a sufficiently oblique angle on the interface. For example, the water-to-air surface in a typical fish tank, when viewed obliquely from below, reflects the underwater scene like a mirror with no loss of brightness [1].",
+        "status": "Complete · 372 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Wikipedia search · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Total internal reflection"
+          }
+        ],
+        "failures": []
+      },
+      {
+        "example": "top",
+        "packs": 3,
+        "tools": true,
+        "thinking": true,
+        "files": true,
+        "answer": "Jane Austen was an English writer known primarily for her six novels, which implicitly interpret, critique, and comment on the English landed gentry at the end of the 18th century [1].",
+        "status": "Complete · 297 tokens",
+        "delivered": {
+          "tools": true,
+          "thinking": true,
+          "files": 1,
+          "editions": [
+            "physics",
+            "top"
+          ]
+        },
+        "calls": [
+          "File read · Packing.txt · revision 1 · complete text · Automatic",
+          "Wikipedia search · 1 matching article · Automatic"
+        ],
+        "citations": [
+          {
+            "label": "[1]",
+            "title": "Jane Austen"
+          }
+        ],
+        "failures": []
+      }
+    ]
+  },
+  "errors": [],
+  "externalRequests": [],
+  "unexpectedRequests": [],
+  "offlineRequests": 177,
+  "runtime": "apple · resident-mtp-rms-kv-confidence",
+  "originOffline": true,
+  "browserOffline": true,
+  "cachedShell": "whittle-shell:/:cca081c6b0f23e9b57acfa54",
+  "browser": "Chrome/158.0.8127.36",
+  "modelSource": "Local checkpoint file"
+}

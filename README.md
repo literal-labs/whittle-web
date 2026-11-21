@@ -18,7 +18,7 @@ The animated low-bit carving responds to pointer and keyboard input, download pr
 
 **Chat settings** applies an editable native-system-prompt adaptation and expands `{date}` on the device. Fast is the browser default and uses greedy decoding. Balanced, Precise, Creative and Code use the C server’s phase-specific temperature, top-k, top-p, min-p, presence and repetition settings. Adjust the thinking budget, reply cap or either phase’s sampling parameters. Changes last for the current tab. Benchmarks retain their original greedy template and token limits.
 
-**Search a local file** opens bundled field notes and asks the real model to search them. Click the attached filename to preview the source, and expanding **File read** shows the exact text the model received. **Attach files** lets you choose documents from your device. The [recorded thinking](http://localhost:8765/tools/design-preview.html#thinking) and [file example](http://localhost:8765/tools/design-preview.html#file) open without loading the checkpoint.
+**Search a local file** opens bundled field notes and asks the real model to search them. Click the attached filename to preview the source, and expanding **File read** shows the numbered text read on this device. **Attach files** lets you choose documents from your device. The [recorded thinking](http://localhost:8765/tools/design-preview.html#thinking) and [file example](http://localhost:8765/tools/design-preview.html#file) open without loading the checkpoint.
 
 For static HTTPS hosting, place the release checkpoint at `checkpoints/whittle-9b.whittlebin` or configure its URL in [checkpoint.mjs](checkpoint.mjs). A different origin must allow CORS reads. The local server serves application files and one explicit checkpoint. The macOS, iOS and Whittle release links open local placeholders until their publication URLs are available.
 
@@ -36,6 +36,8 @@ Choose **Try a question with two files** to attach an itinerary and fare table. 
 
 Attach or drop up to eight of your own files. A filename or citation opens a single preview. **File options** lets you replace or remove an attachment. Earlier citations keep the version used for that reply. **Options** beneath the composer contains Wikipedia, thinking, local tools and chat settings.
 
+A request to use a disabled calculator or clock stays in the composer with the Local tools control open. An unrelated attachment can stay in the chat while you work through a puzzle or ask about an encyclopedia topic.
+
 The experimental editor is available with `?documentEditor=1` under **File options** for supported text and rectangular tables. Its ProseMirror bundle and build inputs are local (run `npm ci && npm run build` in `tools/document-editor`, then `node tools/update-offline.mjs` from the repository root).
 
 Click the wooden W to look inside the latest reply, or choose **Inspect reply** beneath an earlier answer. The inspector shows prompt tokens actually evaluated, the observed time to visible answer text and the engine’s real draft decisions. Chrome paint timing is preferred. A visible animation-frame estimate is identified when available. Replies that use direct sampling can replay their initial streamed text instead.
@@ -44,6 +46,7 @@ To run functional checks offline, use the following command with Node 22+, Chrom
 
 ```sh
 node tools/check-offline-workspace.mjs --saved-model --out /tmp/whittle-offline-check
+node tools/check-offline-workspace.mjs --checks starters,matrix --out /tmp/whittle-example-check
 ```
 
 ## Execution
