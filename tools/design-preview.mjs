@@ -25,16 +25,17 @@ el('checkpoint').textContent=performanceReport.checkpoint.name;
 el('runtime').textContent='Apple M2 Pro · WebGPU';el('status').textContent='Design preview · recorded conversation';
 function showStarters(){
   el('log').replaceChildren(empty.cloneNode(true));el('reset').disabled=true;
-  el('document-preview').hidden=true;el('document-hint').textContent='';
+  el('source-chips').replaceChildren();el('document-hint').textContent='';
 }
 function showExample(kind){
   const example=chat[kind];
   if(scene==='thinking'||scene==='examples'){art.change(kind==='think'?'thinking':kind==='file'?'reading':'writing');el('mark-label').textContent=kind==='think'?'Thinking':kind==='file'?'Reading file':'Writing';}
   el('log').replaceChildren();el('reset').disabled=false;
   el('thinking').checked=kind==='think';el('local-tools').checked=kind!=='think';
-  el('document-preview').hidden=kind!=='file';el('document-preview').open=false;
-  el('document-hint').textContent=kind==='file'?'field-notes.txt · read locally with each message':'';
-  el('document-preview').querySelector('pre').textContent=kind==='file'?'Workshop field notes\nThe marigold workshop meets in Studio 17.\nBring a pencil and a sketchbook.':'';
+  el('source-chips').replaceChildren();
+  if(kind==='file'){
+    const chip=document.createElement('span');chip.className='source-chip';chip.textContent='TXT · field-notes.txt';el('source-chips').append(chip);
+  }
   for(const [role,words] of [['You',example.question],['Whittle',example.answer]]){
     const message=document.createElement('div'),label=document.createElement('strong');
     message.className='message';message.dataset.role=role==='You'?'user':'assistant';label.textContent=role;message.append(label);

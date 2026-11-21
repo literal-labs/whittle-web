@@ -1,5 +1,5 @@
 // Run inside a model-loaded chat with the Physics and Top articles editions selected.
-export async function checkWikipediaChat(){
+export async function checkWikipediaChat(thinking=true){
   const el=id=>document.getElementById(id);
   const assert=(value,message)=>{if(!value)throw Error(message);};
   const wait=async test=>{
@@ -20,7 +20,7 @@ export async function checkWikipediaChat(){
   };
   try{
     assert(el('local-tools').checked&&el('wiki-source-button').textContent.includes('Physics + Top articles'),'Select both Wikipedia editions and enable tools');
-    if(!el('thinking').checked)el('thinking').click();
+    if(el('thinking').checked!==thinking)el('thinking').click();
     for(const [question,title,fact] of [
       ['What is total internal reflection?','Total internal reflection','refractive index'],
       ['Tell me the plot of Harry potter and chamber of secrets','Harry Potter and the Chamber of Secrets','magically immobilised']
@@ -35,8 +35,9 @@ export async function checkWikipediaChat(){
       assert(first.querySelector('summary').textContent===firstLabel&&first.querySelector('pre').textContent.includes(fact),'Missing transcript entry');
       const answer=message.querySelector(':scope > .answer');
       if(title==='Harry Potter and the Chamber of Secrets'){
+        assert(/Hogwarts/i.test(answer.textContent)&&/attack|petrif|immobili/i.test(answer.textContent)&&/investigat|mystery|uncover/i.test(answer.textContent),'Missing the central incident in the retrieved synopsis');
         assert(!/horcrux|death eaters/i.test(answer.textContent),'The model added a plot claim absent from this synopsis');
-      }
+      }else assert(/reflect/i.test(answer.textContent)&&/angle|oblique/i.test(answer.textContent),'Reflection answer missed the angle condition');
       const citation=answer.querySelector('button');
       assert(citation?.textContent==='[1]','Answer omitted first citation');
       citation.click();await wait(()=>el('article-credit').textContent.includes('Wikipedia contributors'));

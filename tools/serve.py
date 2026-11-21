@@ -36,5 +36,5 @@ class DemoHandler(SimpleHTTPRequestHandler):
 if __name__ == '__main__':
     handler = partial(DemoHandler, directory=str(options.directory.resolve()))
     with ThreadingHTTPServer(('127.0.0.1', options.port), handler) as server:
-        print(f'Whittle is available at http://localhost:{options.port}/', flush=True)
+        print(f'Whittle is available at http://localhost:{server.server_port}/', flush=True)
         server.serve_forever()

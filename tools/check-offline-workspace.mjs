@@ -1,0 +1,179 @@
+// Node 22+, Chrome with hardware WebGPU, the release checkpoint and shipped ZIMs.
+// Runs in a disposable profile against a dedicated local origin, then stops that origin.
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {mkdtemp,readFile,rm,writeFile,mkdir} from 'node:fs/promises';
+import {tmpdir,homedir} from 'node:os';
+import {join,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {parseArgs} from 'node:util';
+import {setTimeout as delay} from 'node:timers/promises';
+import {checkTrainJourney,checkDocumentCases,checkDocumentPreviews} from './check-private-chat.mjs';
+import {files,revision} from '../offline-manifest.mjs';
+import {checkStreamingMarkdown} from './check-markdown.mjs';
+import {checkWikipediaChat} from './check-wikipedia-chat.mjs';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const {values:opt}=parseArgs({options:{
+  chrome:{type:'string',default:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'},
+  model:{type:'string',default:join(homedir(),'whittle-bench/models/whittle-9b.whittlebin')},
+  checks:{type:'string',default:'train,documents,previews,wikipedia,design'},out:{type:'string'},
+  'saved-model':{type:'boolean',default:false}
+}});
+const checks=new Set(opt.checks.split(','));
+const profile=await mkdtemp(join(tmpdir(),'whittle-workspace-'));
+const server=spawn('python3',['tools/serve.py','--port','0','--model',resolve(opt.model)],{cwd:root,stdio:['ignore','pipe','ignore']});
+const serverExit=new Promise(ok=>server.once('exit',ok));
+const port=await new Promise((ok,no)=>{server.stdout.on('data',s=>{const m=/localhost:(\d+)/.exec(s);if(m)ok(m[1]);});server.once('exit',()=>no(Error('Local test origin exited before opening a port')));});
+const url='http://localhost:'+port+'/';
+const chrome=spawn(opt.chrome,['--headless=new','--enable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+const chromeExit=new Promise(ok=>chrome.once('exit',ok));
+async function until(fn,description){
+  const end=Date.now()+180000;
+  while(Date.now()<end){const value=await fn();if(value)return value;await delay(100);}
+  throw Error('Timed out waiting for '+description);
+}
+let socket;
+let offline=false;
+const report={shellRevision:revision,checks:{},errors:[],externalRequests:[],unexpectedRequests:[],offlineRequests:0};
+try{
+  const [debugPort,path]=(await until(()=>readFile(join(profile,'DevToolsActivePort'),'utf8').catch(()=>null),'Chrome')).trim().split('\n');
+  socket=new WebSocket('ws://127.0.0.1:'+debugPort+path);
+  await new Promise((ok,no)=>{socket.onopen=ok;socket.onerror=no;});
+  let seq=0;
+  const pending=new Map();
+  function rpc(method,params={},sessionId){return new Promise((ok,no)=>{
+    const id=++seq;pending.set(id,{ok,no});socket.send(JSON.stringify({id,method,params,sessionId}));
+  });}
+  socket.onmessage=({data})=>{
+    const m=JSON.parse(data),p=pending.get(m.id);
+    if(p){pending.delete(m.id);if(m.error)p.no(Error(m.error.message));else p.ok(m.result);return;}
+    if(m.method==='Runtime.exceptionThrown')report.errors.push(m.params.exceptionDetails.exception?.description??m.params.exceptionDetails.text);
+    if(m.method==='Network.requestWillBeSent'||m.method==='Network.webSocketCreated'){
+      const u=m.params.request?.url??m.params.url;
+      if(/^(https?|wss?):/.test(u)){
+        const address=new URL(u);
+        if(address.origin!==new URL(url).origin)report.externalRequests.push(u);
+        if(offline){
+          report.offlineRequests++;
+          const path=address.pathname.slice(1)||'index.html',method=m.params.request?.method;
+          if(!Object.hasOwn(files,path)||method!=='GET'||address.search&&!/^\?v=release-\d+$/.test(address.search))report.unexpectedRequests.push({method,path});
+        }
+      }
+    }
+    if(m.method==='Target.attachedToTarget'){
+      const id=m.params.sessionId;
+      void Promise.all([rpc('Network.enable',{},id),rpc('Runtime.enable',{},id)]).catch(()=>{});
+    }
+  };
+  const {targetInfos}=await rpc('Target.getTargets');
+  const {sessionId}=await rpc('Target.attachToTarget',{targetId:targetInfos.find(t=>t.type==='page').targetId,flatten:true});
+  const page=(method,params)=>rpc(method,params,sessionId);
+  const ev=async expression=>{
+    const r=await page('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,userGesture:true});
+    if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description??r.exceptionDetails.text);
+    return r.result.value;
+  };
+  const click=id=>ev('document.getElementById('+JSON.stringify(id)+').click()');
+  const wait=expr=>until(()=>ev(expr),expr);
+  async function input(selector,path){
+    const {root}=await page('DOM.getDocument'),{nodeId}=await page('DOM.querySelector',{nodeId:root.nodeId,selector});
+    await page('DOM.setFileInputFiles',{nodeId,files:[path]});
+  }
+  await page('Network.enable');await page('Runtime.enable');
+  await page('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:false,flatten:true});
+  await page('Page.navigate',{url});await wait("document.getElementById('offline-status')?.textContent.includes('App saved')");
+  if(checks.has('wikipedia')){
+    await ev("document.querySelector('[data-wikipedia]').click()");
+    for(const [id,name] of [['physics','wikipedia_en_physics_mini_2026-10.zim'],['top','wikipedia_en_top_mini_2026-09.zim']]){
+      await input('#wiki-import-file',join(root,'knowledge',name));
+      await wait("document.querySelector('[data-pack="+id+"]').dataset.saved==='true'");
+      await ev("document.querySelector('[data-pack="+id+"] input').click()");
+    }
+    await ev("document.querySelector('#wiki-library [data-close]').click()");
+  }
+  if(opt['saved-model']){
+    await click('download');await wait("!document.getElementById('prompt').disabled");
+    await wait("document.getElementById('offline-status').textContent.includes('App and model saved')");
+  }
+  server.kill();await serverExit;await assert.rejects(fetch(url));offline=true;
+  await page('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+  await page('Page.navigate',{url:'about:blank'});await wait("location.href==='about:blank'");
+  await page('Page.navigate',{url:url+'#challenge'});await wait("document.getElementById('offline-status')?.textContent.includes('saved')");
+  if(opt['saved-model'])await click('download');else await input('#file',resolve(opt.model));
+  await wait("!document.getElementById('prompt').disabled");
+  report.runtime=await ev("document.getElementById('runtime').textContent");
+  report.originOffline=true;report.browserOffline=await ev('!navigator.onLine');assert(report.browserOffline);
+  report.cachedShell=await ev("caches.keys().then(keys=>keys.find(k=>k.startsWith('whittle-shell:')))");assert(report.cachedShell.endsWith(revision));
+  report.browser=(await rpc('Browser.getVersion')).product;
+  report.modelSource=opt['saved-model']?'Saved model reopened':'Local checkpoint file';
+  console.log('Origin stopped. Chat ready:',report.runtime);
+  async function run(name,fn,...args){
+    report.checks[name]=await ev('('+fn.toString()+')(...'+JSON.stringify(args)+')');console.log(name,'passed');
+  }
+  async function shot(name){
+    if(!opt.out)return;
+    await mkdir(join(opt.out,'screens'),{recursive:true});await delay(150);
+    const png=await page('Page.captureScreenshot',{format:'png'});
+    await writeFile(join(opt.out,'screens',name+'.png'),Buffer.from(png.data,'base64'));
+  }
+  if(checks.has('train')){
+    await run('train',checkTrainJourney,false);
+    if(checks.has('design')){
+      for(const width of [390,1280]){
+        await page('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+        await ev("document.querySelector('#log .message:last-child .answer .doc-citation[title*=Fares]').click()");
+        await shot('evidence-'+width);await click('reader-close');
+        await click('chat-art');await shot('inspector-'+width);await click('inspect-close');
+        await shot('answer-'+width);
+      }
+    }
+    await click('reset');await run('trainThinking',checkTrainJourney,true);
+  }
+  if(checks.has('previews'))await run('previews',checkDocumentPreviews);
+  if(checks.has('documents'))await run('documents',checkDocumentCases);
+  if(checks.has('wikipedia')){
+    await click('reset');await click('wiki-source-button');
+    for(const id of ['physics','top'])await ev("document.querySelector('[data-pack="+id+"] input').click()");
+    await ev("document.querySelector('#wiki-library [data-close]').click()");
+    await run('wikipedia',checkWikipediaChat,true);await click('reset');await run('wikipediaDirect',checkWikipediaChat,false);
+  }
+  if(checks.has('design')){
+    report.checks.markdown=await ev("(async()=>{const {createAnswer}=await import('./markdown-view.mjs');return ("+checkStreamingMarkdown.toString()+")()})()");
+    await ev("if(!document.getElementById('reset').disabled)document.getElementById('reset').click()");
+    await ev("document.querySelector('[data-challenge]').click()");
+    report.checks.design=[];
+    for(const width of [320,390,768,1280]){
+      await page('Emulation.setDeviceMetricsOverride',{width,height:width<500?800:900,deviceScaleFactor:1,mobile:false});
+      await ev("document.querySelector('#source-chips button:last-child').focus()");
+      for(const type of ['keyDown','keyUp'])await page('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',text:type==='keyDown'?'\r':'',windowsVirtualKeyCode:13});
+      await wait("document.querySelector('#source-reader').open");
+      const metrics=await ev("({width:innerWidth,page:document.documentElement.scrollWidth,dialog:document.querySelector('#source-reader').getBoundingClientRect().toJSON(),focus:document.activeElement.id})");
+      assert(metrics.page<=width&&metrics.dialog.x>=0&&metrics.dialog.right<=width);
+      await shot('reader-'+width);
+      await page('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+      await page('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+      await wait("!document.getElementById('source-reader').open");
+      metrics.focusRestored=await ev("document.activeElement.matches('.source-chip')");assert(metrics.focusRestored);
+      metrics.layout=width>=1050?'Side by side':'Modal sheet';
+      report.checks.design.push(metrics);
+    }
+  }
+  if(checks.has('design')){
+    await page('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    const pixels="(()=>{const c=document.getElementById('pixels'),s=document.createElement('canvas');s.width=c.width;s.height=c.height;s.getContext('2d').drawImage(c,0,0);return s.toDataURL()})()";
+    await delay(250);const still=await ev(pixels);await delay(400);assert.equal(await ev(pixels),still);report.checks.reducedMotion='Stationary W';
+    const contrast=await ev(`(()=>{
+      const luminance=rgb=>{const c=rgb.match(/[0-9.]+/g).slice(0,3).map(x=>Number(x)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2];};
+      document.querySelector('#source-chips button:last-child').click();
+      const cases=[document.querySelector('#reader-pages td'),document.querySelector('#reader-pages thead th'),document.querySelector('#reader-close')];
+      const scores=cases.map(n=>{const color=getComputedStyle(n).color;let node=n,bg;do{bg=getComputedStyle(node).backgroundColor;node=node.parentElement;}while(node&&bg==='rgba(0, 0, 0, 0)');const a=luminance(color),b=luminance(bg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);});document.getElementById('reader-close').click();return scores;
+    })()`);
+    assert(contrast.every(n=>n>=4.5));report.checks.readerTextContrast=contrast;
+  }
+  assert.deepEqual(report.errors,[]);assert.deepEqual(report.externalRequests,[]);assert.deepEqual(report.unexpectedRequests,[]);
+  if(opt.out){await mkdir(opt.out,{recursive:true});await writeFile(join(opt.out,'checks.json'),JSON.stringify(report,null,2)+'\n');}
+  else console.log(JSON.stringify(report,null,2));
+}finally{
+  socket?.close();chrome.kill();server.kill();await Promise.all([chromeExit,serverExit]);
+  await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:250});
+}

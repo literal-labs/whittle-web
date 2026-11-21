@@ -10,15 +10,15 @@ To check this yourself, load the model, keep the tab open, disconnect and ask a 
 python3 tools/serve.py --port 8765
 ```
 
-Open [Whittle on localhost](http://localhost:8765/). **Download model** streams the 2.47 GB Whittle 9B checkpoint from the local server, verifies its SHA-256 in a worker and saves it in browser storage. Later visits offer **Open saved model**. **Choose local file** also accepts the dense benchmark checkpoint at `~/models/dovetail-4-tok03500.2M.whittlebin`. The default download uses `~/whittle-bench/models/whittle-9b.whittlebin`. Pass `--model PATH` to serve that release file from another location.
+Open [Whittle on localhost](http://localhost:8765/). **Download model** streams the 2.47 GB Whittle 9B checkpoint from the local server, verifies its SHA-256 in a worker and saves it in browser storage. Later visits offer **Open saved model**. **Choose local file** also accepts the dense Dovetail benchmark checkpoint when available. The default download uses `~/whittle-bench/models/whittle-9b.whittlebin`. Pass `--model PATH` to serve that release file from another location.
 
 The animated low-bit carving responds to pointer and keyboard input, download progress and GPU loading. It becomes a small live mark in chat and respects reduced-motion preferences. Chat appears when the engine is ready. Enter sends and Shift-Enter adds a line. **Stop** interrupts a turn. **New chat** clears the conversation and keeps the loaded model. **Model details** shows the selected engine and checkpoint.
 
-**Thinking** enables the checkpoint’s reasoning template. **Local tools** lets the model call a calculator, clock, word counter or local document search and consume its result. **Show details** reveals thinking and lets you expand each tool entry to inspect its arguments and result. A compact entry stays in the transcript when details are hidden. Each entry identifies an automatic lookup or a model-requested call. Replies that used no tools say so. **Try the calculator** exercises the complete loop. The calculator follows the C HTTP server’s arithmetic syntax and Qwen function-call format. Attach a PDF with selectable text, a Word DOCX, an OpenDocument Text file or a UTF-8 text document to enable local reading and search. With Local tools on, each message first runs a disclosed file read. Short guides supply numbered text in order; larger documents supply bounded relevant passages. An additional literal search is available to the model. Removing the attachment or starting a new chat revokes access to the file. Every offered tool works offline. The tools and thinking switches start off for the fast direct chat path.
+**Thinking** enables the checkpoint’s reasoning template. **Local tools** lets the model call a calculator, clock, word counter or local document search and consume its result. **Show details** reveals thinking and lets you expand each tool entry to inspect its arguments and result. A compact entry stays in the transcript when details are hidden. Each entry identifies an automatic lookup or a model-requested call. Replies that used no tools say so. **Try the calculator** exercises the complete loop. The calculator follows the C HTTP server’s arithmetic syntax and Qwen function-call format. Attach a PDF with selectable text, a Word DOCX, an OpenDocument Text file or a UTF-8 text document to enable local reading and search. With Local tools on, each message first runs a disclosed file read. Short guides supply numbered text in order; larger documents supply bounded relevant passages. An additional literal search is available to the model. Removing a file excludes it from future reads. Earlier replies retain their original evidence in this tab. New chat clears that history. Every offered tool works offline. The tools and thinking switches start off for the fast direct chat path.
 
 **Chat settings** applies an editable native-system-prompt adaptation and expands `{date}` on the device. Fast is the browser default and uses greedy decoding. Balanced, Precise, Creative and Code use the C server’s phase-specific temperature, top-k, top-p, min-p, presence and repetition settings. Adjust the thinking budget, reply cap or either phase’s sampling parameters. Changes last for the current tab. Benchmarks retain their original greedy template and token limits.
 
-**Search a local file** opens bundled field notes and asks the real model to search them. **Read attached text** shows the source, and expanding **File read** shows the exact text the model received. **Attach a file** lets you choose a document from your device. The [recorded thinking](http://localhost:8765/tools/design-preview.html#thinking) and [file example](http://localhost:8765/tools/design-preview.html#file) open without loading the checkpoint.
+**Search a local file** opens bundled field notes and asks the real model to search them. Click the attached filename to preview the source, and expanding **File read** shows the exact text the model received. **Attach files** lets you choose documents from your device. The [recorded thinking](http://localhost:8765/tools/design-preview.html#thinking) and [file example](http://localhost:8765/tools/design-preview.html#file) open without loading the checkpoint.
 
 For static HTTPS hosting, place the release checkpoint at `checkpoints/whittle-9b.whittlebin` or configure its URL in [checkpoint.mjs](checkpoint.mjs). A different origin must allow CORS reads. The local server serves application files and one explicit checkpoint. The macOS, iOS and Whittle release links open local placeholders until their publication URLs are available.
 
@@ -29,6 +29,20 @@ node tools/benchmark.mjs --model ~/whittle-bench/models/whittle-9b.whittlebin --
 ```
 
 The [onboarding design playback](http://localhost:8765/tools/design-preview.html#download) uses a simulated transfer and a recorded model answer. The landing tensor folds 256 genuine signs into a 16 × 4 × 4 wooden block. The shaving becomes the [transparent W mark](assets/whittle-mark.png) and continues drawing as it moves into the chat header.
+
+## Private document workspace
+
+Attach or drop up to eight files. Click a filename to read it alongside the conversation on a wide screen or in a sheet on a phone. Tables keep their columns, paginated text remembers its place, and selectable-text PDFs can also show their original pages. **Edit copy** changes the version held in this chat. Source links in earlier replies continue to open the revision they used. Each reply also lists the passages supplied to the model. The files and edits live in this tab until you start a new chat or leave the page.
+
+Choose **Plan a train journey** to open two editable sample files. Change the Juniper fare, disconnect after the model loads and ask about the trains. Open the fare citation and check the calculator result. Change the fare again and compare the earlier answer. The sample uses the same file reader, retrieval and calculator as other chats. [Open the train challenge](http://localhost:8765/#challenge)
+
+Click the wooden W to look inside the latest reply, or choose **Inspect reply** beneath an earlier answer. The inspector shows prompt tokens actually evaluated, the observed time to visible answer text and the engine’s real draft decisions. Chrome paint timing is preferred. A visible animation-frame estimate is identified when available. Replies that use direct sampling can replay their initial streamed text instead.
+
+To run functional checks offline, use the following command with Node 22+, Chrome with hardware WebGPU, the local 9B checkpoint and both shipped ZIMs. The runner starts its own origin, closes it before chat, and writes reports and screenshots to the chosen output directory.
+
+```sh
+node tools/check-offline-workspace.mjs --saved-model --out /tmp/whittle-offline-check
+```
 
 ## Execution
 

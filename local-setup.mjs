@@ -6,6 +6,8 @@ export function installLocalSetup(refresh){
   function show(){
     const note=storageError||(cacheReady?(saved?'App and model saved · ready to reopen offline.':'App saved for offline use. Download the model or keep its file.'):'');
     el('offline-status').textContent=note;
+    el('offline-status').dataset.appSaved=String(cacheReady);el('offline-status').dataset.modelSaved=String(saved);
+    document.dispatchEvent(new Event('whittle-storage'));
     el('debug-offline').textContent=(note||'Preparing offline access…')+(saved?' Choose Change model to manage the saved Whittle 9B file.':'');
     el('remove-model').hidden=!saved;
     el('remove-model').disabled=deleting;

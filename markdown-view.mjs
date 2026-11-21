@@ -63,12 +63,13 @@ function patch(parent,next){
     }else{
       for(const name of old.getAttributeNames())if(!node.hasAttribute(name))old.removeAttribute(name);
       for(const {name,value} of node.attributes)if(old.getAttribute(name)!==value)old.setAttribute(name,value);
+      if(node.tagName==='BUTTON')old.onclick=node.onclick;
       patch(old,node);
     }
   }
   while(parent.childNodes.length>incoming.length)parent.lastChild.remove();
 }
-export function createAnswer(placeholder,scrollPane){
+export function createAnswer(placeholder,scrollPane,decorate){
   const element=tag('div');element.className='answer';placeholder.replaceWith(element);
   let raw='',frame=0,previous=[],lastLinks='';
   function flush(){
@@ -82,6 +83,7 @@ export function createAnswer(placeholder,scrollPane){
       // Each top-level Markdown block occupies one root, including literal HTML.
       const block=next instanceof HTMLElement?next:tag('p');
       if(block!==next)block.append(next??'');
+      decorate?.(block);
       if(!old)element.append(block);
       else if(old.tagName!==block.tagName)old.replaceWith(block);
       else{

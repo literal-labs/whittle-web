@@ -35,6 +35,7 @@ export async function generateTokens(session, ids, from, limit, observe) {
   const start = performance.now();
   let id = await prefill(session, ids, from, observe);
   const first = performance.now();
+  observe.prefilled?.({total:ids.length,read:ids.length-from,ms:first-start});
   let reason='limit';
   const predictor=session.verify?new SuffixDraft(ids):null;
   session.draft?.begin();
@@ -84,6 +85,7 @@ export async function generateTokens(session, ids, from, limit, observe) {
       if(matches){speculation.accepted++;accepted++;}
       if(!matches || session.model.config.eos_ids.includes(target[i]) || tokens.length+keep===limit)break;
     }
+    observe.verified?.(draft,accepted,target,keep);
     const restoring=performance.now();
     await session.commitVerified(keep);
     speculation.replayMs+=performance.now()-restoring;

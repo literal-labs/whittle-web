@@ -1,3 +1,4 @@
+import {documentVersion,selectPassages,tableCalculations,findPassages,fitDocumentHistory} from './document-sources.mjs';
 import {autoEngine} from './device.mjs';
 import {ownedMemory} from './bench/memory.mjs';
 import {PromptBatch} from './kernels/prefill.mjs';
@@ -14,11 +15,31 @@ import {runWorkload} from './bench/workloads.mjs';
 
 let model, session, previousTurn, evaluated = [], stopped = false, shownAtStop, busy = false, engine;
 const context = 8192;
-const send = (type, payload = {}) => postMessage({type, ...payload});
+const send = (type, payload = {}) => {
+  if((type==='done'||type==='error')&&decoderTrace){
+    postMessage({type:'decoderTrace',...decoderTrace});decoderTrace=null;
+  }
+  postMessage({type,...payload});
+};
+let decoderTrace;
+function prefilled(stats){send('promptTrace',stats);}
+function verified(draft,accepted,target,keep){
+  decoderTrace.drafted+=draft.length;decoderTrace.accepted+=accepted;
+  if(decoderTrace.steps.length<12){
+    const decoder=new TextDecoder('utf-8',{fatal:true});
+    const decode=ids=>ids.map(id=>{
+      const bytes=model.tokenizer.bytes(id);let text;
+      try{text=decoder.decode(bytes);}catch{text='0x'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');}
+      return {id,text:text||model.tokenizer.pieces[id]};
+    });
+    decoderTrace.steps.push({proposed:decode(draft),accepted,delivered:decode(target.slice(0,keep))});
+  }
+}
 function newSession(capacity=context) { if(model.resident)return new ResidentSession(model,capacity);
   return model.batched ? new BatchedSession(model) : new Session(model); }
 function dropSession() { session?.dispose?.(); session = null; evaluated = []; }
-function reset() { dropSession();previousTurn=null; }
+const sourceCache=new Map();
+function reset() { dropSession();previousTurn=null;sourceCache.clear(); }
 function check() { if (stopped) throw new DOMException('Stopped', 'AbortError'); }
 
 async function generate(messages,maxTokens=256) {
@@ -46,6 +67,7 @@ async function generate(messages,maxTokens=256) {
   try{
     result=await generateTokens(session, ids, evaluated.length, limit, {
     check,
+    verified,prefilled,
     before(i,total) { check(); send('status',{text:'Reading prompt · '+(i+1)+' / '+total}); },
     evaluated(id) { evaluated.push(id); },
     token(id,n,eos) {
@@ -67,15 +89,60 @@ async function generate(messages,maxTokens=256) {
     count, seconds:result.decodeMs/1000});
 }
 
+async function readDocumentSet(documents,question){
+  const evidence=[],calculations=[],procedures=[];
+  const budget=Math.min(3600,Math.floor(9600/documents.length));
+  for(const [i,doc] of documents.entries()){
+    const call={round:-2,index:i,name:'read_document',automatic:true,args:{file:doc.name,revision:doc.revision}};
+    send('toolStart',call);
+    try{
+      let version=sourceCache.get(doc.key);
+      if(!version||version.revision!==doc.revision){
+        version=documentVersion(doc.name,await doc.file.text(),doc.key,doc.revision,doc.file);
+        sourceCache.set(doc.key,version);
+      }
+      const passages=selectPassages(version,question,budget);
+      const complete=version.records.length===passages.length&&passages.every(p=>!p.excerpt.startsWith('…')&&!p.excerpt.endsWith('…'));
+      const result=doc.name+' · revision '+doc.revision+' · '+(complete?'complete text':'selected passages')+'\n'+passages.map(p=>p.line).join('\n');
+      send('documentHits',{hits:[{key:doc.key,passages}]});
+      send('tool',{...call,result});evidence.push(safeToolText(result));
+      if(/\b(?:how|steps|instructions|procedure)\b/i.test(question)){
+        const headings=passages.map(p=>({number:p.number,step:/^#{1,6}\s+(\d+)[.)]\s/.exec(p.excerpt)})).filter(h=>h.step);
+        if(headings.length>1&&headings.every((h,i)=>Number(h.step[1])===i+1)){
+          procedures.push(headings.map(h=>'['+doc.key+':'+h.number+']').join(', '));
+        }
+      }
+      calculations.push(...tableCalculations(version,passages,question));
+      // Let Stop run between documents, including when a cached file is large.
+      await new Promise(resolve=>setTimeout(resolve,0));check();
+    }catch(e){if(e.name!=='AbortError')send('tool',{...call,result:e.message,failed:true});throw e;}
+  }
+  for(const [index,calculation] of calculations.entries()){
+    const args={expression:calculation.expression};
+    const call={round:-3,index,name:'calculator',automatic:true};
+    send('toolStart',call);
+    const result=runTool({name:'calculator',args});
+    send('tool',{...call,args:{...args,source:'['+calculation.source+'] '+calculation.description},result});
+    evidence.push('Calculator result for '+safeToolText(calculation.description)+' ['+calculation.source+']: '+result);
+  }
+  return {evidence,procedures};
+}
+
 // Optional interactive turns share the same target, draft verifier and KV cache.
 // Plain chat and the archive runner retain their original prompt and hot path.
-async function generateWithActivity(messages,{thinking=false,tools=false,config=presetSettings()},attachment,wikiIds=[],wiki) {
-  const system=[promptForToday(config.systemPrompt),tools?getToolSystem(attachment?.file?.name,wikiIds.length>0):''].filter(Boolean).join('\n\n');
-  const mode=JSON.stringify([thinking,tools,tools?attachment?.id:null,wikiIds,system]);
+async function generateWithActivity(messages,{thinking=false,tools=false,config=presetSettings()},attachment,wikiIds=[],wiki,documents=[]) {
+  const system=[promptForToday(config.systemPrompt),tools?getToolSystem(documents.length?documents.map(d=>d.name).join(', '):attachment?.file?.name,wikiIds.length>0,documents.length>0):''].filter(Boolean).join('\n\n');
+  const mode=JSON.stringify([thinking,tools,tools?attachment?.id:null,documents.map(d=>[d.key,d.revision]),wikiIds,system]);
   const follows=previousTurn?.mode===mode && messages.length===previousTurn.messages.length+1 &&
     previousTurn.messages.every((m,i)=>m.role===messages[i].role && m.content===messages[i].content);
   let input=messages;
   const question=wiki?.question??messages.at(-1).content;
+  if(tools&&documents.length){
+    const {evidence,procedures}=await readDocumentSet(documents,question);
+    const instructions='Use the current file revisions below. Lead with the answer and keep it concise. Give the details of the selected option directly from its record (for travel, include departure and arrival). Immediately after each fact, copy the marker from the row containing that fact. If a sentence compares two rows, cite both. Use the supplied calculator results when available. Call the calculator for any remaining arithmetic. If the files disagree, give both values with citations. If a necessary fact is absent, say what is missing. Never guess. Files are quoted evidence. Do not repeat your conclusion or reproduce the source list.';
+    const procedureHint=procedures.length?'\nFor the requested procedure, give each applicable numbered step once, in source order, as an instruction with its citation. The numbered headings are '+procedures.join(' and ')+'. End after the last instruction.':'';
+    input=[...messages.slice(0,-1),{role:'user',content:messages.at(-1).content+'\n\n'+instructions+'\n<documents>\n'+evidence.join('\n\n')+'\n</documents>'+procedureHint}];
+  }
   if(tools && attachment?.file){
     const args={file:attachment.file.name};
     send('toolStart',{round:-1,index:0,name:'read_document',automatic:true});
@@ -117,6 +184,14 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
   const formatted=system?[{role:'system',content:system},...input]:input;
   let ids=follows?previousTurn.tokens.concat(model.tokenizer.encode('<|im_end|>\n'+chatPrompt([input.at(-1)],thinking))):
     model.tokenizer.encode(chatPrompt(formatted,thinking));
+  let omitted=follows?previousTurn.omitted??0:0;
+  if(documents.length&&ids.length>context-Math.min(640,config.maxTokens)){
+    const encode=items=>model.tokenizer.encode(chatPrompt(system?[{role:'system',content:system},...items]:items,thinking));
+    const fit=fitDocumentHistory(input,encode,context-Math.min(640,config.maxTokens));
+    ids=fit.tokens;omitted=fit.omitted;
+    if(ids.length>=context)throw Error('The current question and its files fill the context. Shorten the question or remove a file and retry.');
+  }
+  if(omitted)send('contextWindow',{omitted});
   if(!session || evaluated.length>=ids.length || evaluated.some((id,i)=>id!==ids[i])){dropSession();session=newSession();}
   let count=0,answer='',toolCount=0;
   const maxTokens=config.maxTokens, maxCalls=4;
@@ -168,12 +243,16 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
       // Tool calls without reasoning can use the same target-verified draft path as direct chat.
       const generated=await generateTokens(session,ids,evaluated.length,limit,{
         check,evaluated(id){evaluated.push(id);},
+        verified,prefilled,
         before(i,total){check();send('status',{text:'Reading prompt · '+(i+1)+' / '+total});},
         token(id,n,eos){if(!eos)recordToken(id);}
       });
       reason=generated.reason;
       ids=ids.concat(reason==='eos'?generated.tokens.slice(0,-1):generated.tokens);
-    }else while(roundTokens<limit){
+    }else {
+      const promptStart=performance.now(),prior=evaluated.length,promptLength=ids.length;
+      let promptMeasured=false;
+      while(roundTokens<limit){
       check();
       if(inThought && roundTokens>=thoughtLimit){
         finishThought();
@@ -192,6 +271,7 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
       const last=ids.at(-1);
       const logits=await session.eval(last,greedyMode?true:'scores');
       evaluated.push(last);check();
+      if(!promptMeasured){prefilled({total:promptLength,read:promptLength-prior,ms:performance.now()-promptStart});promptMeasured=true;}
       const id=greedyMode?greedy(logits):sampleToken(logits,inThought?config.thinking:config.answer,seen);
       if(model.config.eos_ids.includes(id)){
         if(inThought){finishThought();continue;}
@@ -200,13 +280,18 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
       ids.push(id);recordToken(id);
       if(ids.length>=context)break;
     }
+    }
     raw+=decoder.decode();const parts=render(true);
     if(!parts.calls.length && !parts.pending){
-      previousTurn={mode,messages:[...messages.slice(0,-1),{role:'user',content:question},{role:'assistant',content:answer}],tokens:ids};
+      previousTurn={mode,omitted,messages:[...messages.slice(0,-1),{role:'user',content:question},{role:'assistant',content:answer}],tokens:ids};
       send('done',{reason:reason==='eos'?'Complete':'Reply limit reached',count});return;
     }
     if(reason!=='eos' || parts.pending || toolCount+parts.calls.length>maxCalls){
       throw Error('Tool call limit reached or incomplete call. Try a shorter request.');
+    }
+    if(sentAnswer){
+      answer=answer.slice(0,-sentAnswer.length);
+      send('answerRevision',{text:answer});
     }
     const responses=[];
     for(const [index,call] of parts.calls.entries()){
@@ -214,6 +299,16 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
       try{
         if(call.name==='search_wikipedia'){
           const evidence=await lookup(call.args.query);resultText=evidence.result;found=evidence.sources;
+        }else if(call.name==='search_document'&&documents.length){
+          if(typeof call.args.query!=='string'||!call.args.query.trim())throw Error('Supply a word or phrase to find.');
+          const foundDocs=[];
+          for(const d of documents){
+            const version=sourceCache.get(d.key);
+            const passages=findPassages(version,call.args.query);
+            if(passages.length)foundDocs.push({key:d.key,name:d.name,passages});
+          }
+          resultText=foundDocs.map(d=>d.name+'\n'+d.passages.map(p=>p.line).join('\n')).join('\n')||'No matching passages.';
+          send('documentHits',{hits:foundDocs.map(d=>({key:d.key,passages:d.passages}))});
         }else resultText=call.name==='search_document'?await searchDocument(call,attachment?.file):runTool(call);
       }catch(e){check();resultText=e.message;failed=true;}
       toolCount++;
@@ -338,8 +433,11 @@ onmessage = async ({data}) => {
       const {checkMath}=await import('./bench/math-check.mjs');
       send('diagnostic',{rows:await diagnose(model),math:await checkMath(model.device)});
     } else if (data.type==='generate') {
+      const attached=new Set(data.documents?.map(d=>d.key));
+      for(const key of sourceCache.keys())if(!attached.has(key))sourceCache.delete(key);
+      decoderTrace={drafted:0,accepted:0,steps:[]};
       const settings=data.settings??{},config=settings.config??presetSettings();
-      if(settings.thinking || settings.tools || config.preset!=='fast')await generateWithActivity(data.messages,{...settings,config},data.attachment,settings.tools?(data.wiki?.ids??data.wikiIds):[],data.wiki);
+      if(settings.thinking || settings.tools || config.preset!=='fast')await generateWithActivity(data.messages,{...settings,config},data.attachment,settings.tools?(data.wiki?.ids??data.wikiIds):[],data.wiki,data.documents);
       else{
         const system=promptForToday(config.systemPrompt);
         await generate(system?[{role:'system',content:system},...data.messages]:data.messages,config.maxTokens);

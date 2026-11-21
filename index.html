@@ -27,6 +27,7 @@
 <div class="progress" id="transfer" hidden><div><span id="transfer-label" role="status"></span><button id="cancel-load" class="text-button" type="button">Cancel</button></div><progress id="transfer-meter" aria-label="Preparing the model" max="1" value="0"></progress></div></div>
 <button type="button" class="privacy-link" data-wikipedia aria-haspopup="dialog">Offline Wikipedia</button>
 <div id="offline-controls"><span id="offline-status" role="status"></span> <button type="button" id="remove-model" hidden>Remove saved model · 2.47 GB</button></div>
+<p id="challenge-landing" hidden>The train challenge opens when the model is ready.</p>
 <p id="load-error" role="alert" hidden></p>
 </div>
 <div id="hero-art-slot"><figure id="sculpture" aria-label="A knife peels a W-shaped shaving from a wooden tensor of 16 by 4 by 4 ternary weights"><canvas id="pixels" aria-hidden="true" width="288" height="202"></canvas></figure></div>
@@ -35,8 +36,8 @@
 <div id="workspace" hidden>
 <div class="privacy-strip"><span class="local-dot" aria-hidden="true"></span><span><strong>On-device chat.</strong> Your messages and files never leave this browser.</span><button type="button" data-privacy aria-haspopup="dialog">Verify privacy <span aria-hidden="true">↗</span></button></div>
 <section class="chat" id="conversation" aria-label="Chat">
-<div class="bar"><div class="chat-brand"><span id="chat-art"></span><div class="chat-identity"><h1 class="chat-title">Whittle<span>.</span></h1><span id="mark-label" aria-live="off">Ready</span></div></div><div><button id="bench-open" class="quiet" disabled>Benchmark</button><button id="reset" class="quiet" disabled>New chat</button></div></div>
-<template id="starter-template"><div id="empty"><h2>Start a conversation</h2><div class="starters">
+<div class="bar"><div class="chat-brand"><button id="chat-art" type="button" aria-label="Inspect local inference" aria-haspopup="dialog" title="Inspect local inference"></button><div class="chat-identity"><h1 class="chat-title">Whittle<span>.</span></h1><span id="mark-label" aria-live="off">Ready</span></div></div><div><button id="bench-open" class="quiet" disabled>Benchmark</button><button id="reset" class="quiet" disabled>New chat</button></div></div>
+<template id="starter-template"><div id="empty"><h2>Start a conversation</h2><div class="challenge-welcome" hidden><p>Compare the itinerary and fare table to find a train for three people.</p><div id="challenge-sources"></div></div><div class="starters"><button type="button" class="train-starter" data-challenge><small>Offline challenge</small><strong>Plan a train journey <span aria-hidden="true">↗</span></strong><span>Change a fare. Ask across two files. Check the answer.</span></button>
 <button type="button" data-wiki-starter data-wikipedia aria-haspopup="dialog"><strong>Ask Wikipedia</strong><span class="wiki-starter-hint">Download an edition for answers with sources.</span></button>
 <button type="button" data-starter="think"><strong>Try a reasoning puzzle</strong><span>Work out the day of the week.</span></button>
 <button type="button" data-starter="file"><strong>Search a local file</strong><span>Find a room in the field notes.</span></button>
@@ -47,10 +48,22 @@
 <div class="chat-settings" aria-label="Chat settings">
 <label><input type="checkbox" id="thinking"> Thinking</label><label><input type="checkbox" id="local-tools"> Local tools</label>
 <button id="settings-open" type="button" class="settings-open" aria-haspopup="dialog">Chat settings</button><label class="trace-option"><input type="checkbox" id="show-activity" checked> Show details</label></div>
-<form id="chat-form"><div class="document-row"><button id="wiki-source-button" class="attach" data-wikipedia aria-haspopup="dialog" type="button">Add Wikipedia</button><label class="attach" for="document-file" title="PDF, DOCX, ODT or UTF-8 text">Attach a file</label><input class="sr" id="document-file" type="file" accept=".pdf,.docx,.odt,.txt,.md,.csv,.tsv,.json,.log,.yaml,.yml,text/plain"><small id="document-formats">PDF, DOCX, ODT or text</small><span id="document-hint" role="status"></span><span id="attachment-error" role="alert" hidden></span><button id="remove-document" type="button" class="text-button" hidden>Remove</button></div><details id="document-preview" hidden><summary>Read attached text</summary><p>With Local tools on, each message includes numbered text from this file. Longer files use selected passages. Open the File read activity to see exactly what the model received.</p><pre></pre></details><label class="sr" for="prompt">Message</label>
-<textarea name="message" autocomplete="off" id="prompt" rows="2" maxlength="8000" placeholder="Message Whittle…" disabled></textarea>
+<form id="chat-form"><div class="document-row"><button id="wiki-source-button" class="attach" data-wikipedia aria-haspopup="dialog" type="button">Add Wikipedia</button><button id="attach-open" type="button" class="attach">Attach files</button><input hidden multiple id="document-file" type="file" accept=".pdf,.docx,.odt,.txt,.md,.csv,.tsv,.json,.log,.yaml,.yml,text/plain"><button id="cancel-attachment" type="button" hidden class="text-button">Cancel file read</button><small id="document-formats">PDF, Word, tables or text</small><span id="document-hint" class="sr" role="status"></span><span id="attachment-error" role="alert" hidden></span></div>
+<div id="source-chips" role="group" aria-label="Attached files"></div><p id="files-off" hidden>File access is off. Enable Local tools to use these files in a reply.</p>
+<div id="challenge-guide" hidden><div><strong>Offline challenge</strong><p id="challenge-step"></p></div><div><button type="button" class="quiet" id="challenge-action"></button><button type="button" class="text-button" id="challenge-dismiss" aria-label="Dismiss offline challenge">Dismiss</button></div></div>
+<label class="sr" for="prompt">Message</label>
+<textarea name="message" autocomplete="off" spellcheck="false" id="prompt" rows="2" maxlength="8000" placeholder="Message Whittle…" disabled></textarea>
 <div class="controls"><span id="status" role="status">Choose a checkpoint</span><button id="submit" disabled>Send</button></div></form>
 </section>
+<dialog id="source-reader" class="sheet reader" aria-labelledby="reader-title">
+<header class="reader-heading"><div><small id="reader-kind">Local document</small><h2 id="reader-title"></h2></div><button type="button" id="reader-close" class="quiet">Back to chat</button></header>
+<div class="reader-toolbar"><span id="reader-meta"></span><div><button type="button" class="quiet" id="reader-edit">Edit copy</button><button type="button" class="quiet" id="reader-replace">Replace</button><button type="button" class="text-button" id="reader-remove">Remove</button></div></div>
+<div id="reader-switcher" role="group" aria-label="Attached documents" hidden></div>
+<div id="pdf-controls" hidden><button type="button" id="pdf-toggle" class="quiet">View original PDF page</button><span id="pdf-status" role="status"></span></div>
+<div id="pdf-view" hidden><canvas aria-label="Original PDF page"></canvas><div><button type="button" class="quiet" id="pdf-prev">Previous page</button><button type="button" class="quiet" id="pdf-next">Next page</button></div></div>
+<div id="reader-pages" role="region" tabindex="0" aria-label="Document contents"></div><div id="reader-pager"><button type="button" class="quiet" id="reader-prev">Previous</button><span id="reader-range"></span><button type="button" class="quiet" id="reader-next">Next</button></div>
+<div id="reader-editor" hidden><div id="reader-fields"></div><p id="reader-error" role="alert"></p><div class="reader-actions"><button id="reader-discard" type="button" class="quiet">Discard changes</button><button id="reader-save" type="button">Save local copy</button></div></div>
+</dialog>
 <section class="chat" id="benchmark" aria-label="Benchmark" hidden>
 <div class="bar"><div class="chat-brand"><span id="bench-art"></span><h2>Benchmark</h2></div><button id="bench-back">Back to chat</button></div>
 <div class="bench-settings"><label>Workload <select id="bench-suite">
@@ -72,6 +85,9 @@
 <details id="debug" class="debug"><summary>Model details</summary><dl><dt>Checkpoint</dt><dd id="checkpoint">No file selected</dd><dt>Runtime</dt><dd id="runtime">WebGPU</dd><dt>Offline reopening</dt><dd id="debug-offline">Preparing offline access…</dd><dt>Weights</dt><dd>Grouped ternary</dd></dl><button type="button" id="change-model" class="quiet">Change model</button></details>
 </div></main>
 <footer id="more"><div class="footer-release"><strong>Want more?</strong><a href="#release" data-link="Whittle release">Whittle release <span aria-hidden="true">↗</span></a></div><nav class="footer-native" aria-label="Faster native runtimes"><span class="native-label">Faster runtimes</span><a href="#ios" data-link="iOS runtime">iOS <span aria-hidden="true">↗</span></a><a href="#macos" data-link="macOS runtime">macOS <span aria-hidden="true">↗</span></a></nav></footer>
+<dialog id="inspector" class="sheet" aria-labelledby="inspect-title"><div class="device-sheet">
+<div class="sheet-heading"><div><small>On this device</small><h2 id="inspect-title">Inside this reply</h2></div><button id="inspect-close" type="button" class="quiet">Back to chat</button></div>
+<p id="inspect-intro"></p><dl id="inspect-facts"></dl><section id="inspect-replay" hidden><h3>Replay the decoder</h3><p id="inspect-description"></p><output id="inspect-frame" aria-live="off"></output><label for="inspect-position">Recorded step</label><input id="inspect-position" type="range" min="0" max="0" value="0"><button id="inspect-play" type="button" class="quiet">Play slowly</button></section></div></dialog>
 <dialog id="release-dialog" aria-labelledby="release-link-name"><h2 id="release-link-name"></h2><p>This release link is coming soon.</p><button type="button" id="close-dialog">Close</button></dialog>
 <dialog id="settings-dialog" class="sheet" aria-labelledby="settings-title"><form id="settings-form">
 <div class="sheet-heading"><div><small>Local configuration</small><h2 id="settings-title">Chat settings</h2></div><button type="button" class="quiet" id="settings-cancel">Cancel</button></div>
@@ -88,7 +104,7 @@
 <div class="sheet-heading"><h2 id="wiki-title">Offline Wikipedia</h2><button type="button" class="quiet" data-close>Close</button></div>
 <p id="wiki-intro">Choose an edition to give Whittle local articles it can cite.</p>
 <div id="wiki-packs"></div>
-<section id="wiki-search-wrap" hidden><form id="wiki-search"><label for="wiki-query">Find an article</label><div><input id="wiki-query" name="query" autocomplete="off" type="search" maxlength="256" placeholder="Search saved editions…" required><button>Search</button></div></form>
+<section id="wiki-search-wrap" hidden><form id="wiki-search"><label for="wiki-query">Find an article</label><div><input id="wiki-query" name="query" autocomplete="off" spellcheck="false" type="search" maxlength="256" placeholder="Search saved editions…" required><button>Search</button></div></form>
 <p id="wiki-search-status" role="status"></p><div id="wiki-results"></div></section>
 <details class="wiki-import"><summary>Already have a .zim file?</summary><p>Import a matching edition from your device.</p><button id="wiki-import" type="button" class="quiet">Choose file</button><input id="wiki-import-file" type="file" accept=".zim" hidden><span id="wiki-import-note" role="status"></span></details>
 <small>Text by Wikipedia contributors, packaged by Kiwix. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="./knowledge/reader/openzim-source.tar.gz" download>Reader source</a></small></div></dialog>
@@ -101,7 +117,7 @@
 <dialog id="privacy-dialog" aria-labelledby="privacy-title">
 <div class="sheet-heading"><div><small>Privacy check</small><h2 id="privacy-title">See for yourself.</h2></div><button type="button" class="quiet" id="close-privacy">Close</button></div>
 <p class="guide-lead">The site delivers the app and model. Your GPU generates the replies. Try a fresh message or inspect the requests yourself.</p>
-<div class="privacy-methods"><section><h3>Take it offline</h3><ol>
+<div class="privacy-methods"><section><h3>Take it offline</h3><a href="#challenge" id="privacy-challenge">Try the train challenge</a><ol>
 <li><strong>Open chat.</strong> Download the model or choose its file. Wait for the message box.</li>
 <li><strong>Disconnect.</strong> Turn off Wi-Fi and unplug Ethernet. Once the app and model are saved, you can close and reopen Whittle at the same address in this browser.</li>
 <li><strong>Ask something new.</strong> Invent two words and ask for a sentence using both. Or choose a local text file and ask about a phrase inside it.</li>

@@ -6,7 +6,9 @@ import {createAnswer} from './markdown-view.mjs';
 import {installChatSettings} from './settings-panel.mjs';
 import {inspectDevice} from './device.mjs';
 import {installLocalSetup} from './local-setup.mjs';
-import {prepareDocument} from './documents.mjs';
+import {recordIndex} from './document-sources.mjs';
+import {installDocuments} from './document-workspace.mjs';
+import {installInspector} from './inference-inspector.mjs';
 import {installWikiLibrary} from './wikipedia-panel.mjs';
 import {searchWiki,packs} from './wikipedia.mjs';
 import {toolLabels,wikipediaResult,withWikipediaEvidence} from './chat-tools.mjs';
@@ -30,36 +32,24 @@ function placeArt(){
   if(el('sculpture').parentNode!==slot)slot.append(el('sculpture'));
   if(!artInFlight())art.compact(small);
 }
-new MutationObserver(placeArt).observe(el('benchmark'),{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(()=>{
+  if(!el('benchmark').hidden&&el('source-reader').open)el('source-reader').close();
+  placeArt();
+}).observe(el('benchmark'),{attributes:true,attributeFilter:['hidden']});
 document.addEventListener('pointerdown',()=>art.burst(6),{passive:true});
 document.addEventListener('keydown',e=>{if(!e.repeat)art.burst(2,true);},{passive:true});
 const query=new URLSearchParams(location.search);
 let worker,phase='empty',history=[],response,count=0,request=0,transfer,thoughts=new Map(),toolEntries=new Map();
-let cached=false,attachment=null,fromDownload=false,loadPosition=0;
+let cached=false,turnDocuments=null,fromDownload=false,loadPosition=0;
 const updateStorage=installLocalSetup(refreshCache);
-let releaseSaved,attachmentTicket=0;
+let releaseSaved;
+const docs=installDocuments({ready:()=>phase==='ready',savedModel:()=>Boolean(releaseSaved),enableTools(){el('local-tools').checked=true;wiki.sync();},
+  changed(busy){state(busy?'attaching':'ready');status.textContent=busy?'Reading files on this device…':'Files ready';}});
+const inspector=installInspector();
 function mark(stage,label){
   if(el('mark-label').textContent!==label)el('mark-label').textContent=label;
   art.change(stage);
 }
-function setAttachment(file){
-  el('attachment-error').hidden=true;
-  attachment={id:crypto.randomUUID(),file};
-  el('local-tools').checked=true;wiki.sync();
-  el('document-hint').textContent=file.name+' · read locally with each message';
-  el('remove-document').hidden=false;
-  el('document-preview').open=false;el('document-preview').hidden=false;
-  el('document-preview').querySelector('pre').textContent='';
-}
-el('document-preview').ontoggle=async()=>{
-  const selected=attachment;
-  if(!el('document-preview').open || !selected)return;
-  try{
-    const excerpt=await selected.file.slice(0,8192).text();
-    if(selected===attachment)el('document-preview').querySelector('pre').textContent=excerpt+(selected.file.size>8192?'\n…':'');
-  }catch{if(selected===attachment)el('document-preview').querySelector('pre').textContent='This file could not be read. Choose it again.';}
-};
-function forgetDocument(){attachmentTicket++;el('attachment-error').hidden=true;attachment=null;el('document-preview').open=false;el('document-preview').hidden=true;el('document-preview').querySelector('pre').textContent='';el('document-hint').textContent='';el('remove-document').hidden=true;el('document-file').value='';}
 const benchmark=installBenchmark({getWorker:()=>worker,lock:busy=>state(busy?'benchmark':worker?'ready':'empty')});
 window.whittleBenchmark=benchmark;
 function state(value){
@@ -67,9 +57,9 @@ function state(value){
   status.setAttribute('aria-live',value==='generating'||value==='stopping'?'off':'polite');
   const ready=value==='ready',loading=value==='loading'||value==='downloading',busy=!ready&&value!=='empty';
   el('bench-open').disabled=!ready;el('change-model').disabled=busy;
-  file.disabled=busy;el('download').disabled=busy;el('document-file').disabled=!ready;el('remove-document').disabled=!ready;
+  file.disabled=busy;el('download').disabled=busy;el('document-file').disabled=!ready;if(changed)docs.sync();
   el('settings-open').disabled=busy;el('thinking').disabled=busy;el('local-tools').disabled=busy;
-  prompt.disabled=!ready;if(changed)wiki.sync();reset.disabled=!ready||!history.length;
+  prompt.disabled=!ready;if(changed)wiki.sync();reset.disabled=!ready||(!history.length&&!docs.size);
   submit.disabled=ready?!prompt.value.trim():value!=='generating';
   submit.textContent=value==='generating'||value==='stopping'?'Stop':'Send';
   el('transfer').hidden=!loading;el('welcome').classList.toggle('acquiring',loading);
@@ -85,7 +75,7 @@ function progress(label,fraction=null){
   loadPosition=transferPosition(label,fraction,fromDownload,loadPosition);meter.value=loadPosition;meter.setAttribute('aria-valuetext',label);
 }
 function clear(){
-  el('chat-announcement').textContent='';history=[];forgetDocument();thoughts.clear();toolEntries.clear();log.replaceChildren();
+  el('chat-announcement').textContent='';history=[];turnDocuments=null;wikiSources.clear();docs.clear();inspector.clear();thoughts.clear();toolEntries.clear();log.replaceChildren();
   log.append(el('starter-template').content.cloneNode(true));wiki.sync();
 }
 log.addEventListener('click',event=>{
@@ -94,7 +84,7 @@ log.addEventListener('click',event=>{
   const kind=button.dataset.starter;
   el('show-activity').checked=true;log.classList.remove('hide-activity');
   if(kind==='file'){
-    setAttachment(new File(['Workshop field notes\nThe marigold workshop meets in Studio 17.\nBring a pencil and a sketchbook.'],'field-notes.txt',{type:'text/plain'}));
+    docs.addSample('field-notes.txt','Workshop field notes\nThe marigold workshop meets in Studio 17.\nBring a pencil and a sketchbook.');
     prompt.value='Which room is the marigold workshop in? Cite the line in my notes.';
   }else if(kind==='think'){
     el('thinking').checked=true;prompt.value='If yesterday was two days before Friday, what day is today?';
@@ -157,6 +147,32 @@ function finishToolLog(stopped){
     entry.body.textContent='No result was returned.';entry.pending=false;
   }
 }
+function linkSources(root){
+  if(!wikiSources.size&&!turnDocuments?.versions.size)return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+  while(walker.nextNode())if(!walker.currentNode.parentElement.closest('a,button,pre,code'))nodes.push(walker.currentNode);
+  for(const node of nodes){
+    const fragment=document.createDocumentFragment();let end=0;
+    for(const match of node.data.matchAll(/\[(?:(D\d+):)?(\d+)(?:\s*[-–]\s*(?:(D\d+):)?(\d+))?\]/gi)){
+      const number=Number(match[2]),key=match[1]?.toUpperCase();
+      const last=match[4]?Number(match[4]):number;
+      if(match[4]&&(!key||match[3]&&match[3].toUpperCase()!==key||last<number))continue;
+      const doc=key&&turnDocuments?.allowed.get(key+':'+number);
+      if(doc&&last!==number){
+        const start=recordIndex(doc,number),end=recordIndex(doc,last);
+        if(end<start||end-start+1>turnDocuments.allowed.size)continue;
+        let complete=true;
+        for(let i=start;i<=end;i++)if(!turnDocuments.allowed.has(key+':'+doc.records[i].number)){complete=false;break;}
+        if(!complete)continue;
+      }
+      const source=!key&&wikiSources.get(number);
+      const link=doc?docs.citation(doc,number,last,turnDocuments.excerpts.get(key+':'+number)):source?wiki.citation(source,true):null;
+      if(!link)continue;
+      fragment.append(node.data.slice(end,match.index),link);end=match.index+match[0].length;
+    }
+    if(end){fragment.append(node.data.slice(end));node.replaceWith(fragment);}
+  }
+}
 function welcome(){
   el('workspace').hidden=true;el('welcome').hidden=false;el('conversation').hidden=false;el('benchmark').hidden=true;placeArt();
 }
@@ -181,11 +197,17 @@ function onWorkerMessage(data,selected){
         void revealChat(()=>{
           if(request!==readyRequest)return;
           el('welcome').hidden=true;el('workspace').hidden=false;placeArt();
-          status.textContent=data.check||'Ready';state('ready');
+          status.textContent=data.check||'Ready';state('ready');if(location.hash==='#challenge')docs.startChallenge();
           if(matchMedia('(pointer:fine)').matches && !document.querySelector('dialog[open]'))prompt.focus({preventScroll:true});
         },placeArt);
       }break;
+    case 'documentHits':
+      for(const hit of data.hits)docs.received(turnDocuments,hit.key,hit.passages);break;
+    case 'contextWindow':inspector.context(data.omitted);break;
+    case 'promptTrace':inspector.prefilled(data);break;
+    case 'decoderTrace':inspector.decoder(data);break;
     case 'status':
+      if(phase==='generating')inspector.progress(data.text);
       if(phase==='loading')progress(data.text);
       else status.textContent=data.text;
       break;
@@ -209,30 +231,42 @@ function onWorkerMessage(data,selected){
       if(data.name==='read_document' || data.name==='search_document')mark('reading','Reading file');
       else if(data.name==='search_wikipedia')mark('reading','Reading Wikipedia');
       else mark('tool','Using tool');art.burst(5);
+      const follow=log.scrollHeight-log.scrollTop-log.clientHeight<80;
       labelTool(toolEntry(data),label+' · '+(data.automatic?'running on this device…':'preparing call…'));
+      if(follow)log.scrollTop=log.scrollHeight;
       status.textContent=el('show-activity').checked?'Calling '+label+'…':'Working…';break;
     }
     case 'tool':{
       if(phase!=='generating' && phase!=='stopping')break;
       const label=toolLabels[data.name]??data.name;
-      recordTool(data);
+      const follow=log.scrollHeight-log.scrollTop-log.clientHeight<80;
+      recordTool(data);if(follow)log.scrollTop=log.scrollHeight;
       for(const source of data.sources??[])wikiSources.set(source.number,source);
       status.textContent=el('show-activity').checked?'Used '+label:'Working…';break;
     }
+    case 'answerRevision':response.update(data.text);response.flush();break;
     case 'piece':{
       if(phase==='stopping')break;
       const follow=log.scrollHeight-log.scrollTop-log.clientHeight<80;
       if(data.text)mark('writing','Writing');
-      response.append(data.text);count=data.count;status.textContent='Generating · '+count+' tokens';
+      response.append(data.text);inspector.piece(response.element);count=data.count;status.textContent='Generating · '+count+' tokens';
       if(follow)log.scrollTop=log.scrollHeight;break;
     }
     case 'done':case 'error':{
+      inspector.finish(data);
       finishToolLog(phase==='stopping');
       for(const view of thoughts.values())view.flush();
       response.flush();
-      if(response.data.length || response.element.closest('.message')?.querySelector('.activity'))history.push({role:'assistant',content:response.data});
+      if(response.data.length)history.push({role:'assistant',content:response.data});
       else{
-        response.element.closest('.message').remove();prompt.value=history.pop().content;log.lastElementChild?.remove();
+        const draft=history.pop()?.content??'';
+        if(!prompt.value.trim())prompt.value=draft;
+        const message=response.element.closest('.message');
+        if(message.querySelector('.activity')){
+          const note=document.createElement('small');note.className='tool-note';
+          note.textContent=data.type==='error'?'Reply failed · '+data.text:phase==='stopping'?'Stopped before an answer.':'The model returned no answer.';
+          message.append(note);
+        }else{message.remove();log.lastElementChild?.remove();}
       }
       const toolSummary=Array.from(toolEntries.values(),entry=>entry.summary.textContent+'. ').join('');
       el('chat-announcement').textContent=toolSummary+(response.data?'Whittle replied. '+response.data:data.text??data.reason);
@@ -247,23 +281,17 @@ function onWorkerMessage(data,selected){
           const sources=document.createElement('div');sources.className='wiki-sources';sources.setAttribute('aria-label','Retrieved Wikipedia articles');
           const label=document.createElement('small');label.textContent='Read the sources on this device';sources.append(label);
           for(const source of wikiSources.values())sources.append(wiki.citation(source));
-          // Link only verified source numbers in this answer. Archive titles and model text stay inert.
-          const walker=document.createTreeWalker(response.element,NodeFilter.SHOW_TEXT),nodes=[];
-          while(walker.nextNode())if(!walker.currentNode.parentElement.closest('a,button,pre,code'))nodes.push(walker.currentNode);
-          for(const node of nodes){
-            const fragment=document.createDocumentFragment();let end=0;
-            for(const match of node.data.matchAll(/\[(\d+)\]/g)){
-              const source=wikiSources.get(Number(match[1]));if(!source)continue;
-              fragment.append(node.data.slice(end,match.index),wiki.citation(source,true));end=match.index+match[0].length;
-            }
-            if(end){fragment.append(node.data.slice(end));node.replaceWith(fragment);}
-          }
           message.append(sources);
         }
+        linkSources(response.element);
+        if(turnDocuments?.allowed.size){
+          docs.linkQuotedLines(response.element,turnDocuments);message.append(docs.evidenceList(turnDocuments));
+        }
+        if(response.data)message.append(inspector.replyButton());
       }
       status.textContent=phase==='stopping'&&data.type==='done'?'Stopped':
         data.text??(data.reason+(data.count?' · '+data.count+(data.count===1?' token':' tokens'):'')+(data.count&&data.seconds?' · '+(data.count/data.seconds).toFixed(1)+' tok/s':''));
-      state('ready');prompt.focus({preventScroll:true});break;
+      state('ready');if(!document.querySelector('dialog[open]'))prompt.focus({preventScroll:true});break;
     }
     case 'fatal':fatal(data.text);break;
   }
@@ -312,24 +340,9 @@ el('show-activity').onchange=()=>{
   const hidden=!el('show-activity').checked;log.classList.toggle('hide-activity',hidden);
   if(hidden && phase==='generating' && (thoughts.size||toolEntries.size))status.textContent='Working…';
 };
-el('document-file').onchange=async()=>{
-  const chosen=el('document-file').files[0];if(!chosen || phase!=='ready')return;
-  const ticket=++attachmentTicket;
-  el('document-file').value='';el('attachment-error').hidden=true;
-  state('attaching');status.textContent='Reading '+chosen.name+' on this device…';
-  try{
-    const extracted=await prepareDocument(chosen);
-    if(ticket!==attachmentTicket)return;
-    setAttachment(extracted);status.textContent='Document ready';
-  }catch(error){
-    if(ticket!==attachmentTicket)return;
-    el('attachment-error').textContent=error.message;el('attachment-error').hidden=false;status.textContent='Could not read document';
-  }finally{if(ticket===attachmentTicket){state('ready');prompt.focus({preventScroll:true});}}
-};
-el('local-tools').addEventListener('change',()=>{
-  if(attachment)el('document-hint').textContent=attachment.file.name+(el('local-tools').checked?' · read locally with each message':' · file access off');
-});
-el('remove-document').onclick=forgetDocument;
+el('local-tools').addEventListener('change',docs.sync);
+el('privacy-challenge').onclick=()=>{el('privacy-dialog').close();if(phase==='ready')docs.startChallenge();};
+window.addEventListener('hashchange',()=>{if(location.hash==='#challenge'&&phase==='ready')docs.startChallenge();});
 reset.onclick=()=>{worker.postMessage({type:'reset'});clear();prompt.value='';status.textContent='Ready';state('ready');prompt.focus();};
 el('chat-form').onsubmit=async e=>{
   e.preventDefault();
@@ -340,13 +353,16 @@ el('chat-form').onsubmit=async e=>{
     return;
   }
   const text=prompt.value.trim();if(phase!=='ready'||!text)return;
+  const submittedAt=performance.now();
   // Capture the same edition IDs displayed in the composer before changing UI state.
   const settings={config:getChatSettings(),thinking:el('thinking').checked,tools:el('local-tools').checked};
   const ids=settings.tools?wiki.selected():[];
   el('chat-announcement').textContent='Whittle is responding on your device.';
-  history.push({role:'user',content:text});message('You',text);response=createAnswer(message('Whittle',''),log);
+  history.push({role:'user',content:text});message('You',text);response=createAnswer(message('Whittle',''),log,linkSources);
   prompt.value='';count=0;wikiSources.clear();thoughts.clear();toolEntries.clear();state('generating');
-  const turn={type:'generate',messages:history,attachment:settings.tools?attachment:null,settings};
+  inspector.start(text,response.element,submittedAt);docs.sent();
+  turnDocuments=settings.tools?docs.snapshot():null;
+  const turn={type:'generate',messages:history,documents:turnDocuments?.payload,settings};
   if(!ids.length){worker.postMessage(turn);return;}
 
   const controller=new AbortController();pendingSearch=controller;
@@ -368,7 +384,7 @@ el('chat-form').onsubmit=async e=>{
     const stopped=controller.signal.aborted;
     const result=stopped?'Wikipedia search cancelled.':error.message;
     recordTool({...call,cancelled:stopped,failed:!stopped,result});
-    history.pop();prompt.value=text;status.textContent=stopped?'Stopped':'Search failed. You can retry this question.';
+    inspector.finish({reason:stopped?'Stopped':'Search failed'});history.pop();if(!prompt.value.trim())prompt.value=text;status.textContent=stopped?'Stopped':'Search failed. You can retry this question.';
     el('chat-announcement').textContent=stopped?result:'Wikipedia search failed. '+result;state('ready');prompt.focus({preventScroll:true});
   }finally{
     controller.abort();
@@ -387,6 +403,7 @@ for(const button of document.querySelectorAll('[data-privacy]')){
 }
 el('close-privacy').onclick=()=>privacyDialog.close();
 function openLinkedGuide(){
+  el('challenge-landing').hidden=location.hash!=='#challenge';
   if(location.hash==='#privacy' && !privacyDialog.open)privacyDialog.showModal();
 }
 window.addEventListener('hashchange',openLinkedGuide);

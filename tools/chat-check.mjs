@@ -41,7 +41,7 @@ export async function checkChat(checkpointProof,observePaint=false) {
         if(gen){
           const n=Number(gen[1]);
           if(pieces.at(-1)?.n!==n)pieces.push({n,ms:t});
-          const content=q('#log').lastElementChild?.lastChild;
+          const content=q('#log .message:last-child[data-role=assistant] .answer');
           if(!firstVisible && content?.textContent){
             firstVisible=true;requestAnimationFrame(()=>{firstFrame=performance.now()-start;});
           }
@@ -56,7 +56,7 @@ export async function checkChat(checkpointProof,observePaint=false) {
           if(s.includes('retry')){reject(Error(s));return;}
           resolve({status:s,pieces,promptSteps,firstFrameMs:tabWasHidden?null:firstFrame,
             ...(observePaint?{firstTextPaintMs:tabWasHidden?null:firstTextPaintMs,firstTextPaintSource,paintRect,browserAnimationFrameMs:firstFrame}:{}),tabWasHidden,completionMs:t,
-            reply:q('#log').lastElementChild?.lastChild?.textContent??''});
+            reply:q('#log .message:last-child[data-role=assistant] .answer')?.textContent??''});
         }
       });
       observer.observe(status,{childList:true,subtree:true,characterData:true});
@@ -64,7 +64,7 @@ export async function checkChat(checkpointProof,observePaint=false) {
       if(paints){
         // A distinct block gives the answer its own text paint, separate from
         // the role label. The live Text node still receives every worker update.
-        const content=q('#log').lastElementChild.lastChild;
+        const content=q('#log .message:last-child[data-role=assistant] .answer');
         marked=document.createElement('div');marked.setAttribute('elementtiming','first-answer-text');
         content.before(marked);marked.append(content);
       }
