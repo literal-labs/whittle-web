@@ -4,13 +4,77 @@ Whittle runs a Qwen3.5 9B ternary language model in a browser worker on WebGPU. 
 
 To check this yourself, load the model, keep the tab open, disconnect and ask a new question. The calculator also works on its first use offline. **Try it offline** on the landing page and **Verify privacy** above chat open the same guide, including instructions for watching the browser's Network panel during a reply. [Open the privacy guide](http://localhost:8765/#privacy)
 
-## Run locally
+## First run on a new Mac
+
+This walkthrough follows the tested setup on an Apple Silicon Mac. You need access to this private GitHub repository and a copy of **`whittle-9b.whittlebin`** from the Whittle team. That file contains the model weights (2.47 GB). Git supplies the app, including its browser libraries and fonts. Python serves the files on your Mac and Chrome runs inference on your GPU.
+
+### 1. Get the app
+
+Install Google Chrome in **Applications**. Open **Terminal** and run `git --version` and `python3 --version`. If macOS offers to install its Command Line Tools, accept and let the installation finish. If Python is missing, install Python 3 for macOS. [Chrome installer](https://www.google.com/chrome/) · [Python installer](https://www.python.org/downloads/macos/)
+
+```sh
+git clone https://github.com/literal-labs/whittle-web.git
+cd whittle-web
+```
+
+Run the remaining commands from this folder. If Git reports “Repository not found”, open the repository in a browser signed in to your Literal Labs GitHub account to confirm access. Use that same account for Git. [Repository](https://github.com/literal-labs/whittle-web)
+
+### 2. Put the model where Whittle can find it
+
+Save the team's `whittle-9b.whittlebin` in **Downloads**, then run the following. The last command checks every byte against the expected release and should print `whittle-9b.whittlebin: OK`.
+
+```sh
+mkdir -p ~/whittle-bench/models
+cp -n ~/Downloads/whittle-9b.whittlebin ~/whittle-bench/models/
+(cd ~/whittle-bench/models && echo '10983aac71a78452dae9380f161e6a3a9adb54a9d2afc9aece42ede6d2a09331  whittle-9b.whittlebin' | shasum -a 256 -c -)
+```
+
+If the checksum fails, ask for a fresh copy and replace the file in `~/whittle-bench/models/`. Allow several GB of free disk space for the model and Chrome's saved copy. If you are waiting for the model, you can still do step 3 and open **Check my device**.
+
+### 3. Start chat and check your first answer
 
 ```sh
 python3 tools/serve.py --port 8765
 ```
 
-Open [Whittle on localhost](http://localhost:8765/). **Download model** streams the 2.47 GB Whittle 9B checkpoint from the local server, verifies its SHA-256 in a worker and saves it in browser storage. Later visits offer **Open saved model**. **Choose local file** also accepts the dense Dovetail benchmark checkpoint when available. The default download uses `~/whittle-bench/models/whittle-9b.whittlebin`. Pass `--model PATH` to serve that release file from another location.
+Leave that Terminal window open. Go to [Whittle on localhost](http://localhost:8765/) in Chrome.
+
+1. Choose **Check my device**. Look for a WebGPU adapter. If Chrome cannot find one, enable graphics acceleration in Chrome's system settings and relaunch it.
+2. Choose **Download model**. This copies the release file from your local Python server into browser storage and verifies its checksum. Wait for the chat box. Future visits offer **Open saved model**.
+3. Open **More examples → Try the calculator**. The answer to 48,213 × 7,919 is **381,798,747**. Open the calculator entry in the reply to see the arithmetic that actually ran.
+4. Open **Model details** below chat to see the selected runtime and GPU check. To try a private document, drop a text file into chat, choose a suggested question and click a citation to open its source.
+
+Press **Control-C** in Terminal to stop the server. If port 8765 is already in use, run the command with `--port 8767` and open `http://localhost:8767/`. If **Download model** reports a missing file, check step 2 or use **Choose local file** and select your checkpoint directly.
+
+If you only need chat, you're ready. The next two sections reproduce the optional Wikipedia and release-test setup.
+
+### 4. Add offline Wikipedia
+
+A fresh clone leaves the Wikipedia archives on the publisher's server. Open another Terminal in the repository folder and run these commands to download the two editions used in the tests (350 MB combined). The final two lines should each report `OK`.
+
+```sh
+curl -fL --retry 2 -o knowledge/wikipedia_en_physics_mini_2026-10.zim https://download.kiwix.org/zim/wikipedia/wikipedia_en_physics_mini_2026-10.zim
+curl -fL --retry 2 -o knowledge/wikipedia_en_top_mini_2026-09.zim https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_mini_2026-09.zim
+echo 'b7c409786d17cbaee9fb8d8baa9d7f9210747240d482cd98ba4b518796ff710c  knowledge/wikipedia_en_physics_mini_2026-10.zim' | shasum -a 256 -c -
+echo '9e75b5f03b4ff61864772d811bd9715c9cdc27a429229abb779aaa3cc3aa8e05  knowledge/wikipedia_en_top_mini_2026-09.zim' | shasum -a 256 -c -
+```
+
+In chat, open **Options → Wikipedia**, choose **Download & use** on Physics, then choose its sample question. The app copies the edition from localhost into this browser. Click a source beneath the answer to read the article offline. If Kiwix has rotated an edition out of its catalog, ask the team for the exact filename above and verify the checksum. Git ignores these downloads and the model weights.
+
+### 5. Reproduce the release check
+
+For this step install Node.js 22 or newer. Run `node --version` and `make --version` in Terminal. On macOS, `make` comes with the Command Line Tools from step 1. Keep Chrome in `/Applications/Google Chrome.app`, the model in the step 2 folder and both Wikipedia files in `knowledge/`. [Node.js installer](https://nodejs.org/en/download)
+
+```sh
+make check
+make verify-gate
+```
+
+`make check` starts its own server and disposable Chrome profile, takes them offline for inference, and exercises all **192 example configurations** with the real model. Leave it running until it prints `Release gate passed all 192 configurations`. A successful run writes the answers, tool calls and citation checks to the release report. `make verify-gate` is the quick check that the saved report matches the current app and test code. [Release report](bench/results/private-workspace/example-matrix.json)
+
+## Chat controls and other launch options
+
+Pass `--model PATH` to serve the release file from a different location. **Choose local file** also accepts the dense Dovetail benchmark checkpoint when available.
 
 The animated low-bit carving responds to pointer and keyboard input, download progress and GPU loading. It becomes a small live mark in chat and respects reduced-motion preferences. Chat appears when the engine is ready. Enter sends and Shift-Enter adds a line. **Stop** interrupts a turn. **New chat** clears the conversation and keeps the loaded model. **Model details** shows the selected engine and checkpoint.
 
@@ -44,7 +108,7 @@ The experimental editor is available with `?documentEditor=1` under **File optio
 
 Click the wooden W to look inside the latest reply, or choose **Inspect reply** beneath an earlier answer. The inspector shows prompt tokens actually evaluated, the observed time to visible answer text and the engine’s real draft decisions. Chrome paint timing is preferred. A visible animation-frame estimate is identified when available. Replies that use direct sampling can replay their initial streamed text instead.
 
-To run functional checks offline, use the following command with Node 22+, Chrome with hardware WebGPU, the local 9B checkpoint and both shipped ZIMs. The runner starts its own origin, closes it before chat, and writes reports and screenshots to the chosen output directory.
+To run selected functional checks offline, use Node 22+, Chrome with hardware WebGPU, the local 9B checkpoint and the ZIMs downloaded in step 4. The runner starts its own origin, closes it before chat, and writes reports and screenshots to the chosen output directory.
 
 ```sh
 node tools/check-offline-workspace.mjs --saved-model --out /tmp/whittle-offline-check

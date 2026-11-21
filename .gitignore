@@ -1,0 +1,11 @@
+# Downloaded offline Wikipedia editions (including split archives).
+*.zim
+*.zim??
+
+# Model checkpoints are supplied separately.
+*.whittlebin
+*.gguf
+*.safetensors
+
+node_modules/
+.DS_Store
