@@ -13,15 +13,21 @@ export async function checkTrainJourney(thinking=false){
   });
   observer.observe(el('log'),{childList:true,subtree:true});
   el('thinking').checked=thinking;
-  if(el('challenge-guide').hidden)document.querySelector('[data-challenge]').click();
-  for(const [price,total] of [['21','63'],['27','81']]){
-    el('challenge-action').click();
-    await wait(()=>el('reader-fields').querySelector('[contenteditable=true]'));
-    assert(getSelection().anchorNode?.parentElement.closest('td')?.cellIndex===1,'Fare cell missing');
-    document.execCommand('insertText',false,price);
-    await wait(()=>!el('reader-undo').disabled);
-    el('reader-save').click();await wait(()=>!el('source-reader').open);
-    el('challenge-action').click();
+  if(!el('source-chips').children.length)document.querySelector('[data-challenge]').click();
+  const question=el('prompt').value;
+  assert(question.includes('Which train')&&!el('submit').disabled&&!el('source-reader').open,'Sample must open ready to send');
+  for(const [price,total] of [['18','54'],['27','81']]){
+    if(transcript.length){
+      el('source-chips').lastElementChild.click();el('reader-options').open=true;
+      const picker=el('document-file'),click=picker.click;picker.click=()=>{};
+      try{el('reader-replace').click();}finally{picker.click=click;}
+      const transfer=new DataTransfer();
+      transfer.items.add(new File(['Train,Single fare per person (GBP)\nJuniper,27\nRowan,12'],'Fares.csv'));
+      picker.files=transfer.files;picker.dispatchEvent(new Event('change'));
+      await wait(()=>el('source-reader').open&&!el('prompt').disabled);
+      el('reader-close').click();el('prompt').value=question;el('prompt').dispatchEvent(new Event('input'));
+    }
+    el('submit').click();
     await wait(()=>!el('prompt').disabled);
     const msg=el('log').lastElementChild,answer=msg.querySelector(':scope > .answer')?.textContent;
     const tools=[...msg.querySelectorAll('.tool-receipt')].map(n=>n.textContent);
@@ -43,8 +49,8 @@ export async function checkTrainJourney(thinking=false){
   observer.disconnect();
   assert(streamedCitation,'No clickable document citation appeared during generation');
   const old=el('log').querySelector('.message[data-role=assistant] .doc-citation[title*="Fares.csv"]');
-  old.click();assert(el('reader-meta').textContent.includes('Earlier source'),'Old revision missing');
-  assert(el('reader-pages').querySelector('[data-highlight]').textContent.includes('21'),'Old price changed');
+  old.click();assert(el('prior-source').innerText.includes('Earlier source'),'Old revision missing');
+  assert(el('reader-pages').querySelector('[data-highlight]').textContent.includes('18'),'Old price changed');
   el('reader-close').click();
   el('chat-art').click();await wait(()=>el('inspect-facts').textContent.includes('Complete'));
   const inspector=el('inspect-facts').innerText;
@@ -153,25 +159,30 @@ export async function checkDocumentPreviews(){
   open('Directions.docx');assert(el('reader-edit').hidden,'Word preview offered lossy editing');assert(el('reader-pages').querySelector('strong')?.textContent==='Travel notes','Word heading lost');assert(el('reader-pages').querySelector('table tbody td')?.textContent==='Cedar','Word table lost');await close();
   open('Arrival.odt');assert(el('reader-pages').querySelector('strong')?.textContent==='Arrival','ODT heading lost');assert(el('reader-pages').querySelector('table tbody td')?.textContent==='Lobby','ODT table lost');await close();
   open('Plan.tsv');assert(el('reader-pages').querySelector('tbody tr td:last-child').textContent==='Gate A\nUpper floor','Multiline table row split');
-  el('reader-edit').click();
-  await wait(()=>el('reader-fields').querySelector('.ProseMirror td p'));
-  const service=el('reader-fields').querySelector('.ProseMirror td p');
-  const selection=getSelection(),range=document.createRange();range.selectNodeContents(service);selection.removeAllRanges();selection.addRange(range);
-  document.execCommand('insertText',false,'Cedar');
-  await wait(()=>!el('reader-undo').disabled);
-  el('reader-undo').click();assert(service.textContent==='Juniper','Cell undo failed');
-  el('reader-redo').click();assert(service.textContent==='Cedar','Cell redo failed');
-  await attach([file('New.txt','Another source')]);
-  assert(el('source-reader').open&&service.textContent==='Cedar'&&!el('source-chips').textContent.includes('New.txt'),'Attaching a file discarded an unsaved edit');
-  el('reader-save').click();await wait(()=>!el('source-reader').open);
-  open('Plan.tsv');assert(el('reader-pages').querySelector('tbody tr td:last-child').textContent==='Gate A\nUpper floor','Editing another cell erased a line break');await close();
+  const experimental=new URLSearchParams(location.search).get('documentEditor')==='1';
+  if(experimental){
+    el('reader-edit').click();
+    await wait(()=>el('reader-fields').querySelector('.ProseMirror td p'));
+    const service=el('reader-fields').querySelector('.ProseMirror td p');
+    const selection=getSelection(),range=document.createRange();range.selectNodeContents(service);selection.removeAllRanges();selection.addRange(range);
+    document.execCommand('insertText',false,'Cedar');
+    await wait(()=>!el('reader-undo').disabled);
+    el('reader-undo').click();assert(service.textContent==='Juniper','Cell undo failed');
+    el('reader-redo').click();assert(service.textContent==='Cedar','Cell redo failed');
+    await attach([file('New.txt','Another source')]);
+    assert(el('source-reader').open&&service.textContent==='Cedar'&&!el('source-chips').textContent.includes('New.txt'),'Attaching a file discarded an unsaved edit');
+    el('reader-save').click();await wait(()=>!el('source-reader').open);
+    open('Plan.tsv');assert(el('reader-pages').querySelector('tbody tr td:last-child').textContent==='Gate A\nUpper floor','Editing another cell erased a line break');await close();
+  }else{assert(el('reader-edit').hidden,'Editor exposed in normal chat');await close();}
   open('Long.txt');el('reader-next').click();el('reader-pages').scrollTop=100;const top=el('reader-pages').scrollTop;await close();
   open('Long.txt');assert(el('reader-range').textContent.startsWith('49–96')&&el('reader-pages').scrollTop===top,'Lost reading position');await close();
-  open('Long.txt');el('reader-edit').click();
-  await wait(()=>el('reader-fields').querySelector('.ProseMirror p'));document.execCommand('insertText',false,'Local draft ');
-  await wait(()=>!el('reader-undo').disabled);el('reader-discard').click();
-  assert(!el('reader-pages').textContent.includes('Local draft'),'Discard saved a text edit');await close();
-  await attach([file('Notes.md','# Example')]);open('Notes.md');assert(el('reader-edit').hidden,'Experimental Markdown editing exposed');await close();
+  if(experimental){
+    open('Long.txt');el('reader-edit').click();
+    await wait(()=>el('reader-fields').querySelector('.ProseMirror p'));document.execCommand('insertText',false,'Local draft ');
+    await wait(()=>!el('reader-undo').disabled);el('reader-discard').click();
+    assert(!el('reader-pages').textContent.includes('Local draft'),'Discard saved a text edit');await close();
+  }
+  await attach([file('Notes.md','# Example')]);open('Notes.md');assert(el('reader-edit').hidden===!experimental,'Unexpected Markdown editing state');await close();
   open('Schedule.pdf');assert(el('reader-edit').hidden,'Original PDF offered lossy editing');assert(el('reader-pages').innerText.includes('Page 2')&&el('reader-pages').innerText.includes('platform'),'Missing PDF text');
   el('pdf-toggle').click();await wait(()=>el('pdf-status').textContent==='Page 1 of 2');
   el('pdf-next').click();await wait(()=>el('pdf-status').textContent==='Page 2 of 2');const c=el('pdf-view').querySelector('canvas');
@@ -182,7 +193,7 @@ export async function checkDocumentPreviews(){
   const picker=el('document-file'),click=picker.click;picker.click=()=>{};
   try{el('reader-replace').click();}finally{picker.click=click;}
   await attach([file('Replacement.tsv','Name\tNote\nJuniper\tNew gate')]);
-  assert(el('reader-title').textContent==='Replacement.tsv'&&el('reader-pages').textContent.includes('New gate')&&el('reader-meta').textContent.includes('Revision 3'),'Replace did not update the active source');
+  assert(el('reader-title').textContent==='Replacement.tsv'&&el('reader-pages').textContent.includes('New gate')&&el('reader-meta').textContent.includes(experimental?'Revision 3':'Revision 2'),'Replace did not update the active source');
   el('reader-remove').click();await wait(()=>!el('source-reader').open);
   assert(!el('source-chips').textContent.includes('Replacement'),'Removed source still attached');
   el('reset').click();el('thinking').checked=false;await attach([file('Schedule.pdf',pdfFixture())]);

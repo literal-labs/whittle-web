@@ -324,3 +324,9 @@ Replaced the generated table of input fields and the raw document textarea with 
 PDF and Office files use their original preview and replacement flows. Markdown and structured source editing are opt-in with `?documentEditor=1`. Large or irregular documents stay in the reader. The bundle is cached with the offline shell and the editing code is imported on first use.
 
 Verified actual typing, cell selection, Tab, undo, redo and keyboard save in fresh Chrome at 390 and 1280 CSS pixels. Also checked visibility of the source-editor flag and typed a new paragraph into a text document. The functional checks exercise multiline table fields, preservation of unsaved edits, cancellation, read-only Office and PDF previews and revision-specific citations. Throughput benchmarking remained paused.
+
+## A single question for the file example
+
+The reported desktop screenshot showed both files in three places and offered Edit fare and Send at the same time. Removed the guided fare-editing sequence. The sample now attaches the two documents, prefills one question and enables Send. File options and chat options open on request. A citation opens a single modal preview at all screen sizes. The editor is opt-in. Successful multi-tool document replies fold their receipts into one expandable summary.
+
+The real-model offline check answered the sample correctly with Thinking on and off, opened the cited schedule and fare, and kept the original citation after replacing the fare file. Chrome recorded zero external requests. Enter and Escape opened and closed the preview and restored focus at 320, 390, 768 and 1280 CSS pixels. Viewing the narrow screenshot revealed a clipped last line of the question; the composer now fits the complete prompt. [Desktop sample](bench/results/private-workspace/screens/sample-ready-1280.png) · [Phone sample](bench/results/private-workspace/screens/sample-ready-390.png)

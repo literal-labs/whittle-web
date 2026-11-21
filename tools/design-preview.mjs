@@ -49,6 +49,7 @@ function showExample(kind){
 }
 el('reset').onclick=showStarters;
 el('log').addEventListener('click',event=>{
+  if(event.target.closest('[data-challenge]')){window.top.location.href=new URL('#challenge',root).href;return;}
   const starter=event.target.closest('[data-starter]');if(starter)showExample(starter.dataset.starter);
 });
 el('status').textContent='Design preview · recorded conversation';

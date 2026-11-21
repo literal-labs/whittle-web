@@ -43,7 +43,7 @@ let worker,phase='empty',history=[],response,count=0,request=0,transfer,thoughts
 let cached=false,turnDocuments=null,fromDownload=false,loadPosition=0;
 const updateStorage=installLocalSetup(refreshCache);
 let releaseSaved;
-const docs=installDocuments({ready:()=>phase==='ready',savedModel:()=>Boolean(releaseSaved),enableTools(){el('local-tools').checked=true;wiki.sync();},
+const docs=installDocuments({ready:()=>phase==='ready',enableTools(){el('local-tools').checked=true;wiki.sync();},
   changed(busy){state(busy?'attaching':'ready');status.textContent=busy?'Reading files on this device…':'Files ready';}});
 const inspector=installInspector();
 function mark(stage,label){
@@ -74,7 +74,13 @@ function progress(label,fraction=null){
   const meter=el('transfer-meter');
   loadPosition=transferPosition(label,fraction,fromDownload,loadPosition);meter.value=loadPosition;meter.setAttribute('aria-valuetext',label);
 }
+function showChatOptions(open){
+  el('chat-options').hidden=!open;
+  el('options-toggle').setAttribute('aria-expanded',String(open));
+}
+el('options-toggle').onclick=()=>showChatOptions(el('chat-options').hidden);
 function clear(){
+  showChatOptions(false);
   el('chat-announcement').textContent='';history=[];turnDocuments=null;wikiSources.clear();docs.clear();inspector.clear();thoughts.clear();toolEntries.clear();log.replaceChildren();
   log.append(el('starter-template').content.cloneNode(true));wiki.sync();
 }
@@ -137,14 +143,30 @@ function recordTool(data){
   const short=outcome.length>112?outcome.slice(0,111)+'…':outcome;
   labelTool(entry,label+' · '+short+' · '+origin);
   entry.body.textContent=args+'\n\n'+(data.cancelled?'Status':'Result')+'\n'+data.result;
-  entry.pending=false;
+  entry.failed=data.failed||data.cancelled;entry.pending=false;
 }
 function finishToolLog(stopped){
   for(const entry of toolEntries.values()){
     if(!entry.pending)continue;
-    const outcome=stopped?'cancelled':'incomplete';
+    entry.failed=true;const outcome=stopped?'cancelled':'incomplete';
     labelTool(entry,(toolLabels[entry.name]??entry.name)+' · '+outcome);
     entry.body.textContent='No result was returned.';entry.pending=false;
+  }
+  if(stopped||toolEntries.size<2||!turnDocuments?.versions.size)return;
+  const entries=[...toolEntries.values()];
+  if(entries.some(e=>e.failed))return;
+  const reads=entries.filter(e=>e.name==='read_document').length;
+  if(!reads)return;
+  const summary=document.createElement('summary'),group=document.createElement('details');
+  group.className='tool-group';
+  summary.textContent=['Read '+reads+' '+(reads===1?'file':'files'),
+    ...new Set(entries.filter(e=>e.name!=='read_document').map(e=>toolLabels[e.name]??e.name))].join(' · ');
+  group.append(summary);
+  entries[0].compact.before(group);
+  for(const e of entries){
+    const details=e.body.parentElement;
+    if(details.open||details.contains(document.activeElement))group.open=true;
+    group.append(e.compact,details);
   }
 }
 function linkSources(root){
@@ -197,8 +219,8 @@ function onWorkerMessage(data,selected){
         void revealChat(()=>{
           if(request!==readyRequest)return;
           el('welcome').hidden=true;el('workspace').hidden=false;placeArt();
-          status.textContent=data.check||'Ready';state('ready');if(location.hash==='#challenge')docs.startChallenge();
-          if(matchMedia('(pointer:fine)').matches && !document.querySelector('dialog[open]'))prompt.focus({preventScroll:true});
+          el('gpu-check').textContent=data.check||'Ready';status.textContent='';state('ready');if(location.hash==='#challenge')docs.startChallenge();
+          if(location.hash!=='#challenge'&&matchMedia('(pointer:fine)').matches && !document.querySelector('dialog[open]'))prompt.focus({preventScroll:true});
         },placeArt);
       }break;
     case 'documentHits':
@@ -285,7 +307,8 @@ function onWorkerMessage(data,selected){
         }
         linkSources(response.element);
         if(turnDocuments?.allowed.size){
-          docs.linkQuotedLines(response.element,turnDocuments);message.append(docs.evidenceList(turnDocuments));
+          docs.linkQuotedLines(response.element,turnDocuments);
+          (message.querySelector('.tool-group')??message).append(docs.evidenceList(turnDocuments));
         }
         if(response.data)message.append(inspector.replyButton());
       }
@@ -341,7 +364,7 @@ el('show-activity').onchange=()=>{
   if(hidden && phase==='generating' && (thoughts.size||toolEntries.size))status.textContent='Working…';
 };
 el('local-tools').addEventListener('change',docs.sync);
-el('privacy-challenge').onclick=()=>{el('privacy-dialog').close();if(phase==='ready')docs.startChallenge();};
+el('privacy-challenge').onclick=()=>{el('privacy-dialog').close();if(location.hash==='#challenge'&&phase==='ready')docs.startChallenge();};
 window.addEventListener('hashchange',()=>{if(location.hash==='#challenge'&&phase==='ready')docs.startChallenge();});
 reset.onclick=()=>{worker.postMessage({type:'reset'});clear();prompt.value='';status.textContent='Ready';state('ready');prompt.focus();};
 el('chat-form').onsubmit=async e=>{
@@ -353,6 +376,7 @@ el('chat-form').onsubmit=async e=>{
     return;
   }
   const text=prompt.value.trim();if(phase!=='ready'||!text)return;
+  showChatOptions(false);
   const submittedAt=performance.now();
   // Capture the same edition IDs displayed in the composer before changing UI state.
   const settings={config:getChatSettings(),thinking:el('thinking').checked,tools:el('local-tools').checked};
@@ -360,7 +384,7 @@ el('chat-form').onsubmit=async e=>{
   el('chat-announcement').textContent='Whittle is responding on your device.';
   history.push({role:'user',content:text});message('You',text);response=createAnswer(message('Whittle',''),log,linkSources);
   prompt.value='';count=0;wikiSources.clear();thoughts.clear();toolEntries.clear();state('generating');
-  inspector.start(text,response.element,submittedAt);docs.sent();
+  inspector.start(text,response.element,submittedAt);
   turnDocuments=settings.tools?docs.snapshot():null;
   const turn={type:'generate',messages:history,documents:turnDocuments?.payload,settings};
   if(!ids.length){worker.postMessage(turn);return;}

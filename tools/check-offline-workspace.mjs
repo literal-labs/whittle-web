@@ -116,6 +116,14 @@ try{
     const png=await page('Page.captureScreenshot',{format:'png'});
     await writeFile(join(opt.out,'screens',name+'.png'),Buffer.from(png.data,'base64'));
   }
+  if(checks.has('design')){
+    await wait("!document.querySelector('.handoff-overlay,.chat-arriving,.handoff-prepare')");
+    for(const width of [390,1280]){
+      await page('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+      assert(await ev("document.getElementById('prompt').scrollHeight<=document.getElementById('prompt').clientHeight+1"),'Suggested question is clipped');
+      await shot('sample-ready-'+width);
+    }
+  }
   if(checks.has('train')){
     await run('train',checkTrainJourney,false);
     if(checks.has('design')){
@@ -154,7 +162,7 @@ try{
       await page('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
       await wait("!document.getElementById('source-reader').open");
       metrics.focusRestored=await ev("document.activeElement.matches('.source-chip')");assert(metrics.focusRestored);
-      metrics.layout=width>=1050?'Side by side':'Modal sheet';
+      metrics.layout='Modal preview';
       report.checks.design.push(metrics);
     }
   }
