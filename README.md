@@ -59,7 +59,7 @@ echo 'b7c409786d17cbaee9fb8d8baa9d7f9210747240d482cd98ba4b518796ff710c  knowledg
 echo '9e75b5f03b4ff61864772d811bd9715c9cdc27a429229abb779aaa3cc3aa8e05  knowledge/wikipedia_en_top_mini_2026-09.zim' | shasum -a 256 -c -
 ```
 
-In chat, open **Options → Wikipedia**, choose **Download & use** on Physics, then choose its sample question. The app copies the edition from localhost into this browser. Click a source beneath the answer to read the article offline. If Kiwix has rotated an edition out of its catalog, ask the team for the exact filename above and verify the checksum. Git ignores these downloads and the model weights.
+In chat, open **Options → Add Wikipedia**, choose **Download & use** on Physics, then choose its sample question. The app copies the edition from localhost into this browser. Click a source beneath the answer to read the article offline. If Kiwix has rotated an edition out of its catalog, ask the team for the exact filename above and verify the checksum. Git ignores these downloads and the model weights.
 
 ### 5. Reproduce the release check
 
