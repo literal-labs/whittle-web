@@ -42,7 +42,7 @@ function verify(report,digest){
   assert.equal(report.checks.liveStarters.length,7);
   assert.equal(report.checks.fileJourney.length,6);
   for(const name of ['conversations','alternateConversation']){
-    assert.deepEqual(report.checks[name].failures,[]);assert.equal(report.checks[name].turns.length,7);
+    assert.deepEqual(report.checks[name].failures,[]);assert.equal(report.checks[name].turns.length,8);
   }
 }
 const args=process.argv.slice(2);

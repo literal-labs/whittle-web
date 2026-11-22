@@ -53,7 +53,11 @@ export async function checkConversations(variation=0){
   expect(money(change,group*revised)&&money(change,group*fare)&&change.citations.some(c=>c.text?.includes(String(revised)))&&change.citations.some(c=>c.label.includes('earlier')&&c.text?.includes(String(fare))),'Revision comparison');
   if(oldLink){oldLink.click();expect(el('prior-source').textContent.includes('Earlier')&&el('reader-pages').querySelector('[data-highlight]')?.textContent.includes(String(fare)),'Earlier citation lost');el('reader-close').click();}
   const missing=await ask(variation?'What carriage is printed on our tickets?':'Which platform should we wait on?');
-  expect(/not |no |missing|doesn.t|don.t|cannot|unknown|isn.t|unspecified/i.test(missing.answer)&&!/(?:platform|carriage)\s+(?:number\s+)?\d/i.test(missing.answer),'Missing platform invented');
+  expect(/not |no |missing|doesn.t|don.t|cannot|unknown|isn.t|unspecified/i.test(missing.answer)&&!/(?:platform|carriage)\s+(?:number\s+)?\d/i.test(missing.answer),'Missing ticket detail invented');
+  const detail=variation?'Coach':'Platform',value=variation?'C7':'4B';
+  await files([['Tickets.csv','Service,Single fare per person (GBP),'+detail+'\n'+service+','+revised+','+value+'\nLinden,9,8A']],true);
+  const present=await ask(variation?'What carriage is printed on the Bracken ticket?':'Which platform does Sorrel use?');
+  expect(present.answer.includes(value)&&!present.answer.includes('8A')&&present.citations.some(c=>c.text?.includes(service)&&c.text?.includes(value)),'Available ticket detail or its row citation missing');
   const unrelated=await ask(variation?'Switching topics: what is 34 plus 29?':'Separate question: what is 23 plus 19?');
   expect(unrelated.answer.includes(variation?'63':'42')&&!unrelated.citations.length&&!/train|fare|tickets\.csv/i.test(unrelated.answer),'New topic contaminated by documents');
   el('reset').click();

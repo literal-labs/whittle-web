@@ -91,7 +91,7 @@ async function generate(messages,maxTokens=256) {
 }
 
 async function readDocumentSet(documents,question,pricing){
-  const evidence=[],calculations=[],procedures=[],excerpts=[],timingRows=[],tables=new Map(),totals=new Map(),changes=[];
+  const evidence=[],calculations=[],procedures=[],excerpts=[],timingRows=[],tableHeaders=[],tables=new Map(),totals=new Map(),changes=[];
   const comparing=documents.some(d=>d.historical);
   const budget=Math.min(3600,Math.floor(9600/documents.length));
   for(const [i,doc] of documents.entries()){
@@ -104,6 +104,9 @@ async function readDocumentSet(documents,question,pricing){
         sourceCache.set(doc.key,version);
       }
       const passages=selectPassages(version,question,budget);
+      if(version.separator&&passages[0]?.number===version.records[0].number){
+        tableHeaders.push(safeToolText(doc.name+' ['+doc.key+':'+passages[0].number+']: '+passages[0].excerpt));
+      }
       if(comparing&&version.separator){
         const rows=passages.filter(p=>p.number!==version.records[0].number&&!p.excerpt.includes('…')).map(p=>recordAt(version,p.number));
         const counts=new Map(rows.map(r=>[r.cells[0],0]));
@@ -154,7 +157,7 @@ async function readDocumentSet(documents,question,pricing){
     }
   }
   if(calculations.length)evidence.push(...arrivalComparisons(timingRows));
-  return {evidence,procedures,excerpts,changes};
+  return {evidence,procedures,excerpts,changes,tableHeaders};
 }
 
 function conciseReference(messages,question){
@@ -185,7 +188,8 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
     // instructions. Rebuild the turn from the original question and sources.
     const articles=wiki?.sources?.length?'\nSupplementary Wikipedia excerpts:\n<wikipedia>\n'+safeToolText(wikipediaResult(wiki.sources))+'\n</wikipedia>':'';
     const wikiHint=wikiIds.length&&/\bwikipedia\b/i.test(question)?'\nIf the user asks you to look something up in Wikipedia, call search_wikipedia before answering. Use the relevant name or subject from the files as the query. Cite file facts with document markers and article facts with article numbers.':'';
-    const field=messages.length>1&&/^(?:which|what)\s+([\p{L}-]+)\b/iu.exec(question)?.[1];
+    const fieldQuery=messages.length>1||(read.tableHeaders.length&&!/\band\b|[;\n]/i.test(question));
+    const field=fieldQuery&&/^(?:which|what)\s+([\p{L}-]+)\b/iu.exec(question)?.[1];
     const attribute=field&&!/^(?:is|are|about|if|would|was|changed|did|should|can|will)$/i.test(field);
     if(documents.some(d=>d.historical)){
       const diff=read.changes.length?'\nChanges found in matching rows:\n'+read.changes.join('\n'):'';
@@ -195,8 +199,10 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
     }else if(attribute){
       const supplied=read.excerpts.some(s=>s.toLowerCase().includes(field.toLowerCase()));
       const history=supplied?input.slice(0,-1):[];
+      const headers=read.tableHeaders.length?'\nTable column headings in source order:\n'+read.tableHeaders.join('\n'):'';
+      const lookup=supplied?'':('\nThe retrieved text has no literal mention of “'+field+'”. Only give a value if an equivalent heading or explicit statement identifies it.');
       input=[...history,{role:'user',content:'Read these quoted file records.\n<documents>\n'+fileEvidence+'\n</documents>\n'+question+
-        '\nGive just the requested detail if supported by the records. Otherwise say the files do not specify it. Do not restate the trip or previous answers.'}];
+        headers+lookup+'\nAnswer only the question. A cell describes the field in its own column heading. If the records give the requested detail, cite its exact row or line. If they give other details only, say the requested detail is unspecified in the available records.'}];
     }else{
       const followup=messages.length>1?'\nAnswer only the latest question. For a revision comparison, identify the same item in both versions. Use both calculator totals and cite each version with its own marker.':'';
       input=[...input.slice(0,-1),{role:'user',content:question+articles+'\n\n'+instructions+'\n<documents>\n'+fileEvidence+'\n</documents>'+procedureHint+wikiHint+followup}];
