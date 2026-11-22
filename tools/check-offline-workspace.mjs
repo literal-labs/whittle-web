@@ -112,6 +112,10 @@ async function checkPage(){
     await ev("document.querySelector('[data-wikipedia]').click()");
     assert.equal(await ev("document.querySelectorAll('#wiki-packs .wiki-primary').length"),2);
     assert(await ev("document.getElementById('wiki-library').open"));
+    const hashes=await ev("import('./bench/panel.mjs').then(m=>m.sourceHashes([],true))");
+    assert(Object.keys(hashes).length>0);
+    for(const [path,hash] of Object.entries(hashes))assert.equal(hash,files[path],path);
+    report.checks.benchmarkSourceHashes=Object.keys(hashes).length;
     report.checks.shell='Offline landing page, device dialog and both Wikipedia editions';
     return;
   }
@@ -124,7 +128,8 @@ async function checkPage(){
   report.modelSource=opt['saved-model']?'Saved model reopened':'Local checkpoint file';
   console.log('Origin stopped. Chat ready:',report.runtime);
   async function run(name,fn,...args){
-    report.checks[name]=await ev('('+fn.toString()+')(...'+JSON.stringify(args)+')');console.log(name,'passed');
+    report.checks[name]=await ev('('+fn.toString()+')(...'+JSON.stringify(args)+')');
+    console.log(name,report.checks[name]?.failures?.length?'failed':'passed');
   }
   async function shot(name){
     if(!opt.out)return;
@@ -193,9 +198,7 @@ async function checkPage(){
   }
   if(checks.has('conversations')){
     await run('conversations',checkConversations,0);
-    assert.deepEqual(report.checks.conversations.failures,[],JSON.stringify(report.checks.conversations));
     await run('alternateConversation',checkConversations,1);
-    assert.deepEqual(report.checks.alternateConversation.failures,[],JSON.stringify(report.checks.alternateConversation));
   }
   if(checks.has('matrix')){
     report.checks.buttons=await ev('('+checkStarterButtons.toString()+')('+JSON.stringify(exampleQuestions)+')');
@@ -295,6 +298,9 @@ try{
   assert.deepEqual(report.errors,[]);assert.deepEqual(report.externalRequests,[]);assert.deepEqual(report.unexpectedRequests,[]);
   if(opt.out){await mkdir(opt.out,{recursive:true});await writeFile(join(opt.out,'checks.json'),JSON.stringify(report,null,2)+'\n');}
   else console.log(JSON.stringify(report,null,2));
+  for(const name of ['conversations','alternateConversation']){
+    if(report.checks[name])assert.deepEqual(report.checks[name].failures,[],name+' failed');
+  }
 }finally{
   socket?.close();chrome.kill();server.kill();await Promise.all([chromeExit,serverExit]);
   await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:250});

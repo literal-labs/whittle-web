@@ -10,14 +10,30 @@ const loadJSON=async path=>{
   if(!response.ok) throw Error('Could not load '+path);
   return response.json();
 };
-const sources=['index.html','style.css','assets/jan.woff2','assets/literal-labs.svg','assets/whittle-mark.png','chat.mjs','device.mjs','local-setup.mjs','documents.mjs','assets/pdf.min.mjs','assets/pdf.worker.min.mjs','assets/fflate.mjs','checkpoint.mjs','chat-tools.mjs','chat-settings.mjs','settings-panel.mjs','pixel-art.mjs','release-view.mjs','worker.mjs','inference.mjs','embedding.mjs','model.mjs','kernels/mtp.mjs',
-  'kernels/lookahead.mjs','kernels/ballot-pack.mjs','kernels/bulk-delta.mjs','kernels/quant-dot.mjs','kernels/native-math.mjs','kernels/native-math.bin.gz','kernels/prefill.mjs','kernels/ordered-sum.mjs','kernels/precision.mjs','kernels/batch.mjs','kernels/decoder-shaders.mjs','kernels/resident.mjs','kernels/webgpu.mjs','kernels/recurrence.wasm','kernels/recurrence.mjs','projection.mjs','forward.mjs','tokenizer.mjs','bench/workloads.mjs','bench/panel.mjs',
-  'bench/memory.mjs','bench/report.mjs','bench/fixtures/ios.json','bench/hash.mjs','bench/hash-worker.mjs'];
+// Files fingerprinted in benchmark reports, in addition to the selected fixtures.
+const sources=[
+  'index.html','style.css','assets/jan.woff2',
+  'assets/literal-labs.svg','assets/whittle-mark.png','chat.mjs',
+  'src/runtime/device.mjs','src/ui/local-setup.mjs','src/documents/documents.mjs',
+  'assets/pdf.min.mjs','assets/pdf.worker.min.mjs','assets/fflate.mjs',
+  'src/runtime/checkpoint.mjs','src/chat/chat-tools.mjs','src/chat/chat-settings.mjs',
+  'src/chat/settings-panel.mjs','src/ui/pixel-art.mjs','src/ui/release-view.mjs',
+  'worker.mjs','src/runtime/inference.mjs','src/runtime/embedding.mjs',
+  'src/runtime/model.mjs','kernels/mtp.mjs','kernels/lookahead.mjs',
+  'kernels/ballot-pack.mjs','kernels/bulk-delta.mjs','kernels/quant-dot.mjs',
+  'kernels/native-math.mjs','kernels/native-math.bin.gz','kernels/prefill.mjs',
+  'kernels/ordered-sum.mjs','kernels/precision.mjs','kernels/batch.mjs',
+  'kernels/decoder-shaders.mjs','kernels/resident.mjs','kernels/webgpu.mjs',
+  'kernels/recurrence.wasm','kernels/recurrence.mjs','src/runtime/projection.mjs',
+  'src/runtime/forward.mjs','src/runtime/tokenizer.mjs','bench/workloads.mjs',
+  'bench/panel.mjs','bench/memory.mjs','bench/report.mjs',
+  'bench/fixtures/ios.json','bench/hash.mjs','bench/hash-worker.mjs',
+];
 async function digestText(value) {
   const buffer=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
   return Array.from(new Uint8Array(buffer),n=>n.toString(16).padStart(2,'0')).join('');
 }
-async function sourceHashes(workloads,compact=false) {
+export async function sourceHashes(workloads,compact=false) {
   const fixtures=workloads.filter(j=>j.kind==='regression' || (j.source && j.kind!=='synthetic')).map(j=>'bench/fixtures/'+j.name+'.json');
   if(workloads.some(j=>j.kind==='synthetic'))fixtures.push('bench/fixtures/dovetail-synthetic.json');
   if(compact)fixtures.push('bench/fixtures/compact-cpu.json');

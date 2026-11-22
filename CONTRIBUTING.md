@@ -7,7 +7,7 @@ make test
 make test-browser
 ```
 
-The first command checks the offline manifest, chat tools, document handling, decoding and WebAssembly recurrence. The browser check starts a disposable Chrome profile, caches the app, stops its HTTP server, reopens the page offline and exercises the device and Wikipedia dialogs. Chrome is discovered at its standard macOS path or as `google-chrome` on Linux. Set `CHROME_BIN` to use a different executable.
+The first command checks the offline manifest, chat tools, document handling, decoding and WebAssembly recurrence. The browser check starts a disposable Chrome profile, caches the app, stops its HTTP server, reopens the page offline and exercises the device and Wikipedia dialogs. It also hashes the files used for benchmark provenance while offline. Chrome is discovered at its standard macOS path or as `google-chrome` on Linux. Set `CHROME_BIN` to use a different executable.
 
 ## Make a change
 
