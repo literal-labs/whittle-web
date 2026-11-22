@@ -6,8 +6,8 @@ import {createReadStream,openAsBlob} from 'node:fs';
 import {readFile,rename,writeFile} from 'node:fs/promises';
 import {basename,dirname,relative,resolve} from 'node:path';
 import {parseArgs} from 'node:util';
-import {readHeader} from '../model.mjs';
-import {Tokenizer,chatPrompt} from '../tokenizer.mjs';
+import {readHeader} from '../src/runtime/model.mjs';
+import {Tokenizer,chatPrompt} from '../src/runtime/tokenizer.mjs';
 import {counting} from '../bench/workloads.mjs';
 import {summarize} from '../bench/report.mjs';
 

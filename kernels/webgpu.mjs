@@ -1,6 +1,6 @@
 import {ballotPack} from './ballot-pack.mjs';
 import {subgroupDot} from './quant-dot.mjs';
-import {shader as integerDot} from '../projection.mjs';
+import {shader as integerDot} from '../src/runtime/projection.mjs';
 import {orderedSum,subgroupOrderedSum} from './ordered-sum.mjs';
 import {precision} from './precision.mjs';
 // Shared GPU-resident operations. Keep encoded activations and intermediate sums on-device.

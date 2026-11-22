@@ -4,7 +4,7 @@ const textLimit=4*1024*1024,containerLimit=16*1024*1024;
 const decoder=new TextDecoder('utf-8',{fatal:true});
 
 async function officeText(bytes,kind,signal){
-  const {Unzip,UnzipInflate}=await import('./assets/fflate.mjs');
+  const {Unzip,UnzipInflate}=await import('../../assets/fflate.mjs');
   const target=kind==='docx'?'word/document.xml':'content.xml';
   let length=0,complete=false,found=false;
   const chunks=[];
@@ -91,8 +91,8 @@ async function officeText(bytes,kind,signal){
 }
 
 async function openPdf(bytes){
-  const {getDocument,GlobalWorkerOptions}=await import('./assets/pdf.min.mjs');
-  GlobalWorkerOptions.workerSrc=new URL('./assets/pdf.worker.min.mjs',import.meta.url).href;
+  const {getDocument,GlobalWorkerOptions}=await import('../../assets/pdf.min.mjs');
+  GlobalWorkerOptions.workerSrc=new URL('../../assets/pdf.worker.min.mjs',import.meta.url).href;
   return getDocument({data:bytes,isEvalSupported:false,useWorkerFetch:false,useWasm:false});
 }
 async function pdfText(bytes,signal){

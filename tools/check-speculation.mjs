@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {generateTokens} from '../inference.mjs';
+import {generateTokens} from '../src/runtime/inference.mjs';
 
 // The tail repeats a 10-token prefix, so the real suffix predictor can take
 // both the four- and 16-position paths. Change the oracle at every position.

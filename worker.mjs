@@ -1,17 +1,17 @@
-import {documentVersion,recordAt,selectPassages,useFileEvidence,tableCalculations,pricingContext,arrivalComparisons,newSubject,findPassages,fitDocumentHistory} from './document-sources.mjs';
-import {wikipediaIntent} from './wikipedia.mjs';
-import {autoEngine} from './device.mjs';
+import {documentVersion,recordAt,selectPassages,useFileEvidence,tableCalculations,pricingContext,arrivalComparisons,newSubject,findPassages,fitDocumentHistory} from './src/documents/document-sources.mjs';
+import {wikipediaIntent} from './src/wikipedia/wikipedia.mjs';
+import {autoEngine} from './src/runtime/device.mjs';
 import {ownedMemory} from './bench/memory.mjs';
 import {PromptBatch} from './kernels/prefill.mjs';
-import {loadModel} from './model.mjs';
+import {loadModel} from './src/runtime/model.mjs';
 import {ResidentSession,prepareResident} from './kernels/resident.mjs';
 import {DeviceKernels} from './kernels/webgpu.mjs';
 import {BatchedProjections} from './kernels/batch.mjs';
-import {Session,BatchedSession} from './forward.mjs';
-import {chatPrompt} from './tokenizer.mjs';
-import {splitReply,runTool,searchDocument,readAttachedDocument,safeToolText,getToolSystem,wikipediaResult,withWikipediaEvidence} from './chat-tools.mjs';
-import {generateTokens, greedy} from './inference.mjs';
-import {presetSettings,promptForToday,sampleToken,closeThought,closeThoughtWithTools} from './chat-settings.mjs';
+import {Session,BatchedSession} from './src/runtime/forward.mjs';
+import {chatPrompt} from './src/runtime/tokenizer.mjs';
+import {splitReply,runTool,searchDocument,readAttachedDocument,safeToolText,getToolSystem,wikipediaResult,withWikipediaEvidence} from './src/chat/chat-tools.mjs';
+import {generateTokens, greedy} from './src/runtime/inference.mjs';
+import {presetSettings,promptForToday,sampleToken,closeThought,closeThoughtWithTools} from './src/chat/chat-settings.mjs';
 import {runWorkload} from './bench/workloads.mjs';
 
 let model, session, previousTurn, evaluated = [], stopped = false, shownAtStop, busy = false, engine;

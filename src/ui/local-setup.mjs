@@ -1,5 +1,5 @@
-import {inspectDevice} from './device.mjs';
-import {releaseCheckpoint,removeSavedModel} from './checkpoint.mjs';
+import {inspectDevice} from '../runtime/device.mjs';
+import {releaseCheckpoint,removeSavedModel} from '../runtime/checkpoint.mjs';
 const el=id=>document.getElementById(id);
 export function installLocalSetup(refresh){
   let cacheReady=false,saved=false,storageError='',deleting=false;

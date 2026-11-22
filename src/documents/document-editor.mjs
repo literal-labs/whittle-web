@@ -1,5 +1,5 @@
 // Loaded on the first edit. The source reader and inference worker do not need the editor.
-import {Schema,EditorState,TextSelection,EditorView,Plugin,Decoration,DecorationSet,baseKeymap,keymap,history,undo,redo,undoDepth,redoDepth,tableNodes,tableEditing,goToNextCell} from './assets/prosemirror.mjs';
+import {Schema,EditorState,TextSelection,EditorView,Plugin,Decoration,DecorationSet,baseKeymap,keymap,history,undo,redo,undoDepth,redoDepth,tableNodes,tableEditing,goToNextCell} from '../../assets/prosemirror.mjs';
 import {tableText} from './document-sources.mjs';
 
 const paragraph={content:'text*',toDOM:()=>['p',0],parseDOM:[{tag:'p'}]};

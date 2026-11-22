@@ -1,4 +1,4 @@
-import {WasmRecurrence} from './kernels/recurrence.mjs';
+import {WasmRecurrence} from '../../kernels/recurrence.mjs';
 import {bf16,encodeActivation} from './projection.mjs';
 
 // Single-token text decoder for Whittle's Qwen3.5 trunk. Projections run on

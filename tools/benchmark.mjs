@@ -1,14 +1,15 @@
 // Node 22+ with a local Chrome installation. The server serves a frozen source snapshot.
-import {checkChat} from './chat-check.mjs';
-import {releaseCheckpoint} from '../checkpoint.mjs';
-import {checkInteractiveChat} from './interactive-chat-check.mjs';
+import {snapshotFiles} from './app-files.mjs';
+import {checkChat} from '../tests/browser/chat-check.mjs';
+import {releaseCheckpoint} from '../src/runtime/checkpoint.mjs';
+import {checkInteractiveChat} from '../tests/browser/interactive-chat-check.mjs';
 import {summarize} from '../bench/report.mjs';
 import {createHash} from 'node:crypto';
 import {createReadStream} from 'node:fs';
 import {basename} from 'node:path';
 import {createServer} from 'node:http';
 import {spawn,execFile} from 'node:child_process';
-import {mkdtemp,readFile,writeFile,mkdir,rename,rm,readdir,stat} from 'node:fs/promises';
+import {mkdtemp,readFile,writeFile,mkdir,rename,rm,stat} from 'node:fs/promises';
 import {tmpdir,homedir,loadavg,freemem,totalmem} from 'node:os';
 import {resolve,dirname,extname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -23,9 +24,11 @@ const {values:opt}=parseArgs({options:{
   mode:{type:'string',default:'warm'},diagnose:{type:'boolean',default:false},math:{type:'boolean',default:false},rms:{type:'boolean',default:false},trace:{type:'string'},sweep:{type:'boolean',default:false},qa:{type:'boolean',default:false},interactive:{type:'boolean',default:false},download:{type:'boolean',default:false},paint:{type:'boolean',default:false},headless:{type:'boolean',default:false},out:{type:'string'},profile:{type:'boolean',default:false},
 }});
 if(opt.paint && !opt.qa)throw Error('--paint requires --qa');
-const runnerFiles=opt.interactive?['benchmark.mjs','interactive-chat-check.mjs']:opt.qa?['benchmark.mjs','chat-check.mjs']:['benchmark.mjs'];
+const runnerFiles=['tools/benchmark.mjs','tools/app-files.mjs'];
+if(opt.interactive)runnerFiles.push('tests/browser/interactive-chat-check.mjs');
+else if(opt.qa)runnerFiles.push('tests/browser/chat-check.mjs');
 const runnerSources=Object.fromEntries(await Promise.all(runnerFiles.map(async name=>[
-  'tools/'+name,createHash('sha256').update(await readFile(new URL('./'+name,import.meta.url))).digest('hex')
+  name,createHash('sha256').update(await readFile(join(root,name))).digest('hex')
 ])));
 const trace=opt.trace?JSON.parse(await readFile(opt.trace,'utf8')):undefined;
 if(trace)opt.diagnose=true;
@@ -59,15 +62,8 @@ const output=resolve(opt.out??join(root,'bench/results',new Date().toISOString()
 await mkdir(dirname(output),{recursive:true});
 try {await stat(output); throw Error('Output already exists: '+output);} catch(e){if(e.code!=='ENOENT') throw e;}
 const snapshot=new Map();
-async function snapshotDir(dir){
-  for(const e of await readdir(join(root,dir),{withFileTypes:true})){
-    const path=join(dir,e.name);
-    if(e.isDirectory() && ['bench','assets','bench/fixtures','kernels'].includes(path)) await snapshotDir(path);
-    if(e.isFile() && /\.(mjs|json|html|css|svg|png|woff2|wasm|gz)$/.test(e.name)) snapshot.set('/'+path,await readFile(join(root,path)));
-  }
-}
-await snapshotDir('');
-const types={'.mjs':'text/javascript','.json':'application/json','.html':'text/html','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.wasm':'application/wasm'};
+for(const path of await snapshotFiles(root))snapshot.set('/'+path,await readFile(join(root,path)));
+const types={'.mjs':'text/javascript','.js':'text/javascript','.json':'application/json','.html':'text/html','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.wasm':'application/wasm'};
 const server=createServer((req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname;
   if(opt.download && path==='/checkpoints/whittle-9b.whittlebin' && req.method==='GET'){
@@ -225,7 +221,7 @@ try{
     if(!browserRequests.length)throw Error('The browser did not report any network events for the private-chat check.');
     const invalid=browserRequests.find(r=>{
       const pageRequest=r.path==='/'&&r.query===url.search;
-      const asset=snapshot.has(r.path)&&(!r.query || (['/chat.mjs','/style.css'].includes(r.path)&&/^\?v=release-\d+$/.test(r.query)));
+      const asset=snapshot.has(r.path)&&(!r.query || (['/chat.mjs','/worker.mjs','/style.css'].includes(r.path)&&/^\?v=release-\d+$/.test(r.query)));
       const otherFile=!r.query&&['/favicon.ico','/checkpoints/whittle-9b.whittlebin'].includes(r.path);
       return r.origin!==url.origin || r.method!=='GET' || r.body || !(pageRequest||asset||otherFile);
     });
@@ -233,7 +229,7 @@ try{
     result.chatNetwork={requests:browserRequests.length,origin:url.origin,paths:[...new Set(browserRequests.map(r=>r.path))].sort(),otherOrigins:0,uploadedBodies:0};
   }
   if(opt.download){
-    const cached=await evaluate("import('./checkpoint.mjs').then(m=>m.hasCachedCheckpoint())");
+    const cached=await evaluate("import('./src/runtime/checkpoint.mjs').then(m=>m.hasCachedCheckpoint())");
     if(!cached || checkpointRequests!==1)throw Error('Expected one verified, locally cached checkpoint download.');
     result.download={verified:true,cached,requests:checkpointRequests,bytes:checkpointProof.size};
   }

@@ -1,4 +1,4 @@
-import {SuffixDraft} from './kernels/lookahead.mjs';
+import {SuffixDraft} from '../../kernels/lookahead.mjs';
 // Both interactive generation and the benchmark evaluate this same decoder.
 export function greedy(scores) {
   if (typeof scores==='number') return scores;

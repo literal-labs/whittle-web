@@ -1,5 +1,5 @@
 import {WasmCodec} from './recurrence.mjs';
-import {bf16,encodeActivation,shader} from '../projection.mjs';
+import {bf16,encodeActivation,shader} from '../src/runtime/projection.mjs';
 
 // Same signed integer dot as the reference. The second dispatch dimension selects
 // the prompt row, while several projections share one activation upload/readback.

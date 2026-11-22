@@ -8,18 +8,18 @@ import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
 import {setTimeout as delay} from 'node:timers/promises';
-import {checkTrainJourney,checkDocumentCases,checkDocumentPreviews} from './check-private-chat.mjs';
-import {exampleQuestions,checkExample,checkStarterButtons} from './check-example-matrix.mjs';
-import {checkFileJourney} from './check-file-journey.mjs';
-import {checkConversations} from './check-conversations.mjs';
-import {trainFiles} from '../document-sources.mjs';
+import {checkTrainJourney,checkDocumentCases,checkDocumentPreviews} from '../tests/browser/check-private-chat.mjs';
+import {exampleQuestions,checkExample,checkStarterButtons} from '../tests/browser/check-example-matrix.mjs';
+import {checkFileJourney} from '../tests/browser/check-file-journey.mjs';
+import {checkConversations} from '../tests/browser/check-conversations.mjs';
+import {trainFiles} from '../src/documents/document-sources.mjs';
 import {files,revision} from '../offline-manifest.mjs';
-import {checkInteractiveChat} from './interactive-chat-check.mjs';
-import {checkStreamingMarkdown} from './check-markdown.mjs';
-import {checkWikipediaChat,checkFileAndWikipedia,checkCalendarChat} from './check-wikipedia-chat.mjs';
+import {checkInteractiveChat} from '../tests/browser/interactive-chat-check.mjs';
+import {checkStreamingMarkdown} from '../tests/browser/check-markdown.mjs';
+import {checkWikipediaChat,checkFileAndWikipedia,checkCalendarChat} from '../tests/browser/check-wikipedia-chat.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const {values:opt}=parseArgs({options:{
-  chrome:{type:'string',default:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'},
+  chrome:{type:'string',default:process.env.CHROME_BIN??(process.platform==='darwin'?'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':'google-chrome')},
   model:{type:'string',default:join(homedir(),'whittle-bench/models/whittle-9b.whittlebin')},
   checks:{type:'string',default:'train,documents,previews,wikipedia,design'},out:{type:'string'},
   'saved-model':{type:'boolean',default:false},'matrix-cases':{type:'string'}
@@ -40,7 +40,7 @@ async function until(fn,description){
 let socket;
 let offline=false;
 const report={shellRevision:revision,checks:{},errors:[],externalRequests:[],unexpectedRequests:[],offlineRequests:0};
-try{
+async function checkPage(){
   const [debugPort,path]=(await until(()=>readFile(join(profile,'DevToolsActivePort'),'utf8').catch(()=>null),'Chrome')).trim().split('\n');
   socket=new WebSocket('ws://127.0.0.1:'+debugPort+path);
   await new Promise((ok,no)=>{socket.onopen=ok;socket.onerror=no;});
@@ -106,6 +106,15 @@ try{
   await page('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
   await page('Page.navigate',{url:'about:blank'});await wait("location.href==='about:blank'");
   await page('Page.navigate',{url:url+'#challenge'});await wait("document.getElementById('offline-status')?.textContent.includes('saved')");
+  if(checks.size===1&&checks.has('shell')){
+    assert(await ev('!navigator.onLine && !!navigator.serviceWorker.controller'));
+    await click('device-check');assert(await ev("document.getElementById('device-dialog').open"));await click('device-close');
+    await ev("document.querySelector('[data-wikipedia]').click()");
+    assert.equal(await ev("document.querySelectorAll('#wiki-packs .wiki-primary').length"),2);
+    assert(await ev("document.getElementById('wiki-library').open"));
+    report.checks.shell='Offline landing page, device dialog and both Wikipedia editions';
+    return;
+  }
   if(opt['saved-model'])await click('download');else await input('#file',resolve(opt.model));
   await wait("!document.getElementById('prompt').disabled");
   report.runtime=await ev("document.getElementById('runtime').textContent");
@@ -248,7 +257,7 @@ try{
     await run('wikipedia',checkWikipediaChat,true);await click('reset');await run('wikipediaDirect',checkWikipediaChat,false);
   }
   if(checks.has('design')){
-    report.checks.markdown=await ev("(async()=>{const {createAnswer}=await import('./markdown-view.mjs');return ("+checkStreamingMarkdown.toString()+")()})()");
+    report.checks.markdown=await ev("(async()=>{const {createAnswer}=await import('./src/chat/markdown-view.mjs');return ("+checkStreamingMarkdown.toString()+")()})()");
     await ev("if(!document.getElementById('reset').disabled)document.getElementById('reset').click()");
     await ev("document.querySelector('[data-challenge]').click()");
     report.checks.design=[];
@@ -280,6 +289,9 @@ try{
     })()`);
     assert(contrast.every(n=>n>=4.5));report.checks.readerTextContrast=contrast;
   }
+}
+try{
+  await checkPage();
   assert.deepEqual(report.errors,[]);assert.deepEqual(report.externalRequests,[]);assert.deepEqual(report.unexpectedRequests,[]);
   if(opt.out){await mkdir(opt.out,{recursive:true});await writeFile(join(opt.out,'checks.json'),JSON.stringify(report,null,2)+'\n');}
   else console.log(JSON.stringify(report,null,2));

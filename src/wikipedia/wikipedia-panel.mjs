@@ -1,5 +1,5 @@
 import {packs,searchWiki,openWikiArticle} from './wikipedia.mjs';
-import {acquireCheckpoint,hasCachedCheckpoint,removeSavedModel} from './checkpoint.mjs';
+import {acquireCheckpoint,hasCachedCheckpoint,removeSavedModel} from '../runtime/checkpoint.mjs';
 const el=id=>document.getElementById(id);
 function element(tag,text,cls){const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node;}
 function action(label,handler,cls='quiet'){const button=element('button',label,cls);button.type='button';button.onclick=handler;return button;}

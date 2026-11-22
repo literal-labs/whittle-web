@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {revision} from '../offline-manifest.mjs';
-import {exampleQuestions} from './check-example-matrix.mjs';
+import {exampleQuestions} from '../tests/browser/check-example-matrix.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const saved=join(root,'bench/results/private-workspace/example-matrix.json');
@@ -18,7 +18,7 @@ function run(...args){
 }
 async function fingerprint(){
   const hash=createHash('sha256');
-  for(const file of ['offline-manifest.mjs','tools/release-gate.mjs','tools/check-chat-tools.mjs','tools/check-offline-workspace.mjs','tools/check-example-matrix.mjs','tools/check-conversations.mjs','tools/check-file-journey.mjs']){
+  for(const file of ['offline-manifest.mjs','tools/release-gate.mjs','tools/check-chat-tools.mjs','tools/check-offline-workspace.mjs','tests/browser/check-example-matrix.mjs','tests/browser/check-conversations.mjs','tests/browser/check-file-journey.mjs']){
     hash.update(file+'\0').update(await readFile(join(root,file)));
   }
   return hash.digest('hex');

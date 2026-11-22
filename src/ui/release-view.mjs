@@ -82,4 +82,4 @@ export function transferPosition(label,fraction,downloaded,previous){
   return Math.max(previous,offset);
 }
 
-export {formatAnswer} from './markdown-view.mjs';
+export {formatAnswer} from '../chat/markdown-view.mjs';

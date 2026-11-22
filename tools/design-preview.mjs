@@ -1,6 +1,6 @@
 // A review-only playback. The normal app never imports this module or any traces.
-import {createSculpture} from '../pixel-art.mjs';
-import {revealChat,transferPosition,artInFlight,formatAnswer} from '../release-view.mjs';
+import {createSculpture} from '../src/ui/pixel-art.mjs';
+import {revealChat,transferPosition,artInFlight,formatAnswer} from '../src/ui/release-view.mjs';
 const root=new URL('../',import.meta.url),el=id=>document.getElementById(id);
 async function trace(path){
   const response=await fetch(new URL(path,root));

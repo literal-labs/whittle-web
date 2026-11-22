@@ -1,7 +1,7 @@
 // Run with Node 22+. Compare every state word after 256 deterministic updates.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {deltaStep} from '../forward.mjs';
+import {deltaStep} from '../src/runtime/forward.mjs';
 import {WasmRecurrence} from '../kernels/recurrence.mjs';
 const module=await WebAssembly.compile(await readFile(new URL('../kernels/recurrence.wasm',import.meta.url)));
 const wasm=new WasmRecurrence(module,1);

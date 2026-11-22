@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {calculate,parseCall,runTool,searchDocument,splitReply} from '../chat-tools.mjs';
+import {calculate,parseCall,runTool,searchDocument,splitReply} from '../src/chat/chat-tools.mjs';
 for(const [expr,answer] of [['48,213 × 7,919','381798747'],['9007199254740993 + 3','9007199254740996'],['sqrt(81) + 2**3^2','521'],['1÷4','0.25'],['1e-4','0.0001'],['7%3','1']])assert.equal(calculate(expr),answer);
 for(const expr of ['1/0','Math.random()','2+','sqrt(-1)','2**999999999','2;3'])assert.throws(()=>calculate(expr));
 const block='<tool_call>\n<function=calculator>\n<parameter=expression>\n3*2\n</parameter>\n</function>\n</tool_call>';
@@ -22,7 +22,7 @@ assert.match(await searchDocument({args:{query:'kelp'}},notes),/0 matching lines
 await assert.rejects(()=>searchDocument({args:{query:'notes'}},null));
 console.log('Local arithmetic, tool schemas and streaming delimiters passed.');
 
-const {sampleToken,presetSettings,promptForToday}=await import('../chat-settings.mjs');
+const {sampleToken,presetSettings,promptForToday}=await import('../src/chat/chat-settings.mjs');
 const balanced=presetSettings('balanced'),settings=balanced.answer;
 assert.equal(settings.temperature,.3);
 assert.equal(balanced.thinking.presence_penalty,1.5);
@@ -34,7 +34,7 @@ assert.equal(sampleToken([1,1,0],{...settings,top_p:.1},new Set(),()=>.99),0);
 assert.equal(sampleToken([1,0,0],{...settings,min_p:1},new Set(),()=>.99),0);
 assert(!promptForToday('{date}').includes('{date}'));
 
-const {readAttachedDocument}=await import('../chat-tools.mjs');
+const {readAttachedDocument}=await import('../src/chat/chat-tools.mjs');
 const small=new File(['## Invite a guest\nOpen the account menu.\n![Open](https://example.invalid/pic)\nEnter&nbsp; email address.\nChoose a role.\nCreate invitation.'],'instructions.txt');
 const manual=await readAttachedDocument(small,'How do I invite someone?');
 assert(/Line 2: Open/.test(manual)&&/Line 5: Choose a role/.test(manual)&&/Line 6: Create invitation/.test(manual));
@@ -43,7 +43,7 @@ const long=new File([('Unrelated archival text.\n').repeat(3000)+'Aster shelf co
 const excerpt=await readAttachedDocument(long,'Where is the Aster shelf?');
 assert(excerpt.includes('Line 3001: Aster')&&excerpt.includes('upper shelf')&&excerpt.length<3300);
 
-const {documentVersion,tableCalculations,trainFiles,trainQuestion,selectPassages,findPassages,parseTable,tableText}=await import('../document-sources.mjs');
+const {documentVersion,tableCalculations,trainFiles,trainQuestion,selectPassages,findPassages,parseTable,tableText}=await import('../src/documents/document-sources.mjs');
 const fare=documentVersion(trainFiles[1].name,trainFiles[1].text,'D2');
 const selected=selectPassages(fare,trainQuestion,3000);
 assert.deepEqual(tableCalculations(fare,selected,trainQuestion).map(c=>[c.expression,c.source]),[['18 * 3','D2:2'],['12 * 3','D2:3']]);
@@ -59,27 +59,27 @@ assert.match(findPassages(needle,'needle')[0].line,/\[D1:1\].*NeedLe/);
 assert.match(selectPassages(needle,'where is needle?',1000)[0].line,/NeedLe/);
 const timetable=documentVersion('Station.txt',Array(260).fill('The May timetable lists platform numbers for local departures.').concat('Juniper boards at platform 17.').join('\n'),'D7');
 assert(selectPassages(timetable,'What is the platform number for Juniper in the May timetable?',1200).some(p=>p.number===261));
-const {fitDocumentHistory}=await import('../document-sources.mjs');
+const {fitDocumentHistory}=await import('../src/documents/document-sources.mjs');
 const turns=['old','past reply','recent','new reply','current evidence'].map((content,i)=>({role:i%2?'assistant':'user',content}));
 const fit=fitDocumentHistory(turns,items=>items.map(m=>m.content).join(' '),34);
 assert.deepEqual(fit,{tokens:'recent new reply current evidence',omitted:2});
 assert.equal(fitDocumentHistory(turns,items=>items.map(m=>m.content).join(' '),6).tokens,'current evidence');
 
-const {wikipediaIntent}=await import('../wikipedia.mjs');
+const {wikipediaIntent}=await import('../src/wikipedia/wikipedia.mjs');
 for(const text of ['If yesterday was two days before Friday, what day is today?', 'What is 14 + 38?', 'Write a song about Friday.', 'Use the calculator to multiply 3 by 7.'])assert.equal(wikipediaIntent(text),'chat');
 for(const text of ['Define total internal reflection.', 'Tell me the plot of Harry Potter and Chamber of Secrets.', 'Who was Jane Austen?'])assert.equal(wikipediaIntent(text),'topic');
 assert.equal(wikipediaIntent('Look up the day of the week on Wikipedia.'),'explicit');
 assert.equal(wikipediaIntent('What is refraction? Do not use Wikipedia.'),'off');
 
-const {useFileEvidence}=await import('../document-sources.mjs');
+const {useFileEvidence}=await import('../src/documents/document-sources.mjs');
 assert.equal(useFileEvidence('Define refraction.', ['The packing list contains pencils.'],true),false);
 assert.equal(useFileEvidence('Define refraction.', ['Refraction bends light at a boundary.'],true),true);
 assert.equal(useFileEvidence('Explain this document.', ['The workshop meets at noon.'],true),true);
 assert.equal(useFileEvidence('Use the calculator to multiply 16 by 23.', ['Pack a pencil.'],false),false);
 assert.equal(useFileEvidence('If we buy five tickets, what are the fees?', ['Each ticket carries fees of £2.'],false),true);
 
-const {fileQuestions}=await import('../file-questions.mjs');
-const {pricingContext,arrivalComparisons}=await import('../document-sources.mjs');
+const {fileQuestions}=await import('../src/documents/file-questions.mjs');
+const {pricingContext,arrivalComparisons}=await import('../src/documents/document-sources.mjs');
 assert.deepEqual(fileQuestions([]),[]);
 const sheet=documentVersion('Services.csv','Service,Departure,Arrival\nKestrel,07:32,08:25','D1');
 assert.deepEqual(fileQuestions([sheet]),['When does Kestrel depart?','When does Kestrel arrive?']);

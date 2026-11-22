@@ -1,5 +1,5 @@
 // Browser-only regression for formatting that closes across streamed chunks.
-import {createAnswer} from '../markdown-view.mjs';
+import {createAnswer} from '../../src/chat/markdown-view.mjs';
 export async function checkStreamingMarkdown(){
   const host=document.createElement('div'),placeholder=document.createTextNode('');host.append(placeholder);
   const view=createAnswer(placeholder),answer=view.element;

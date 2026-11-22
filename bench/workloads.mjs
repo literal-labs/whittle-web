@@ -1,5 +1,5 @@
-import {generateTokens, greedy, prefill} from '../inference.mjs';
-import {chatPrompt} from '../tokenizer.mjs';
+import {generateTokens, greedy, prefill} from '../src/runtime/inference.mjs';
+import {chatPrompt} from '../src/runtime/tokenizer.mjs';
 
 export const counting = {name:'counting', kind:'regression', context:1024, limit:16, thinking:false,
   prompt:'Count from one to twenty in words, separated by commas.'};

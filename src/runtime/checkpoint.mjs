@@ -20,7 +20,7 @@ export async function hasCachedCheckpoint(release=releaseCheckpoint){
 function verifyFile(file,signal,onProgress){
   signal.throwIfAborted();
   return new Promise((resolve,reject)=>{
-    const worker=new Worker(new URL('./bench/hash-worker.mjs',import.meta.url),{type:'module'});
+    const worker=new Worker(new URL('../../bench/hash-worker.mjs',import.meta.url),{type:'module'});
     function finish(fn,value){signal.removeEventListener('abort',onAbort);worker.terminate();fn(value);}
     const onAbort=()=>finish(reject,signal.reason);
     signal.addEventListener('abort',onAbort,{once:true});

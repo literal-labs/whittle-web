@@ -1,6 +1,6 @@
 import {ResidentSession} from '../kernels/resident.mjs';
-import {Session} from '../forward.mjs';
-import {greedy} from '../inference.mjs';
+import {Session} from '../src/runtime/forward.mjs';
+import {greedy} from '../src/runtime/inference.mjs';
 
 export async function diagnose(model,options={}) {
   const ids=options.ids??[1,513,279,4252];

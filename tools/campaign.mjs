@@ -9,6 +9,7 @@ import {resolve,join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs,promisify} from 'node:util';
 import {setTimeout as delay} from 'node:timers/promises';
+import {snapshotFiles} from './app-files.mjs';
 import {compareReports} from './compare.mjs';
 import {csvReport,summarize} from '../bench/report.mjs';
 import {nativeRandomIds} from '../bench/workloads.mjs';
@@ -40,12 +41,8 @@ if(await exists(manifest)){
     await mkdir(dirname(target),{recursive:true});await writeFile(target,bytes);
     sources[rel]=createHash('sha256').update(bytes).digest('hex');
   }
-  for(const dir of ['','assets','kernels','bench','bench/fixtures']){
-    for(const entry of await readdir(join(root,dir),{withFileTypes:true})){
-      if(entry.isFile()&&/\.(mjs|js|json|html|css|svg|png|woff2|wasm|gz)$/.test(entry.name))await copy(join(dir,entry.name));
-    }
-  }
-  for(const rel of ['tools/campaign.mjs','tools/benchmark.mjs','tools/chat-check.mjs','tools/interactive-chat-check.mjs','tools/check-chat-tools.mjs','tools/serve.py','tools/compare.mjs','tools/compare-chat.mjs','tools/interleave.mjs','tools/verify-compact.mjs',
+  for(const rel of await snapshotFiles(root))await copy(rel);
+  for(const rel of ['tools/app-files.mjs','tools/campaign.mjs','tools/benchmark.mjs','tests/browser/chat-check.mjs','tests/browser/interactive-chat-check.mjs','tools/check-chat-tools.mjs','tools/serve.py','tools/compare.mjs','tools/compare-chat.mjs','tools/interleave.mjs','tools/verify-compact.mjs',
     'tools/native-synthetic.c','tools/native-synthetic.py','tools/host-observer.m','assets/marked-LICENSE.txt','assets/openzim-LICENSE.txt','assets/pdfjs-LICENSE.txt','assets/fflate-LICENSE.txt','LICENSE','NOTICE'])await copy(rel);
   await save(manifest,JSON.stringify({config,created:new Date().toISOString(),sources},null,2)+'\n');
 }

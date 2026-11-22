@@ -1,6 +1,6 @@
 // The two immutable Kiwix editions are hosted alongside the app. Only explicit
 // installation reads a pack URL. Every subsequent operation takes a local File.
-import {savedFile,holdSavedModel} from './checkpoint.mjs';
+import {savedFile,holdSavedModel} from '../runtime/checkpoint.mjs';
 export const packs=[
   {id:'physics',title:'Physics',count:88753,edition:'October 2026',description:'Physics, optics, astronomy and related subjects.',name:'wikipedia_en_physics_mini_2026-10.zim',bytes:53103685,sha256:'b7c409786d17cbaee9fb8d8baa9d7f9210747240d482cd98ba4b518796ff710c'},
   {id:'top',title:'Top articles',count:703608,edition:'September 2026',description:'A general collection spanning history, culture, science and more.',name:'wikipedia_en_top_mini_2026-09.zim',bytes:296858160,sha256:'9e75b5f03b4ff61864772d811bd9715c9cdc27a429229abb779aaa3cc3aa8e05'}
@@ -14,7 +14,7 @@ async function withReader(pack,operation,signal){
     const file=await savedFile(pack);
     if(!file)throw Error(pack.title+' is no longer saved. Open Offline Wikipedia to install it.');
     signal?.throwIfAborted();
-    worker=new Worker(new URL('./assets/libzim-wasm.js',import.meta.url));
+    worker=new Worker(new URL('../../assets/libzim-wasm.js',import.meta.url));
     function ask(message){
       signal?.throwIfAborted();
       return new Promise((resolve,reject)=>{

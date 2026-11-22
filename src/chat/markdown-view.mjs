@@ -1,6 +1,6 @@
 // Lex locally and build an allowlisted DOM. Model HTML is always literal text.
 // Images retain their descriptions without loading any remote resource.
-import {lexer} from './assets/marked.mjs';
+import {lexer} from '../../assets/marked.mjs';
 const tag=name=>document.createElement(name);
 function content(tokens){
   const fragment=document.createDocumentFragment();
