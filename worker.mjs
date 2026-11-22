@@ -202,7 +202,7 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
       const headers=read.tableHeaders.length?'\nTable column headings in source order:\n'+read.tableHeaders.join('\n'):'';
       const lookup=supplied?'':('\nThe retrieved text has no literal mention of “'+field+'”. Only give a value if an equivalent heading or explicit statement identifies it.');
       input=[...history,{role:'user',content:'Read these quoted file records.\n<documents>\n'+fileEvidence+'\n</documents>\n'+question+
-        headers+lookup+'\nAnswer only the question. A cell describes the field in its own column heading. If the records give the requested detail, cite its exact row or line. If they give other details only, say the requested detail is unspecified in the available records.'}];
+        headers+lookup+'\nAnswer only the question. A cell describes the field in its own column heading. If the records give the requested detail, cite its exact row or line. If the detail is missing, answer in one sentence that the available records do not specify it. Omit other fields, names, and examples.'}];
     }else{
       const followup=messages.length>1?'\nAnswer only the latest question. For a revision comparison, identify the same item in both versions. Use both calculator totals and cite each version with its own marker.':'';
       input=[...input.slice(0,-1),{role:'user',content:question+articles+'\n\n'+instructions+'\n<documents>\n'+fileEvidence+'\n</documents>'+procedureHint+wikiHint+followup}];
