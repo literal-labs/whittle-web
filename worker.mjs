@@ -1,4 +1,4 @@
-import {documentVersion,recordAt,selectPassages,useFileEvidence,tableCalculations,pricingContext,arrivalComparisons,newSubject,findPassages,fitDocumentHistory} from './src/documents/document-sources.mjs';
+import {documentVersion,recordAt,selectPassages,ticketFieldTerms,missingTicketField,useFileEvidence,tableCalculations,pricingContext,arrivalComparisons,newSubject,findPassages,fitDocumentHistory} from './src/documents/document-sources.mjs';
 import {wikipediaIntent} from './src/wikipedia/wikipedia.mjs';
 import {autoEngine} from './src/runtime/device.mjs';
 import {ownedMemory} from './bench/memory.mjs';
@@ -90,7 +90,7 @@ async function generate(messages,maxTokens=256) {
     count, seconds:result.decodeMs/1000});
 }
 
-async function readDocumentSet(documents,question,pricing){
+async function readDocumentSet(documents,question,pricing,fieldTerms){
   const evidence=[],calculations=[],procedures=[],excerpts=[],timingRows=[],tableHeaders=[],tables=new Map(),totals=new Map(),changes=[];
   const comparing=documents.some(d=>d.historical);
   const budget=Math.min(3600,Math.floor(9600/documents.length));
@@ -103,7 +103,7 @@ async function readDocumentSet(documents,question,pricing){
         version=documentVersion(doc.name,await doc.file.text(),doc.key,doc.revision,doc.file);
         sourceCache.set(doc.key,version);
       }
-      const passages=selectPassages(version,question,budget);
+      const passages=selectPassages(version,[question,...fieldTerms].join(' '),budget);
       if(version.separator&&passages[0]?.number===version.records[0].number){
         tableHeaders.push(safeToolText(doc.name+' ['+doc.key+':'+passages[0].number+']: '+passages[0].excerpt));
       }
@@ -178,7 +178,8 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
   const topicPrefix=newSubject(originalQuestion);
   const question=topicPrefix?originalQuestion.slice(topicPrefix.length):originalQuestion;
   if(topicPrefix)input=[{role:'user',content:question}];
-  const read=tools&&documents.length?await readDocumentSet(documents,question,pricingContext(messages,originalQuestion)):null;
+  const fieldTerms=ticketFieldTerms(question);
+  const read=tools&&documents.length?await readDocumentSet(documents,question,pricingContext(messages,originalQuestion),fieldTerms):null;
   if(read&&useFileEvidence(question,read.excerpts,!!topicPrefix||wikipediaIntent(question)==='topic')){
     const {evidence,procedures}=read;
     fileEvidence=evidence.join('\n\n');
@@ -196,6 +197,11 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
       const lastAnswer=messages.at(-2)?.role==='assistant'?safeToolText(messages.at(-2).content.slice(0,450)):'';
       input=[{role:'user',content:'Previous answer for context: '+lastAnswer+'\n<documents>\n'+fileEvidence+'\n</documents>'+diff+
         '\nQuestion: '+question+'\nReport what changed, giving the earlier value and the current value. If totals were calculated, include both totals for the group. Cite the exact earlier and current markers next to their respective values. Keep it brief.'}];
+    }else if(missingTicketField(fieldTerms,read.excerpts)){
+      // An unrelated service or price is not a candidate value for an absent identifier.
+      // Report exactly what local retrieval established, scoped to the passages read.
+      input=[{role:'user',content:question+'\nThe local file tool checked the retrieved passages for these ticket fields: '+fieldTerms.join(', ')+
+        '. None were present. Reply briefly that this detail is unspecified in the available records.'}];
     }else if(attribute){
       const supplied=read.excerpts.some(s=>s.toLowerCase().includes(field.toLowerCase()));
       const history=supplied?input.slice(0,-1):[];

@@ -92,3 +92,11 @@ assert.equal(pricingContext([...priorPricing,{role:'user',content:'New topic: a 
 const deadline=[{excerpt:'Arrive by 16:00.',marker:'[D1:1]'},{excerpt:'Bus departs at 15:20 and arrives at 15:55.',marker:'[D1:2]'}];
 assert.match(arrivalComparisons(deadline)[0],/5 minutes early \[D1:2\]/);
 assert.deepEqual(arrivalComparisons([...deadline,{excerpt:'Arrive by 17:00.'}]),[]);
+
+const {ticketFieldTerms,missingTicketField}=await import('../src/documents/document-sources.mjs');
+const coach=ticketFieldTerms('What carriage is printed on my ticket?');
+assert(missingTicketField(coach,['Train departure times','Service | Fare']));
+assert(!missingTicketField(coach,['Train | Coach','Oak | C7']));
+assert(!missingTicketField(coach,['Railcar number: 19','Train times']));
+assert(!missingTicketField(ticketFieldTerms('Which platform supports this app?'),['Operating system: Linux']));
+assert.deepEqual(ticketFieldTerms('Which platform and what time does it depart?'),[]);

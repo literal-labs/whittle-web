@@ -74,6 +74,20 @@ export function useFileEvidence(question,excerpts,topic){
   const content=new Set(words(excerpts.join(' ')));
   return words(question).some(word=>word.length>2&&!stop.has(word)&&content.has(word));
 }
+// Ticket identifiers may be printed under a different regional label.
+export function ticketFieldTerms(question){
+  if(/\band\b|[;\n]/i.test(question))return [];
+  const field=/^\s*(?:which|what)\s+(?:train\s+)?(carriage|coach|platform)\b/i.exec(question)?.[1]?.toLowerCase();
+  if(field==='platform')return ['platform','platforms','track','tracks','boarding gate'];
+  if(field)return ['carriage','carriages','coach','coaches','railcar','car','cars'];
+  return [];
+}
+export function missingTicketField(terms,excerpts){
+  if(!terms.length)return false;
+  const records=excerpts.join('\n');
+  const travel=/\b(?:train|railway|departs?|departure|timetable|railcard)\b/i.test(records);
+  return travel&&!new RegExp('\\b(?:'+terms.join('|')+')\\b','i').test(records);
+}
 export function selectPassages(doc,question,budget){
   const terms=[...new Set(question.toLowerCase().match(/[\p{L}\p{N}]+/gu)??[])].filter(w=>!stop.has(w)).slice(0,24);
   const choices=doc.records.filter(r=>r.text.trim()&&!/^!\[.*?\]\(/.test(r.text));
