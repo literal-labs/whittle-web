@@ -380,3 +380,13 @@ The full release run passed on shell `e828f16aa6a5ebd7005d1d88` in Chrome 158 on
 Repeated setup from a clean checkout with the release checkpoint and the two archives downloaded from Kiwix. All three SHA-256 digests matched the README. The saved report matched this checkout, but repeating the live conversations uncovered a grounding error. Asked which carriage was printed on the tickets, Whittle answered “Bracken” and “Linden”. Those were values in the Service column. The ticket had just two columns, Service and Single fare per person (GBP).
 
 File lookups now give the model the column headings next to the requested detail and distinguish a literal match from a possible equivalent field. The regression asks the original missing-detail question, replaces the file, then asks again. The replacement has a Platform column in one conversation and a Coach column in the other. The test opens the citation and checks the service and value on the highlighted row.
+
+## Repository layout and contributor checks
+
+Grouped runtime, chat, document, Wikipedia and UI modules under `src/` and moved the browser journeys into `tests/browser/`. The setup guide stays in the README. Architecture, chat operation, inference and benchmark protocols now have separate guides. The chat entry, inference worker, service worker, benchmark commands and recorded experiment snapshots keep their original locations.
+
+The offline cache, benchmark CLI server and campaign freezer now discover the shipped app from the same inventory. An offline Chrome smoke test opens the device and Wikipedia dialogs without downloading weights. It also fetches and hashes the benchmark source list, which caught old paths after the move. Hosted CI runs this test alongside the portable decoding, WASM and tool checks, then verifies the saved hardware report.
+
+The ticket regression now checks both absent and present details. A separate matrix case produced the correct £54 calculation but placed its fare citations in the same brackets as a calculator label. The chat renderer now recognizes the document markers in a mixed group and still requires every linked passage to have been supplied during that turn.
+
+The final Apple WebGPU run on shell `3a9e13556e4578e333da2274` passed all 192 distinct configurations (152 replies and 40 correctly retained drafts), 80 button states, seven live starters, six file-suggestion journeys, and both eight-turn conversations. Chrome recorded zero external or unexpected requests and zero uncaught errors. In the two updated ticket tests the missing-field answers gave no service names as values. After replacement, the citations opened the actual Platform 4B and Coach C7 rows. [Full hardware report](bench/results/private-workspace/example-matrix.json)

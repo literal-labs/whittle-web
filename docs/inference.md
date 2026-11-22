@@ -17,3 +17,7 @@ For native comparisons use an engine revision accepting Dovetail's dense BF16 em
 WHITTLE_DELTANET_SNAP_CAP=0 ~/dev/llm-engine/tg_cli \
   ~/models/dovetail-4-tok03500.2M.whittlebin --ctx 16 --ids 1 -n 4 --greedy-ids --threads 4
 ```
+
+## Implementation provenance
+
+The browser decoder adapts Whittle's native CPU forward pass to a JavaScript worker and WebGPU projections. The Jan font and Literal Labs artwork came from the research demo assets in `pipeline/research/bold/web/public` in literal-lib. [Project license](../LICENSE) · [Upstream notices](../NOTICE)
