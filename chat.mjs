@@ -175,8 +175,14 @@ function linkSources(root){
   while(walker.nextNode())if(!walker.currentNode.parentElement.closest('a,button,pre,code'))nodes.push(walker.currentNode);
   for(const node of nodes){
     const fragment=document.createDocumentFragment();let end=0;
-    const text=node.data.replace(/\[((?:D\d+(?:V\d+)?:\d+\s*,\s*)+D\d+(?:V\d+)?:\d+)\]/gi,
-      (_,list)=>list.split(/\s*,\s*/).map(id=>'['+id+']').join(' '));
+    // Models sometimes put a tool label beside document markers in one bracket.
+    // Only complete document references proceed to the per-turn allowlist below.
+    const text=node.data.replace(/\[([^\[\]\n]+,[^\[\]\n]+)\]/g,(original,list)=>{
+      const items=list.split(/\s*,\s*/);
+      const marker=/^D\d+(?:V\d+)?:\d+$/i;
+      if(!items.some(item=>marker.test(item)))return original;
+      return items.map(item=>marker.test(item)?'['+item+']':item).join(', ');
+    });
     for(const match of text.matchAll(/\[(?:(D\d+(?:V\d+)?):)?(\d+)(?:\s*[-–]\s*(?:(D\d+(?:V\d+)?):)?(\d+))?\]/gi)){
       const number=Number(match[2]),key=match[1]?.toUpperCase();
       const last=match[4]?Number(match[4]):number;
