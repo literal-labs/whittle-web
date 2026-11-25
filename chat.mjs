@@ -12,7 +12,14 @@ import {installInspector} from './src/chat/inference-inspector.mjs';
 import {installWikiLibrary} from './src/wikipedia/wikipedia-panel.mjs';
 import {searchWiki,packs,wikipediaIntent} from './src/wikipedia/wikipedia.mjs';
 import {toolLabels,wikipediaResult,withWikipediaEvidence} from './src/chat/chat-tools.mjs';
+import {hostConfig} from './src/runtime/host-config.mjs';
 const el=id=>document.getElementById(id);
+// A hosting page can leave offline Wikipedia out (host-config.mjs): hide its entry
+// points, including the ones in templates the chat clones later.
+if(hostConfig.wikipedia===false){
+  const hide=root=>root.querySelectorAll('[data-wikipedia],.wiki-starter-hint').forEach(node=>{node.hidden=true;});
+  hide(document);for(const template of document.querySelectorAll('template'))hide(template.content);
+}
 const file=el('file'),prompt=el('prompt'),status=el('status'),log=el('log'),submit=el('submit'),reset=el('reset');
 const getChatSettings=installChatSettings();
 const wiki=installWikiLibrary();
@@ -54,6 +61,7 @@ const benchmark=installBenchmark({getWorker:()=>worker,lock:busy=>state(busy?'be
 window.whittleBenchmark=benchmark;
 function state(value){
   const changed=phase!==value;phase=value;
+  if(changed)document.dispatchEvent(new CustomEvent('whittle:state',{detail:{phase:value}}));
   status.setAttribute('aria-live',value==='generating'||value==='stopping'?'off':'polite');
   const ready=value==='ready',loading=value==='loading'||value==='downloading',busy=!ready&&value!=='empty';
   el('bench-open').disabled=!ready;el('change-model').disabled=busy;
@@ -69,6 +77,7 @@ function state(value){
   art.change(({empty:'idle',downloading:'download',loading:'loading',ready:'ready',generating:'generating',benchmark:'benchmark'})[value]??'idle');
 }
 function progress(label,fraction=null){
+  document.dispatchEvent(new CustomEvent('whittle:progress',{detail:{label,fraction}}));
   status.textContent=label;el('transfer-label').textContent=label;
   art.change(label.startsWith('Verifying')?'verify':label.startsWith('Downloading')?'download':'loading',fraction);
   const meter=el('transfer-meter');
@@ -211,6 +220,7 @@ function fatal(text){
   benchmark.error(text);worker?.terminate();worker=null;releaseSaved?.();releaseSaved=null;welcome();state('empty');
   status.textContent=text+' Choose a checkpoint to retry.';
   el('load-error').textContent=status.textContent;el('load-error').hidden=false;
+  document.dispatchEvent(new CustomEvent('whittle:error',{detail:{message:text}}));
 }
 function newRequest(){
   pendingSearch?.abort();pendingSearch=null;
@@ -471,3 +481,8 @@ function openLinkedGuide(){
 window.addEventListener('hashchange',openLinkedGuide);
 openLinkedGuide();
 clear();state('empty');void refreshCache();
+
+// For a page that hosts the app: load a model file it has already
+// downloaded and checked. The page follows along through the whittle:state,
+// whittle:progress and whittle:error events on document.
+export function loadFile(selected){const id=newRequest();load(selected,id,'whittle-9b');}

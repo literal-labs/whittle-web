@@ -1,5 +1,6 @@
 import {inspectDevice} from '../runtime/device.mjs';
 import {releaseCheckpoint,removeSavedModel} from '../runtime/checkpoint.mjs';
+import {hostConfig} from '../runtime/host-config.mjs';
 const el=id=>document.getElementById(id);
 export function installLocalSetup(refresh){
   let cacheReady=false,saved=false,storageError='',deleting=false;
@@ -40,7 +41,9 @@ export function installLocalSetup(refresh){
   el('device-close').onclick=()=>dlg.close();
   const openDevice=()=>{if(location.hash==='#device'&&!dlg.open)el('device-check').click();};
   window.addEventListener('hashchange',openDevice);openDevice();
-  if('serviceWorker' in navigator){
+  // A hosting page brings its own offline cache (and its own page around the app).
+  if(hostConfig.hosted){cacheReady=true;}
+  else if('serviceWorker' in navigator){
     navigator.serviceWorker.register('./offline-worker.mjs',{type:'module',updateViaCache:'none'}).then(async reg=>{
       const worker=reg.installing;
       worker?.addEventListener('statechange',()=>{
