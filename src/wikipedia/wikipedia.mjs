@@ -1,10 +1,12 @@
-// The two immutable Kiwix editions are hosted alongside the app. Only explicit
+// The two immutable Kiwix editions are hosted alongside the app, or at the hosting
+// page's knowledgeUrl (host-config.mjs). Only explicit
 // installation reads a pack URL. Every subsequent operation takes a local File.
 import {savedFile,holdSavedModel} from '../runtime/checkpoint.mjs';
+import {hostConfig} from '../runtime/host-config.mjs';
 export const packs=[
   {id:'physics',title:'Physics',count:88753,edition:'October 2026',description:'Physics, optics, astronomy and related subjects.',name:'wikipedia_en_physics_mini_2026-10.zim',bytes:53103685,sha256:'b7c409786d17cbaee9fb8d8baa9d7f9210747240d482cd98ba4b518796ff710c'},
   {id:'top',title:'Top articles',count:703608,edition:'September 2026',description:'A general collection spanning history, culture, science and more.',name:'wikipedia_en_top_mini_2026-09.zim',bytes:296858160,sha256:'9e75b5f03b4ff61864772d811bd9715c9cdc27a429229abb779aaa3cc3aa8e05'}
-].map(p=>({...p,url:'./knowledge/'+p.name,directory:'whittle-wikipedia'}));
+].map(p=>({...p,url:(hostConfig.knowledgeUrl??'./knowledge/')+p.name,directory:'whittle-wikipedia'}));
 
 // The permissive JS reader (src/zim/) is the default. ?zimReader=libzim, or localStorage
 // whittle-zim-reader=libzim, selects the GPL openZIM libzim worker for comparison.

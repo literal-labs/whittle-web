@@ -1,6 +1,8 @@
-// Put the public release object at this path, or set url to its CORS-enabled HTTPS location.
+import {hostConfig} from './host-config.mjs';
+// Put the public release object at this path, or give its CORS-enabled HTTPS location
+// as the hosting page's checkpointUrl (host-config.mjs).
 export const releaseCheckpoint={
-  name:'whittle-9b.whittlebin',url:'./checkpoints/whittle-9b.whittlebin',bytes:2470984844,
+  name:'whittle-9b.whittlebin',url:hostConfig.checkpointUrl??'./checkpoints/whittle-9b.whittlebin',bytes:2470984844,
   sha256:'10983aac71a78452dae9380f161e6a3a9adb54a9d2afc9aece42ede6d2a09331'
 };
 const cacheDir=async(release)=> (await navigator.storage.getDirectory()).getDirectoryHandle(release.directory??'whittle-checkpoints',{create:true});
