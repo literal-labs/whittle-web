@@ -14,6 +14,12 @@ import {searchWiki,packs,wikipediaIntent} from './src/wikipedia/wikipedia.mjs';
 import {toolLabels,wikipediaResult,withWikipediaEvidence} from './src/chat/chat-tools.mjs';
 import {hostConfig} from './src/runtime/host-config.mjs';
 const el=id=>document.getElementById(id);
+// A hosting page that found this device can't run the model says so in its own words
+// (host-config.mjs `unavailable`): the download and file controls stay off.
+if(hostConfig.unavailable){
+  el('welcome').classList.add('unavailable');
+  el('file').setAttribute('aria-disabled','true');
+}
 // A hosting page can leave offline Wikipedia out (host-config.mjs): hide its entry
 // points, including the ones in templates the chat clones later.
 if(hostConfig.wikipedia===false){
@@ -65,7 +71,8 @@ function state(value){
   status.setAttribute('aria-live',value==='generating'||value==='stopping'?'off':'polite');
   const ready=value==='ready',loading=value==='loading'||value==='downloading',busy=!ready&&value!=='empty';
   el('bench-open').disabled=!ready;el('change-model').disabled=busy;
-  file.disabled=busy;el('download').disabled=busy;el('document-file').disabled=!ready;if(changed)docs.sync();
+  const unavailable=!!hostConfig.unavailable;
+  file.disabled=busy||unavailable;el('download').disabled=busy||unavailable;el('document-file').disabled=!ready;if(changed)docs.sync();
   el('settings-open').disabled=busy;el('thinking').disabled=busy;el('local-tools').disabled=busy;
   prompt.disabled=!ready;if(changed)wiki.sync();reset.disabled=!ready||(!history.length&&!docs.size);
   submit.disabled=ready?!prompt.value.trim():value!=='generating';
