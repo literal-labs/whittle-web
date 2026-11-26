@@ -9,7 +9,7 @@
 
 ## Check the GPU path
 
-Open http://localhost:8765/?verify=dovetail-4 and select the Dovetail-4 file. After loading the model the worker starts from token ID 1 and compares four greedy output IDs with the native reference `513, 279, 4252, 10926`. It displays the IDs and resets the session before enabling chat. For the archived compact file use `?verify=whittle-9b` (native CPU IDs `513, 279, 1132, 5981`). The CLI selects the smoke check by SHA-256. For the Dovetail-2 file use `?verify=dovetail-2` (reference `513, 279, 1379, 4047`). This check exercises the same file loader, WGSL kernel, readback and forward path as chat.
+Open http://localhost:8765/?verify=dovetail-4 and select the Dovetail-4 file. After loading the model the worker starts from token ID 1 and compares four greedy output IDs with the native reference `513, 279, 4252, 10926`. It displays the IDs and resets the session before enabling chat. For the release file use `?verify=whittle-9b` (native CPU IDs `220, 16, 13, 220`); for the first release file, `?verify=whittle-9b-10983aac` (`513, 279, 1132, 5981`). The CLI selects the smoke check by SHA-256. For the Dovetail-2 file use `?verify=dovetail-2` (reference `513, 279, 1379, 4047`). This check exercises the same file loader, WGSL kernel, readback and forward path as chat.
 
 For native comparisons use an engine revision accepting Dovetail's dense BF16 embedding layout. The reference command on this machine was:
 
@@ -17,6 +17,12 @@ For native comparisons use an engine revision accepting Dovetail's dense BF16 em
 WHITTLE_DELTANET_SNAP_CAP=0 ~/dev/llm-engine/tg_cli \
   ~/models/dovetail-4-tok03500.2M.whittlebin --ctx 16 --ids 1 -n 4 --greedy-ids --threads 4
 ```
+
+## Sampling
+
+Chat samples on the CPU from the target's full logits, in the engine's order: repetition and presence penalties on the tokens generated so far (sparing the prompt's tokens and punctuation), top-k, temperature, the smallest top-p prefix, min-p, then a draw from splitmix64 seeded per reply. `make test` checks the processed distributions and the seeded draws against whittle-engine's own sampler on fixed logits (`bench/fixtures/sampler.json`, recorded by `node tools/native-sampler.mjs`), so the same logits and seed give the same token in both.
+
+Target-verified drafts (MTP and suffix proposals) run only when decoding greedily, where accepting a draft equal to the target's choice is exact. Sampled replies decode one token per step. Speculative sampling, which accepts a draft with probability min(1, p/q) and redraws from the residual otherwise, would bring drafts back to sampled replies.
 
 ## Implementation provenance
 

@@ -91,7 +91,7 @@
 <dialog id="settings-dialog" class="sheet" aria-labelledby="settings-title"><form id="settings-form">
 <div class="sheet-heading"><div><small>Local configuration</small><h2 id="settings-title">Chat settings</h2></div><button type="button" class="quiet" id="settings-cancel">Cancel</button></div>
 <p>Applies to your next message in this tab. Benchmarks always use their recorded settings.</p>
-<div class="settings-grid"><label>Response style<select id="chat-preset"><option value="fast">Fast · greedy</option><option value="balanced">Balanced</option><option value="precise">Precise</option><option value="creative">Creative</option><option value="code">Code</option><option value="custom" disabled>Custom</option></select></label>
+<div class="settings-grid"><label>Response style<select id="chat-preset"><option value="fast">Fast</option><option value="card">Model card</option><option value="balanced">Balanced</option><option value="precise">Precise</option><option value="creative">Creative</option><option value="code">Code</option><option value="custom" disabled>Custom</option></select></label>
 <label>Thinking budget<select id="chat-effort"><option value="low">Low · 256 tokens</option><option value="medium">Medium · 2,048</option><option value="high">High · up to 8,192</option></select></label>
 <label>Reply token limit<input required id="chat-limit" type="number" min="1" max="8192" step="1" inputmode="numeric"></label></div>
 <p id="style-help"></p>

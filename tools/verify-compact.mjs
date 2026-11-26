@@ -27,7 +27,9 @@ const tokenizer=new Tokenizer(...await Promise.all([
 ]));
 const raw=await readFile(new URL('../bench/fixtures/compact-cpu.json',import.meta.url));
 const bundle=JSON.parse(raw),archive=JSON.parse(await readFile(new URL('../bench/fixtures/ios.json',import.meta.url)));
-assert.equal(bundle.modelSha256,checkpointSha256);assert.equal(archive.checkpoint.sha256,checkpointSha256);
+assert.equal(bundle.modelSha256,checkpointSha256);
+// The iPhone column applies only when the archive measured this checkpoint.
+const archivedCheckpoint=archive.checkpoint.sha256===checkpointSha256;
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const audit={checkpoint:basename(o.model),checkpointSha256,nativeRevision:bundle.nativeRevision,cliSha256:bundle.cliSha256,
   fixtureSha256:hash(raw),archiveSha256:archive.archiveSha256,reports:[]};
@@ -46,7 +48,7 @@ for(const file of o.report){
     const at=s.tokens.findIndex((v,i)=>v!==expected[i]);
     const mismatch=at>=0?at:s.tokens.length===expected.length?null:Math.min(s.tokens.length,expected.length);
     const nativeOutput=mismatch===null && s.reason===reason;
-    const archived=job.archiveOutputIds?JSON.stringify(s.tokens)===JSON.stringify(job.archiveOutputIds):
+    const archived=!archivedCheckpoint?null:job.archiveOutputIds?JSON.stringify(s.tokens)===JSON.stringify(job.archiveOutputIds):
       job.archiveTextSha256?s.outputTextSha256===job.archiveTextSha256 && s.tokens.length===job.archiveGeneratedCount:null;
     samples.push({name:s.name,round:s.round,warmup:s.warmup,promptTokens:input.length,outputTokens:s.tokens.length,
       nativeInput,nativeOutput,reason:s.reason,expectedReason:reason,archivedIosOutput:archived,

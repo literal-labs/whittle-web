@@ -52,6 +52,11 @@ new MutationObserver(()=>{
 document.addEventListener('pointerdown',()=>art.burst(6),{passive:true});
 document.addEventListener('keydown',e=>{if(!e.repeat)art.burst(2,true);},{passive:true});
 const query=new URLSearchParams(location.search);
+// ?seed=N makes replies reproducible: reply i of this page samples with seed N+i. Without
+// it, the worker draws a fresh seed for every reply.
+const seedBase=/^\d+$/.test(query.get('seed')??'')?Number(query.get('seed')):null;
+let replyIndex=0;
+const replySeed=()=>seedBase===null?undefined:((seedBase+replyIndex++)>>>0)||1;
 let worker,phase='empty',history=[],response,count=0,request=0,transfer,thoughts=new Map(),toolEntries=new Map();
 let cached=false,turnDocuments=null,fromDownload=false,loadPosition=0;
 const updateStorage=installLocalSetup(refreshCache);
@@ -198,11 +203,15 @@ function linkSources(root){
   while(walker.nextNode())if(!walker.currentNode.parentElement.closest('a,button,pre,code'))nodes.push(walker.currentNode);
   for(const node of nodes){
     const fragment=document.createDocumentFragment();let end=0;
-    // Models sometimes put a tool label beside document markers in one bracket.
-    // Only complete document references proceed to the per-turn allowlist below.
-    const text=node.data.replace(/\[([^\[\]\n]+,[^\[\]\n]+)\]/g,(original,list)=>{
+    // Models sometimes put a tool label beside document markers in one bracket, or
+    // name them ("[Source: D1:2]"). Only complete document references proceed to the
+    // per-turn allowlist below.
+    const marker=/^D\d+(?:V\d+)?:\d+$/i;
+    const text=node.data.replace(/\[\s*(?:sources?|citations?|refs?)\s*:\s*([^\[\]\n]+)\]/gi,(original,list)=>{
+      const items=list.trim().split(/\s*[,;]\s*/);
+      return items.every(item=>marker.test(item))?items.map(item=>'['+item+']').join(', '):original;
+    }).replace(/\[([^\[\]\n]+,[^\[\]\n]+)\]/g,(original,list)=>{
       const items=list.split(/\s*,\s*/);
-      const marker=/^D\d+(?:V\d+)?:\d+$/i;
       if(!items.some(item=>marker.test(item)))return original;
       return items.map(item=>marker.test(item)?'['+item+']':item).join(', ');
     });
@@ -260,6 +269,7 @@ function onWorkerMessage(data,selected){
     case 'documentHits':
       for(const hit of data.hits)docs.received(turnDocuments,hit.key,hit.passages);break;
     case 'contextWindow':inspector.context(data.omitted);break;
+    case 'seed':if(response)response.element.dataset.seed=data.seed;break;
     case 'promptTrace':inspector.prefilled(data);break;
     case 'decoderTrace':inspector.decoder(data);break;
     case 'status':
@@ -418,7 +428,7 @@ el('chat-form').onsubmit=async e=>{
   showChatOptions(false);
   const submittedAt=performance.now();
   // Capture the same edition IDs displayed in the composer before changing UI state.
-  const settings={config:getChatSettings(),thinking:el('thinking').checked,tools:el('local-tools').checked};
+  const settings={config:getChatSettings(),thinking:el('thinking').checked,tools:el('local-tools').checked,seed:replySeed()};
   const fileReference=/\b(?:in|from|using|use|read|search|cite|quote|check|summari[sz]e|according to|based on)\s+(?:my|our|the attached|the uploaded)\s+(?:local\s+)?(?:notes?|files?|documents?|spreadsheets?|attachments?)\b/i.test(text);
   const inlineSource=/[\n\r:"“`]/.test(text);
   if(!history.length&&fileReference&&!inlineSource&&(!docs.size||!settings.tools)){

@@ -21,18 +21,23 @@ export function installChatSettings(){
       const input=document.createElement('input');
       Object.assign(input,{type:'number',min,max,step,id:phase+'-'+key,required:true});
       input.setAttribute('aria-label',phase+' '+label);
-      input.oninput=()=>{if(prefs.value!=='fast'){prefs.value='custom';draft.preset='custom';}};
+      input.oninput=()=>{if(!fixed(prefs.value)){prefs.value='custom';draft.preset='custom';}};
       row.insertCell().append(input);
     }
   }
   panel.append(table);
+  // Fast and Model card show their settings read-only: Fast has none, Model card is the card's.
+  const fixed=preset=>preset==='fast'||preset==='card';
+  const help={
+    fast:'Fast takes the most likely token with the accelerated draft decoder, and ends a reply or a line of reasoning that starts repeating itself. Its answers are repeatable.',
+    card:'Model card samples as the model card recommends: the Thinking column for a turn with thinking on, the Answer column for one with it off. Replies that quote files, tools or Wikipedia take the most likely token. Select Balanced to edit the sampling.'
+  };
   function render(){
     prefs.value=draft.preset;el('chat-effort').value=draft.effort;el('chat-limit').value=draft.maxTokens;
     el('system-prompt').value=draft.systemPrompt;
-    const fast=draft.preset==='fast';
-    el('style-help').textContent=fast?'Fast uses the most likely token with the accelerated greedy decoder. Select Balanced to edit the native sampling defaults.':'The model samples from likely tokens. The Thinking switch in chat controls whether it shows a reasoning phase.';
+    el('style-help').textContent=help[draft.preset]??'The model samples from likely tokens. The Thinking switch in chat controls whether it shows a reasoning phase.';
     for(const [key] of fields)for(const phase of ['thinking','answer']){
-      const node=el(phase+'-'+key);node.value=draft[phase][key];node.disabled=fast;
+      const node=el(phase+'-'+key);node.value=draft[phase][key];node.disabled=fixed(draft.preset);
     }
   }
   el('settings-open').onclick=()=>{draft=structuredClone(active);render();dialog.showModal();};
@@ -47,7 +52,7 @@ export function installChatSettings(){
     if(!e.target.reportValidity())return;
     draft.systemPrompt=el('system-prompt').value;draft.effort=el('chat-effort').value;
     draft.maxTokens=Number(el('chat-limit').value);
-    if(draft.preset!=='fast')for(const [key] of fields)for(const phase of ['thinking','answer'])draft[phase][key]=el(phase+'-'+key).valueAsNumber;
+    if(!fixed(draft.preset))for(const [key] of fields)for(const phase of ['thinking','answer'])draft[phase][key]=el(phase+'-'+key).valueAsNumber;
     if(active.preset!==draft.preset && presets[draft.preset]){
       const effort=presets[draft.preset].reasoning_effort;
       if(effort!=='auto')el('thinking').checked=effort!=='off';

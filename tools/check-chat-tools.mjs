@@ -22,8 +22,18 @@ assert.match(await searchDocument({args:{query:'kelp'}},notes),/0 matching lines
 await assert.rejects(()=>searchDocument({args:{query:'notes'}},null));
 console.log('Local arithmetic, tool schemas and streaming delimiters passed.');
 
-const {sampleToken,presetSettings,promptForToday}=await import('../src/chat/chat-settings.mjs');
+const {sampleToken,presetSettings,phaseSettings,promptForToday}=await import('../src/chat/chat-settings.mjs');
 const balanced=presetSettings('balanced'),settings=balanced.answer;
+// Fast, the default, takes the most likely token. Model card samples with the card's
+// settings, one set per turn, and decodes evidence greedily.
+const fast=presetSettings(),card=presetSettings('card');
+assert.equal(fast.preset,'fast');assert(fast.greedy&&!card.greedy&&card.exactEvidence);
+assert.deepEqual(card.thinking,{temperature:1,top_p:.95,top_k:20,min_p:0,presence_penalty:1.5,repetition_penalty:1});
+assert.deepEqual(card.answer,{temperature:.7,top_p:.8,top_k:20,min_p:0,presence_penalty:1.5,repetition_penalty:1});
+assert.equal(phaseSettings(card,{thinkingTurn:true,inThought:false}),card.thinking);
+assert.equal(phaseSettings(card,{thinkingTurn:false,inThought:false}),card.answer);
+assert.equal(phaseSettings(balanced,{thinkingTurn:true,inThought:false}),balanced.answer);
+assert.equal(phaseSettings(balanced,{thinkingTurn:true,inThought:true}),balanced.thinking);
 assert.equal(settings.temperature,.3);
 assert.equal(balanced.thinking.presence_penalty,1.5);
 assert.equal(presetSettings('code').answer.temperature,.6);
@@ -33,6 +43,13 @@ assert.equal(sampleToken([0,0,0],{...settings,top_p:1,min_p:0,top_k:2},new Set()
 assert.equal(sampleToken([1,1,0],{...settings,top_p:.1},new Set(),()=>.99),0);
 assert.equal(sampleToken([1,0,0],{...settings,min_p:1},new Set(),()=>.99),0);
 assert(!promptForToday('{date}').includes('{date}'));
+// A reply that writes its last block again has looped; lists and short refrains have not.
+const {repeatedTail}=await import('../src/chat/repetition.mjs');
+const sentence='Lina will send the access cards by Friday. ';
+assert.equal(repeatedTail('Answer. '+sentence+sentence),sentence.length);
+assert.equal(repeatedTail('Answer. '+sentence),0);
+assert.equal(repeatedTail('1. Yes\n2. Yes\n3. Yes\n'),0);
+assert.equal(repeatedTail('Departure: 08:05\nArrival: 09:35\nDeparture: 09:10\nArrival: 10:15\n'),0);
 
 const {readAttachedDocument}=await import('../src/chat/chat-tools.mjs');
 const small=new File(['## Invite a guest\nOpen the account menu.\n![Open](https://example.invalid/pic)\nEnter&nbsp; email address.\nChoose a role.\nCreate invitation.'],'instructions.txt');

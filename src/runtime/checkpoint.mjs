@@ -3,7 +3,7 @@ import {hostConfig} from './host-config.mjs';
 // as the hosting page's checkpointUrl (host-config.mjs).
 export const releaseCheckpoint={
   name:'whittle-9b.whittlebin',url:hostConfig.checkpointUrl??'./checkpoints/whittle-9b.whittlebin',bytes:2470984844,
-  sha256:'10983aac71a78452dae9380f161e6a3a9adb54a9d2afc9aece42ede6d2a09331'
+  sha256:'e3bf5b44a31e83d4e51e7d5d8ba9ba1b0f0fb0be93b12f9921b90a371e7e8969'
 };
 const cacheDir=async(release)=> (await navigator.storage.getDirectory()).getDirectoryHandle(release.directory??'whittle-checkpoints',{create:true});
 export async function savedFile(release){return cached(await cacheDir(release),release);}

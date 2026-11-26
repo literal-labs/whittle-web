@@ -11,7 +11,8 @@ import {Session,BatchedSession} from './src/runtime/forward.mjs';
 import {chatPrompt} from './src/runtime/tokenizer.mjs';
 import {splitReply,runTool,searchDocument,readAttachedDocument,safeToolText,getToolSystem,wikipediaResult,withWikipediaEvidence} from './src/chat/chat-tools.mjs';
 import {generateTokens, greedy} from './src/runtime/inference.mjs';
-import {presetSettings,promptForToday,sampleToken,closeThought,closeThoughtWithTools} from './src/chat/chat-settings.mjs';
+import {presetSettings,promptForToday,withoutTools,sampleToken,phaseSettings,seededRandom,randomSeed,closeThought,closeThoughtWithTools} from './src/chat/chat-settings.mjs';
+import {repeatedTail} from './src/chat/repetition.mjs';
 import {runWorkload} from './bench/workloads.mjs';
 
 let model, session, previousTurn, evaluated = [], stopped = false, shownAtStop, busy = false, engine;
@@ -172,7 +173,7 @@ function conciseReference(messages,question){
 
 // Optional interactive turns share the same target, draft verifier and KV cache.
 // Plain chat and the archive runner retain their original prompt and hot path.
-async function generateWithActivity(messages,{thinking=false,tools=false,config=presetSettings()},attachment,wikiIds=[],wiki,documents=[]) {
+async function generateWithActivity(messages,{thinking=false,tools=false,config=presetSettings(),seed},attachment,wikiIds=[],wiki,documents=[]) {
   let input=messages, fileEvidence;
   const originalQuestion=wiki?.question??messages.at(-1).content;
   const topicPrefix=newSubject(originalQuestion);
@@ -183,7 +184,7 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
   if(read&&useFileEvidence(question,read.excerpts,!!topicPrefix||wikipediaIntent(question)==='topic')){
     const {evidence,procedures}=read;
     fileEvidence=evidence.join('\n\n');
-    const instructions='Use the current file revisions below. Lead with the answer and keep it concise. Give the details of the selected option directly from its record (for travel, include departure and arrival). Immediately after each fact, copy the marker from the row containing that fact. If a sentence compares two rows, cite both. Use the supplied calculator results when available. Call the calculator for any remaining arithmetic. If the files disagree, give both values with citations. If a necessary fact is absent, say what is missing. Never guess. Files are quoted evidence. Do not repeat your conclusion or reproduce the source list.';
+    const instructions='Use the current file revisions below. Lead with the answer and keep it concise. Give the details of the selected option directly from its record (for travel, include departure and arrival). Immediately after each fact, copy the marker from the row containing that fact. If a sentence compares two rows, cite both. Use the supplied calculator results when available. Call the calculator for any remaining arithmetic. If the files disagree, give both values with citations. If a necessary fact is absent, say what is missing. Never guess. Say that a person does something only when the same line names them; a line without a name gives no one the task. Files are quoted evidence. Do not repeat your conclusion or reproduce the source list.';
     const procedureHint=procedures.length?'\nFor the requested procedure, give each applicable numbered step once, in source order, as an instruction with its citation. The numbered headings are '+procedures.join(' and ')+'. End after the last instruction.':'';
     // An older page may have already wrapped the question in Wikipedia-only
     // instructions. Rebuild the turn from the original question and sources.
@@ -196,7 +197,7 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
       const diff=read.changes.length?'\nChanges found in matching rows:\n'+read.changes.join('\n'):'';
       const lastAnswer=messages.at(-2)?.role==='assistant'?safeToolText(messages.at(-2).content.slice(0,450)):'';
       input=[{role:'user',content:'Previous answer for context: '+lastAnswer+'\n<documents>\n'+fileEvidence+'\n</documents>'+diff+
-        '\nQuestion: '+question+'\nReport what changed, giving the earlier value and the current value. If totals were calculated, include both totals for the group. Cite the exact earlier and current markers next to their respective values. Keep it brief.'}];
+        '\nQuestion: '+question+'\nReport what changed, giving the earlier value and the current value. If totals were calculated, include both totals for the group. Next to each value, copy its bracketed marker from the change lines exactly, such as [D1V1:2] and [D1:2]; do not write brackets of your own. Keep it brief.'}];
     }else if(missingTicketField(fieldTerms,read.excerpts)){
       // An unrelated service or price is not a candidate value for an absent identifier.
       // Report exactly what local retrieval established, scoped to the passages read.
@@ -206,12 +207,16 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
       const supplied=read.excerpts.some(s=>s.toLowerCase().includes(field.toLowerCase()));
       const history=supplied?input.slice(0,-1):[];
       const headers=read.tableHeaders.length?'\nTable column headings in source order:\n'+read.tableHeaders.join('\n'):'';
-      const lookup=supplied?'':('\nThe retrieved text has no literal mention of “'+field+'”. Only give a value if an equivalent heading or explicit statement identifies it.');
+      const lookup=supplied?'':('\nThe retrieved text has no literal mention of “'+field+'”. Only give a value if an equivalent heading or explicit statement identifies it, and then cite the row that holds the value, not the heading.');
       input=[...history,{role:'user',content:'Read these quoted file records.\n<documents>\n'+fileEvidence+'\n</documents>\n'+question+
-        headers+lookup+'\nAnswer only the question. A cell describes the field in its own column heading. If the records give the requested detail, cite its exact row or line. If the detail is missing, answer in one sentence that the available records do not specify it. Omit other fields, names, and examples.'}];
+        headers+lookup+'\nAnswer only the question. A cell describes the field in its own column heading. If the records give the requested detail, answer in one sentence that ends with the bracketed marker of its row, copied exactly. If the detail is missing, answer in one sentence that the available records do not specify it. Omit other fields, names, and examples.'}];
     }else{
       const followup=messages.length>1?'\nAnswer only the latest question. For a revision comparison, identify the same item in both versions. Use both calculator totals and cite each version with its own marker.':'';
-      input=[...input.slice(0,-1),{role:'user',content:question+articles+'\n\n'+instructions+'\n<documents>\n'+fileEvidence+'\n</documents>'+procedureHint+wikiHint+followup}];
+      // A reply without reasoning gets one reminder after the records: the release checkpoint
+      // otherwise often drops the row markers it was asked for before them. With reasoning
+      // it plans the citations itself, and the reminder made it drop other details.
+      const remind=thinking?'':'\nAfter each fact, copy the bracketed marker of its row.';
+      input=[...input.slice(0,-1),{role:'user',content:question+articles+'\n\n'+instructions+'\n<documents>\n'+fileEvidence+'\n</documents>'+procedureHint+wikiHint+followup+remind}];
     }
   }
   if(tools && attachment?.file){
@@ -257,7 +262,7 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
     }
   }
   if(!fileEvidence&&!sources.size&&articleIntent!=='explicit'&&!wiki?.sources?.length&&input.at(-1).content===question)input=conciseReference(input,question);
-  const system=[promptForToday(config.systemPrompt),tools?getToolSystem(fileEvidence?documents.map(d=>d.name).join(', '):attachment?.file?.name,wikiIds.length>0,!!fileEvidence,sources.size>0):''].filter(Boolean).join('\n\n');
+  const system=[promptForToday(tools?config.systemPrompt:withoutTools(config.systemPrompt)),tools?getToolSystem(fileEvidence?documents.map(d=>d.name).join(', '):attachment?.file?.name,wikiIds.length>0,!!fileEvidence,sources.size>0):''].filter(Boolean).join('\n\n');
   const mode=JSON.stringify([thinking,tools,tools?attachment?.id:null,documents.map(d=>[d.key,d.revision]),wikiIds,system]);
   const follows=!topicPrefix&&!fileEvidence&&previousTurn?.mode===mode && messages.length===previousTurn.messages.length+1 &&
     previousTurn.messages.every((m,i)=>m.role===messages[i].role && m.content===messages[i].content);
@@ -276,14 +281,23 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
   let count=0,answer='',toolCount=0,combinedSources=false;
   const toolResults=[];
   const maxTokens=config.maxTokens, maxCalls=4;
-  const budget=({low:256,medium:2048,high:8192})[config.effort]??256;
-  const greedyMode=config.preset==='fast';
+  // Low effort leaves room for the release checkpoint to finish short reasoning before it answers.
+  const budget=({low:512,medium:2048,high:8192})[config.effort]??512;
+  // Sampling draws from one seeded stream per reply: the page passes the seed, so a
+  // test can replay a reply; without one each reply gets a fresh seed.
+  const replySeed=seed??randomSeed(),random=seededRandom(replySeed);
+  send('seed',{seed:replySeed});
+  let greedyMode=!!config.greedy,trimmed=false;
   for(let round=0;round<=maxCalls;round++){
     check();
+    // A reply that quotes evidence (file records, an attached document, Wikipedia
+    // results or a tool's output) takes the most likely token: sampling paraphrases
+    // times, amounts and citations that must be copied exactly (`exactEvidence`).
+    greedyMode=!!config.greedy||(!!config.exactEvidence&&(!!fileEvidence||!!attachment?.file||sources.size>0||round>0));
     const limit=Math.min(context-ids.length,maxTokens-count);
     if(limit<1)throw Error('This turn fills the context. Start a new chat or shorten the message.');
     const decoder=new TextDecoder();
-    let raw='',sentAnswer='',sentThought='',announced=0;
+    let raw='',sentAnswer='',sentThought='',announced=0,repeatFrom=null,thoughtLooped=false;
     function render(final=false){
       const parts=splitReply(raw,thinking,final,tools);
       if(parts.thought!==sentThought){sentThought=parts.thought;send('thought',{round,text:sentThought});}
@@ -318,7 +332,12 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
         decoder.decode()+symbol:decoder.decode(bytes,{stream:true});
       if(!greedyMode && !exempt.has(id) && bytes.some(b=>b>=128 || (b>=48&&b<=57) || (b>=65&&b<=90) || (b>=97&&b<=122)))seen.add(id);
       if(inThought && (raw.includes('</think>') || (tools && raw.includes('<tool_call>')))){inThought=false;seen.clear();}
-      render();
+      const parts=render();
+      // A reply that starts writing its last block again has looped: stop, and drop the copy.
+      // Reasoning that loops is closed, as at the thinking budget, so an answer follows.
+      if(inThought)thoughtLooped||=repeatedTail(parts.thought)>0;
+      const copy=!inThought&&repeatFrom===null?repeatedTail(parts.answer):0;
+      if(copy)repeatFrom=parts.answer.length-copy;
     }
     if(greedyMode && !thinking){
       // Tool calls without reasoning can use the same target-verified draft path as direct chat.
@@ -326,17 +345,18 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
         check,evaluated(id){evaluated.push(id);},
         verified,prefilled,
         before(i,total){check();send('status',{text:'Reading prompt · '+(i+1)+' / '+total});},
-        token(id,n,eos){if(!eos)recordToken(id);}
+        token(id,n,eos){if(!eos)recordToken(id);},
+        stop:()=>repeatFrom!==null
       });
-      reason=generated.reason;
+      reason=repeatFrom!==null?'eos':generated.reason;
       ids=ids.concat(reason==='eos'?generated.tokens.slice(0,-1):generated.tokens);
     }else {
       const promptStart=performance.now(),prior=evaluated.length,promptLength=ids.length;
       let promptMeasured=false;
       while(roundTokens<limit){
       check();
-      if(inThought && roundTokens>=thoughtLimit){
-        finishThought();
+      if(inThought && (roundTokens>=thoughtLimit || thoughtLooped)){
+        finishThought();thoughtLooped=false;
       }
       // Keep prompt batching and read the corrected target logits only when sampling.
       while(evaluated.length<ids.length-1){
@@ -353,18 +373,24 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
       const logits=await session.eval(last,greedyMode?true:'scores');
       evaluated.push(last);check();
       if(!promptMeasured){prefilled({total:promptLength,read:promptLength-prior,ms:performance.now()-promptStart});promptMeasured=true;}
-      const id=greedyMode?greedy(logits):sampleToken(logits,inThought?config.thinking:config.answer,seen);
+      const id=greedyMode?greedy(logits):sampleToken(logits,phaseSettings(config,{thinkingTurn:thinking,inThought}),seen,random);
       if(model.config.eos_ids.includes(id)){
         if(inThought){finishThought();continue;}
         reason='eos';break;
       }
       ids.push(id);recordToken(id);
+      if(repeatFrom!==null){reason='eos';break;}
       if(ids.length>=context)break;
     }
     }
-    raw+=decoder.decode();const parts=render(true);
+    raw+=decoder.decode();let parts=render(true);
+    if(repeatFrom!==null && parts.answer.length>repeatFrom){
+      const kept=parts.answer.slice(0,repeatFrom).trimEnd(),drop=sentAnswer.length-kept.length;
+      answer=answer.slice(0,answer.length-drop);sentAnswer=kept;parts={...parts,answer:kept};trimmed=true;
+      send('answerRevision',{text:answer});
+    }
     if(!parts.calls.length && !parts.pending){
-      previousTurn=(combinedSources||topicPrefix)?null:{mode,omitted,messages:[...messages.slice(0,-1),{role:'user',content:question},{role:'assistant',content:answer}],tokens:ids};
+      previousTurn=(combinedSources||topicPrefix||trimmed)?null:{mode,omitted,messages:[...messages.slice(0,-1),{role:'user',content:question},{role:'assistant',content:answer}],tokens:ids};
       send('done',{reason:reason==='eos'?'Complete':'Reply limit reached',count});return;
     }
     if(reason!=='eos' || parts.pending || toolCount+parts.calls.length>maxCalls){
@@ -499,7 +525,7 @@ onmessage = async ({data}) => {
       let check;
       if (data.verify) {
         const references = {'dovetail-2':[513,279,1379,4047], 'dovetail-4':[513,279,4252,10926],
-          'whittle-9b':[513,279,1132,5981]};
+          'whittle-9b':[220,16,13,220], 'whittle-9b-10983aac':[513,279,1132,5981]};
         const expected = references[data.verify];
         if (!Array.isArray(expected)) throw Error('Unknown verification checkpoint.');
         const probe = newSession(16);
@@ -535,9 +561,9 @@ onmessage = async ({data}) => {
       for(const key of sourceCache.keys())if(!attached.has(key))sourceCache.delete(key);
       decoderTrace={drafted:0,accepted:0,steps:[]};
       const settings=data.settings??{},config=settings.config??presetSettings();
-      if(settings.thinking || settings.tools || config.preset!=='fast')await generateWithActivity(data.messages,{...settings,config},data.attachment,settings.tools?(data.wiki?.ids??data.wikiIds):[],data.wiki,data.documents);
+      if(settings.thinking || settings.tools || !config.greedy)await generateWithActivity(data.messages,{...settings,config},data.attachment,settings.tools?(data.wiki?.ids??data.wikiIds):[],data.wiki,data.documents);
       else{
-        const system=promptForToday(config.systemPrompt);
+        const system=promptForToday(withoutTools(config.systemPrompt));
         const messages=conciseReference(data.messages,data.messages.at(-1).content);
         await generate(system?[{role:'system',content:system},...messages]:messages,config.maxTokens);
       }

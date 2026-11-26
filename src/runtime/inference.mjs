@@ -48,7 +48,8 @@ export async function generateTokens(session, ids, from, limit, observe) {
     observe.token(next,tokens.length,eos);predictor?.add(next);
   }
   observe.check();deliver(id);
-  while(tokens.length<limit && reason!=='eos'){
+  // observe.stop: the caller has seen enough (every verified token is still delivered).
+  while(tokens.length<limit && reason!=='eos' && !observe.stop?.()){
     observe.check();
     let draft=null,learned=false,draftMs=0;
     const room=Math.min(session.capacity-session.pos,limit-tokens.length);

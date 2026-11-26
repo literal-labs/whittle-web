@@ -39,7 +39,7 @@ export async function checkExample(row,question,trainFiles){
   const original=Worker.prototype.postMessage;
   let delivered;
   Worker.prototype.postMessage=function(data,...ports){
-    if(data.type==='generate')delivered={tools:data.settings.tools,thinking:data.settings.thinking,
+    if(data.type==='generate')delivered={seed:data.settings.seed,tools:data.settings.tools,thinking:data.settings.thinking,
       files:data.documents?.length??0,editions:data.wiki?.ids??data.wikiIds??[]};
     return original.call(this,data,...ports);
   };

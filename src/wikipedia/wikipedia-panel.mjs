@@ -39,7 +39,7 @@ export function installWikiLibrary(){
     for(const pack of packs){
       const row=rows.get(pack.id);if(!row)continue;
       const busy=!!row.controller;
-      row.box.dataset.saved=String(row.saved);row.use.checked=row.enabled&&(!inChat()||el('local-tools').checked);
+      row.box.dataset.saved=String(row.saved);row.box.dataset.busy=String(busy);row.use.checked=row.enabled&&(!inChat()||el('local-tools').checked);
       row.options.hidden=!row.saved||busy;row.keep.hidden=!row.confirmRemove;
       row.choice.hidden=!row.saved;row.remove.hidden=!row.saved||busy;row.transfer.hidden=!busy;
       row.primary.textContent=busy?(row.saved?'Cancel indexing':'Cancel download'):!row.saved?(inChat()?'Download & use':'Download')+' · '+Math.round(pack.bytes/1e6)+' MB':
