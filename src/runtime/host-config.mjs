@@ -5,6 +5,10 @@
 //   hosted         true when another page hosts the app: that page brings its own
 //                  offline cache, so the app registers no service worker
 //   wikipedia      false to leave offline Wikipedia out (default: on)
+//   packUrls       { [pack id]: URL } for each Wikipedia edition, instead of knowledgeUrl
+//   libzim         false: the page doesn't serve libzim, so ?zimReader=libzim does nothing
+//   links          { release, ios, macos }: where the footer's links go; one without a
+//                  URL isn't shown
 // Workers have no document, so they see the defaults; only the page downloads.
 const element=globalThis.document?.getElementById('whittle-config');
 export const hostConfig=element?JSON.parse(element.textContent):{};

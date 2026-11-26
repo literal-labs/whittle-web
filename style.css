@@ -165,7 +165,7 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 .skip-link{position:fixed;top:.5rem;left:.5rem;transform:translateY(-160%);z-index:30;color:var(--paper);background:var(--ink);padding:.65rem 1rem}
 .skip-link:focus{transform:none}
 #motion-control{background:transparent;color:var(--muted);font:.73rem var(--mono);min-height:2.75rem;padding:.4rem .2rem}
-#motion-control:hover{text-decoration:underline}#motion-control::before{content:'Ⅱ';margin-right:.45rem;color:#92512f}#motion-control[aria-pressed=true]::before{content:'▷'}
+#motion-control:hover{text-decoration:underline}#motion-control::before{content:'Ⅱ' / '';margin-right:.45rem;color:#92512f}#motion-control[aria-pressed=true]::before{content:'▷' / ''}
 @media(prefers-reduced-motion:reduce){#motion-control{display:none}}
 .motion-paused *,.motion-paused *::after,.motion-paused *::before{animation-duration:0s!important;transition-duration:0s!important}
 .bar>div,.chat-brand{min-width:0}.chat-settings label,.chat-settings button{min-height:1.9rem}
@@ -407,3 +407,4 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 #file-questions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.25rem 0 .65rem}
 #file-questions button{min-height:2.75rem;max-width:100%;overflow-wrap:anywhere;text-align:left;line-height:1.35;padding:.45rem .7rem;border:1px solid var(--line);border-radius:.35rem}
 #file-questions button:hover{border-color:var(--muted)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

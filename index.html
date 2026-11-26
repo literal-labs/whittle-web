@@ -24,7 +24,7 @@
 <button type="button" class="privacy-link" data-privacy aria-haspopup="dialog">Try it offline <span aria-hidden="true">→</span></button>
 <div class="setup-actions"><div class="choose-action"><div class="acquire"><button id="download" type="button">Download model <span aria-hidden="true">↓</span></button><label class="pick" for="file">Choose local file</label></div>
 <p class="file-info" id="file-info">Whittle 9B <span>·</span> 2.47 GB <span>·</span> One-time download</p></div>
-<div class="progress" id="transfer" hidden><div><span id="transfer-label" role="status"></span><button id="cancel-load" class="text-button" type="button">Cancel</button></div><progress id="transfer-meter" aria-label="Preparing the model" max="1" value="0"></progress></div></div>
+<div class="progress" id="transfer" hidden><div><span id="transfer-label" role="status"></span><button id="cancel-load" class="text-button" type="button">Cancel</button></div><progress id="transfer-meter" aria-labelledby="transfer-label" max="1" value="0"></progress></div></div>
 <button type="button" class="privacy-link" data-wikipedia aria-haspopup="dialog">Offline Wikipedia</button>
 <div id="offline-controls"><span id="offline-status" role="status"></span> <button type="button" id="remove-model" hidden>Remove saved model · 2.47 GB</button></div>
 <p id="challenge-landing" hidden>Two sample files and a question will be ready when the model loads.</p>
@@ -32,7 +32,7 @@
 </div>
 <div id="hero-art-slot"><figure id="sculpture" aria-label="A knife peels a W-shaped shaving from a wooden tensor of 16 by 4 by 4 ternary weights"><canvas id="pixels" aria-hidden="true" width="288" height="202"></canvas></figure></div>
 </section>
-<input id="file" type="file" accept=".whittlebin" aria-label="Choose a local Whittle checkpoint">
+<input id="file" type="file" accept=".whittlebin">
 <div id="workspace" hidden>
 <div class="privacy-strip"><span class="local-dot" aria-hidden="true"></span><span><strong>On-device chat.</strong> Your messages and files never leave this browser.</span><button type="button" data-privacy aria-haspopup="dialog">Verify privacy <span aria-hidden="true">↗</span></button></div>
 <section class="chat" id="conversation" aria-label="Chat">

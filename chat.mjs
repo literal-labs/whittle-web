@@ -81,8 +81,15 @@ function progress(label,fraction=null){
   status.textContent=label;el('transfer-label').textContent=label;
   art.change(label.startsWith('Verifying')?'verify':label.startsWith('Downloading')?'download':'loading',fraction);
   const meter=el('transfer-meter');
-  loadPosition=transferPosition(label,fraction,fromDownload,loadPosition);meter.value=loadPosition;meter.setAttribute('aria-valuetext',label);
+  loadPosition=transferPosition(label,fraction,fromDownload,loadPosition);
+  // While a percentage is shown, the bar says the same; otherwise the overall journey.
+  meter.value=fraction??loadPosition;meter.setAttribute('aria-valuetext',label);
 }
+// Says what happened where the change isn't otherwise visible (a cancelled download).
+const announcer=document.createElement('p');
+announcer.setAttribute('role','status');announcer.className='visually-hidden';
+el('welcome').append(announcer);
+function announce(text){announcer.textContent='';setTimeout(()=>{announcer.textContent=text;},50);}
 function showChatOptions(open){
   el('chat-options').hidden=!open;
   el('options-toggle').setAttribute('aria-expanded',String(open));
@@ -218,8 +225,9 @@ function welcome(){
 function fatal(text){
   pendingSearch?.abort();pendingSearch=null;
   benchmark.error(text);worker?.terminate();worker=null;releaseSaved?.();releaseSaved=null;welcome();state('empty');
-  status.textContent=text+' Choose a checkpoint to retry.';
-  el('load-error').textContent=status.textContent;el('load-error').hidden=false;
+  status.textContent=text;
+  el('load-error').textContent=text;el('load-error').hidden=false;
+  el('download').focus({preventScroll:true});
   document.dispatchEvent(new CustomEvent('whittle:error',{detail:{message:text}}));
 }
 function newRequest(){
@@ -361,6 +369,7 @@ file.onchange=()=>{
 };
 el('download').onclick=async()=>{
   const id=newRequest(),controller=new AbortController();transfer=controller;state('downloading');progress(cached?'Opening saved checkpoint…':'Starting download…');
+  el('cancel-load').focus({preventScroll:true});
   try{
     await inspectDevice();
     if(id!==request)return;
@@ -377,7 +386,10 @@ el('download').onclick=async()=>{
   }catch(error){if(id===request)fatal(error.message);}
   finally{controller.abort();if(transfer===controller)transfer=null;}
 };
-el('cancel-load').onclick=()=>{newRequest();state('empty');status.textContent='Cancelled';};
+el('cancel-load').onclick=()=>{
+  newRequest();state('empty');status.textContent='Download cancelled';
+  el('download').focus({preventScroll:true});announce('Download cancelled. Download again to continue from where it stopped.');
+};
 el('change-model').onclick=()=>{newRequest();state('empty');status.textContent='Choose a checkpoint';el('download').focus();};
 el('show-activity').onchange=()=>{
   const hidden=!el('show-activity').checked;log.classList.toggle('hide-activity',hidden);
@@ -465,9 +477,17 @@ el('chat-form').onsubmit=async e=>{
 };
 prompt.oninput=()=>state(phase);
 prompt.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();el('chat-form').requestSubmit();}};
-for(const link of document.querySelectorAll('[data-link]')){
-  link.onclick=e=>{e.preventDefault();el('release-link-name').textContent=link.dataset.link;el('release-dialog').showModal();};
+// The release and native-runtime links go where the hosting page says
+// (hostConfig.links: { release, ios, macos }); a link without a URL isn't shown.
+for(const link of document.querySelectorAll('#more [data-link]')){
+  const url=hostConfig.links?.[link.getAttribute('href').slice(1)];
+  if(url){link.href=url;link.target='_blank';link.rel='noopener noreferrer';}
+  else link.hidden=true;
 }
+for(const group of document.querySelectorAll('#more .footer-release,#more .footer-native')){
+  group.hidden=![...group.querySelectorAll('a')].some(link=>!link.hidden);
+}
+el('more').hidden=[...el('more').children].every(group=>group.hidden);
 el('close-dialog').onclick=()=>el('release-dialog').close();
 const privacyDialog=el('privacy-dialog');
 for(const button of document.querySelectorAll('[data-privacy]')){

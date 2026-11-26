@@ -35,6 +35,22 @@ function verifyFile(file,signal,onProgress){
     worker.postMessage(file);
   });
 }
+const gigabytes=bytes=>(bytes/1e9).toFixed(1)+' GB';
+function spaceError(release){
+  return Error('This browser doesn\'t have room to save the model: it needs about '+gigabytes(release.bytes*1.05)+
+    ' free. Free up disk space and press Download again, or choose a copy of the file on this device.');
+}
+function networkError(){
+  return Error('The download stopped: the connection dropped. Press Download to continue from where it stopped.');
+}
+// Check there is room before downloading (browsers report an estimate).
+async function checkSpace(bytes,release){
+  try{
+    const {quota,usage}=await navigator.storage.estimate();
+    if(Number.isFinite(quota)&&Number.isFinite(usage)&&quota-usage<bytes*1.05)throw spaceError(release);
+  }catch(error){if(error.message?.startsWith('This browser'))throw error;}
+}
+
 export async function acquireCheckpoint({signal,onProgress,release=releaseCheckpoint,source}){
   if(!navigator.storage?.getDirectory)throw Error('Browser storage is unavailable. Download the model file and choose it from your device.');
   const dir=await cacheDir(release);
@@ -42,32 +58,50 @@ export async function acquireCheckpoint({signal,onProgress,release=releaseCheckp
     signal.throwIfAborted();
     const local=await cached(dir,release);
     if(local)return local;
-    const reply=source?new Response(source):await fetch(release.url,{signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
-    if(!reply.ok || !reply.body)throw Error('Download unavailable. Retry or choose a local file.');
     const handle=await dir.getFileHandle(release.sha256,{create:true});
-    const writer=await handle.createWritable(),reader=reply.body.getReader();
-    let received=0,closed=false,lastNotice=-Infinity;
+    // A download that stopped part-way (cancelled, or the connection dropped) left
+    // what had arrived: continue from there with a Range request.
+    let have=source?0:(await handle.getFile()).size;
+    if(have>=release.bytes)have=0;
+    await checkSpace(release.bytes-have,release);
+    let reply;
     try{
+      reply=source?new Response(source):await fetch(release.url,{signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',
+        headers:have?{Range:'bytes='+have+'-'}:{}});
+    }catch(error){throw signal.aborted?error:networkError();}
+    if(!reply.ok || !reply.body)throw Error('The model download isn\'t available right now ('+reply.status+'). Try again later, or choose a copy of the file on this device.');
+    // A server that ignores Range sends the whole file again.
+    if(have && reply.status!==206)have=0;
+    let writer,reader=reply.body.getReader();
+    let received=have,closed=false,lastNotice=-Infinity,keep=true;
+    try{
+      writer=await handle.createWritable({keepExistingData:have>0});
+      if(have)await writer.seek(have);else await writer.truncate(0);
       while(true){
         signal.throwIfAborted();
-        const {value,done}=await reader.read();if(done)break;
+        let chunk;
+        try{chunk=await reader.read();}catch(error){throw signal.aborted?error:networkError();}
+        const {value,done}=chunk;if(done)break;
         received+=value.byteLength;
-        if(received>release.bytes)throw Error('The file exceeds the expected size.');
+        if(received>release.bytes){keep=false;throw Error('The download was longer than the model should be. Press Download to try again.');}
         await writer.write(value);
         if(performance.now()-lastNotice>100){lastNotice=performance.now();onProgress('Downloading',received,release.bytes);}
       }
-      if(received!==release.bytes)throw Error('Incomplete file. Please retry.');
+      if(received!==release.bytes)throw networkError();
       await writer.close();closed=true;
       const file=await handle.getFile();onProgress('Verifying',0,file.size);
-      if(await verifyFile(file,signal,onProgress)!==release.sha256)throw Error('The file does not match this edition. Please retry.');
+      if(await verifyFile(file,signal,onProgress)!==release.sha256){
+        keep=false;throw Error('The downloaded file doesn\'t match Whittle 9B, so it was deleted. Press Download to try again.');
+      }
       const receipt=await (await dir.getFileHandle(release.sha256+'.json',{create:true})).createWritable();
       await receipt.write(JSON.stringify({sha256:release.sha256,size:file.size,modified:file.lastModified}));await receipt.close();
       return new File([file],release.name,{lastModified:file.lastModified});
     }catch(error){
       await reader.cancel().catch(()=>{});
-      if(!closed)await writer.abort().catch(()=>{});
-      await dir.removeEntry(release.sha256).catch(()=>{});
-      throw error;
+      // Keep what arrived so the next download resumes; drop it only if it's wrong.
+      if(writer && !closed)await (keep?writer.close():writer.abort()).catch(()=>{});
+      if(!keep)await dir.removeEntry(release.sha256).catch(()=>{});
+      throw error?.name==='QuotaExceededError'?spaceError(release):error;
     }finally{reader.releaseLock();}
   }
   return navigator.locks? navigator.locks.request('whittle-'+release.sha256,{signal},transfer):transfer();
