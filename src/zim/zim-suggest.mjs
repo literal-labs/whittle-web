@@ -1,6 +1,6 @@
 // Title suggestions and title search from a ZIM archive's title-ordered listing. Not ported: the
-// Rust crate exposes the listing but no search, and the archive's Xapian indexes have no
-// permissively licensed reader.
+// Rust crate exposes the listing but no search. The archive's Xapian indexes have no permissively
+// licensed reader; full-text search uses our own index instead (zim-fulltext.mjs).
 //
 // suggest(): prefix match, case- and accent-insensitive
 // 1. Normalise the query: collapse whitespace and underscores. Fold = NFKD, drop combining marks,
@@ -17,12 +17,12 @@
 //    redirects; shorter titles first; then listing order. Redirects that resolve to an entry
 //    already listed are dropped.
 //
-// searchTitles(): the full-text fallback (fullText:false in the worker)
+// searchTitles(): the fallback until a pack's full-text index exists (fullText:false in the worker)
 // Collect the titles that start with the query's first k words, for k = all words down to 1,
 // and keep those whose words cover every query word (stop words optional) as word prefixes.
 // Stop at the first k that yields a full match. "harry potter chamber secrets" backs off to the
 // "Harry Potter" run and finds "Harry Potter and the Chamber of Secrets". Titles that do not
-// start with a query word are never found; that needs the real full-text index.
+// start with a query word are never found; the full-text index (zim-fulltext.mjs) finds those.
 import {compareBytes,encodeUtf8} from './zim-reader.mjs';
 
 const fold=text=>text.normalize('NFKD').replace(/\p{M}+/gu,'').toLowerCase();

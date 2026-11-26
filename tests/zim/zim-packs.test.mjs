@@ -9,6 +9,8 @@ import {fileURLToPath} from 'node:url';
 import {packs} from '../../src/wikipedia/wikipedia.mjs';
 import {ZimArchive,blobSource} from '../../src/zim/zim-reader.mjs';
 import {suggest} from '../../src/zim/zim-suggest.mjs';
+import {FullTextIndex,buildFullTextIndex} from '../../src/zim/zim-fulltext.mjs';
+import {bytesSource} from '../../src/zim/zim-reader.mjs';
 
 const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 const expected={
@@ -17,11 +19,17 @@ const expected={
     articles_:{
       Total_internal_reflection:{size:17071,sha256:'00661863b0fd4d7218eeb4f7dfcb3601b1e3fc522450a5195fc14255e196fd57'},
       'Schrödinger_equation':{size:51714,sha256:'456b5e00a9fbf13330bb6d32cb8cb85e8fd32e136568dc66ccae6f31f483d6be'}},
-    redirect:['Total_Internal_Reflection','Total_internal_reflection'],suggest:['total internal reflection','Total internal reflection']},
+    redirect:['Total_Internal_Reflection','Total_internal_reflection'],suggest:['total internal reflection','Total internal reflection'],
+    fullText:{documents:21782,first:{'total internal reflection':'Total_internal_reflection',collision:'Collision',
+      // Body text only: no title holds these words.
+      'phenomenon light completely reflected beyond critical angle':'Total_internal_reflection',
+      'state zero electrical resistance some materials low temperature':'Superconductivity'}}},
   top:{entries:705601,clusters:null,articles:703608,title:'Best of Wikipedia',
     main:{size:24536,sha256:'53554b06a95f644073ef61a4b929e11c7f521e81cdb1eada85e4386f77095dd9'},
     articles_:{Jane_Austen:{size:24863,sha256:'64cee5df2163197e759f5aaeec5daf44266a7d25844c9c2bd7793eef8cb4feaf'}},
-    redirect:null,suggest:['jane austen','Jane Austen']}
+    redirect:null,suggest:['jane austen','Jane Austen'],
+    fullText:{documents:50001,first:{'jane austen':'Jane_Austen','harry potter chamber secrets':'Harry_Potter_and_the_Chamber_of_Secrets',
+      'beatles album recorded emi studios zebra crossing cover':'Abbey_Road','novel by jane austen elizabeth bennet':'Pride_and_Prejudice'}}}
 };
 
 // The worker module expects a dedicated worker global; give it a minimal one.
@@ -56,6 +64,16 @@ for(const pack of packs){
     assert.equal((await suggest(z,query,5))[0].title,title);
     // Opening and a few lookups must not read more than a sliver of the pack.
     assert.ok(z.store.stats.bytes<pack.bytes/10,'read '+z.store.stats.bytes+' bytes');
+  });
+  test(pack.title+' pack: full-text index finds articles by their text',{skip},async()=>{
+    const z=await ZimArchive.open(blobSource(await openAsBlob(file)));
+    const index=await FullTextIndex.open(bytesSource(await buildFullTextIndex(z)),z);
+    assert.equal(index.docCount,want.fullText.documents);
+    for(const [query,path] of Object.entries(want.fullText.first)){
+      const [first]=await index.search(query,{numResults:3});
+      assert.equal(first.path,path,query);
+      assert.ok(first.snippet.length>40&&first.snippet.length<=242&&!/[<>]/.test(first.snippet),first.snippet);
+    }
   });
   test(pack.title+' pack: worker protocol matches libzim-wasm',{skip},async()=>{
     const ask=await workerClient();
