@@ -1,4 +1,4 @@
-import {packs,searchWiki,openWikiArticle} from './wikipedia.mjs';
+import {packs,searchWiki,openWikiArticle,indexWikiPack,removeWikiIndex} from './wikipedia.mjs';
 import {acquireCheckpoint,hasCachedCheckpoint,removeSavedModel} from '../runtime/checkpoint.mjs';
 const el=id=>document.getElementById(id);
 function element(tag,text,cls){const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node;}
@@ -21,7 +21,7 @@ export function installWikiLibrary(){
     activeIds=active.map(p=>p.id);
     const downloading=packs.find(p=>rows.get(p.id)?.controller);
     const button=el('wiki-source-button');
-    button.textContent=downloading?'Downloading '+downloading.title+'…':active.length?'Wikipedia · '+active.map(p=>p.title).join(' + '):saved.length?'Wikipedia · off':'Add Wikipedia';
+    button.textContent=downloading?(rows.get(downloading.id).saved?'Indexing ':'Downloading ')+downloading.title+'…':active.length?'Wikipedia · '+active.map(p=>p.title).join(' + '):saved.length?'Wikipedia · off':'Add Wikipedia';
     button.classList.toggle('source-active',!!active.length);
     const starter=el('log').querySelector('[data-wiki-starter]');
     if(starter){
@@ -42,10 +42,10 @@ export function installWikiLibrary(){
       row.box.dataset.saved=String(row.saved);row.use.checked=row.enabled&&(!inChat()||el('local-tools').checked);
       row.options.hidden=!row.saved||busy;row.keep.hidden=!row.confirmRemove;
       row.choice.hidden=!row.saved;row.remove.hidden=!row.saved||busy;row.transfer.hidden=!busy;
-      row.primary.textContent=busy?'Cancel download':!row.saved?(inChat()?'Download & use':'Download')+' · '+Math.round(pack.bytes/1e6)+' MB':
+      row.primary.textContent=busy?(row.saved?'Cancel indexing':'Cancel download'):!row.saved?(inChat()?'Download & use':'Download')+' · '+Math.round(pack.bytes/1e6)+' MB':
         !inChat()?'Find “'+examples[pack.id].query+'”':el('prompt').value.trim()?'Use with my draft':'Ask “'+examples[pack.id].question+'”';
       row.primary.disabled=row.saved&&inChat()&&el('prompt').disabled;
-      row.primary.title=busy?'Cancel '+pack.title+' download':row.primary.textContent;
+      row.primary.title=busy?'Cancel '+pack.title+(row.saved?' indexing':' download'):row.primary.textContent;
     }
   }
   async function refresh(){
@@ -83,9 +83,14 @@ export function installWikiLibrary(){
           const phase=(source&&label==='Downloading'?'Importing':label)+'…';
           if(note.textContent!==phase)note.textContent=phase;
         }});
-        row.saved=true;usePack(pack,true);
-        note.textContent='Saved on this device.';
-        channel?.postMessage('refresh');
+        row.saved=true;usePack(pack,true);channel?.postMessage('refresh');
+        // Index the articles for full-text search. The pack is usable meanwhile (title search),
+        // and a cancelled or failed build is retried by the next search.
+        note.textContent='Indexing for search…';meter.value=0;percent.textContent='0%';
+        try{
+          await indexWikiPack(pack,{signal:controller.signal,onProgress:(done,total)=>{meter.value=done/total;percent.textContent=Math.floor(done*100/total)+'%';}});
+          note.textContent='Saved on this device.';
+        }catch{note.textContent=controller.signal.aborted?'Saved. Indexing will resume on your next search.':'Saved on this device. Search matches titles until indexing succeeds.';}
       }catch(e){note.textContent=controller.signal.aborted?'Download cancelled.':e.message;}
       finally{row.controller=null;sync();}
     };
@@ -106,7 +111,7 @@ export function installWikiLibrary(){
         note.textContent='Remove '+pack.title+' from this device?';sync();row.keep.focus();return;
       }
       row.remove.disabled=true;
-      try{await removeSavedModel(pack);row.saved=false;usePack(pack,false);note.textContent='Removed from this device.';invalidate();channel?.postMessage('refresh');row.primary.focus();}
+      try{await removeSavedModel(pack);await removeWikiIndex(pack);row.saved=false;usePack(pack,false);note.textContent='Removed from this device.';invalidate();channel?.postMessage('refresh');row.primary.focus();}
       catch(e){note.textContent=e.message;}finally{row.remove.disabled=false;resetRemove();sync();}
     },'text-button');row.remove.setAttribute('aria-label','Remove '+pack.title+' from this device');
     function resetRemove(){
