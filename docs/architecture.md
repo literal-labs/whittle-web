@@ -16,7 +16,7 @@ Whittle serves static files. Python delivers the page, scripts and optional down
 | Page structure and appearance | [HTML](../index.html), [CSS](../style.css), [animation and setup](../src/ui/) |
 | Chat controls, sampling settings, Markdown and local tool formats | [Chat](../src/chat/) |
 | Parse a file, select passages, suggest questions or open a citation | [Documents](../src/documents/) |
-| Install a Wikipedia edition, search it or display an article | [Wikipedia](../src/wikipedia/) |
+| Install a Wikipedia edition, search it or display an article | [Wikipedia](../src/wikipedia/) and its [ZIM reader](../src/zim/) |
 | Load weights, select a device, evaluate a token or change decoding | [Runtime](../src/runtime/) and [kernels](../kernels/) |
 | Add a measured workload or inspect an archived run | [Benchmark panel and workloads](../bench/), [fixtures](../bench/fixtures/) and [results](../bench/results/) |
 | Reproduce a user journey | [Browser tests](../tests/browser/) and [runner](../tools/check-offline-workspace.mjs) |

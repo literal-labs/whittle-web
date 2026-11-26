@@ -13,6 +13,20 @@ All generation rates in this table count accepted output tokens across the four 
 | [Subgroup normalization, transposed keys and adaptive drafting](bench/results/dovetail-m2-pro-final/RESULTS.md) | 58.46 weighted decode tok/s | Select this combination by total time to complete all twelve measured replies. |
 | [32-position copy verifier](bench/results/dovetail-m2-pro-copy-width/comparison.json) | 58.18 versus 58.53 weighted tok/s in the paired run | Keep the 16-position maximum. It also reduced the longest pause on the rewrite. |
 
+## 2026-11-26 · Replace the libzim worker with a permissive ZIM reader
+
+`src/zim/` ports the MIT-licensed Rust `zim` crate to JavaScript and speaks the libzim-wasm worker's message protocol. It is the default; `?zimReader=libzim` restores the GPL worker. Against libzim as an oracle, all 95,251 Physics entries and a 34,776-entry Top sample (random plus one contiguous block, 32,151 redirects) matched on path, title, redirect target, mimetype and content SHA-256. Measured in headless Chrome 158 on the M2 Pro, 300 random articles per pack:
+
+| Reader | Pack | init | cold lookup median / p95 | warm median | suggest median |
+|---|---|---|---|---|---|
+| JS, OPFS sync handle | Physics | 9 ms | 9.3 / 14.9 ms | 0.1 ms | 2.5 ms |
+| JS, OPFS sync handle | Top | 10 ms | 10.1 / 13.8 ms | 0.1 ms | 4.1 ms |
+| JS, File slices | Top | 9 ms | 12.5 / 18.9 ms | 0.1 ms | 13.7 ms |
+| libzim-wasm | Physics | 416 ms | 15.3 / 27.9 ms | 0.2 ms | 28 ms |
+| libzim-wasm | Top | 409 ms | 19.5 / 35.3 ms | 0.2 ms | 60 ms |
+
+A cold lookup is dominated by decompressing one 2.1 MB zstd cluster. A whole `searchWiki` call for one question took 49 to 77 ms with the JS reader against 756 to 953 ms with libzim, mostly libzim's start-up. Titles-only search (no Xapian reader) cited the same first article as libzim for 59 of 60 sampled "What is X?" questions; the exception picked the exact article where libzim picked a broader one.
+
 ## 2026-11-21 · Starting point
 
 Chrome 158.0.8127.36 on an Apple M2 Pro with 19 GPU cores and 16 GiB unified memory, on AC power. The original Dovetail-4 counting test passed the four-ID native check. Across three warm runs, median TTFT was 10.7981 s, prompt throughput 2.2243 tok/s and streamed decode 3.1792 tok/s. The original artifact includes the raw times and source hashes in [baseline-dovetail-4.json](baseline-dovetail-4.json).

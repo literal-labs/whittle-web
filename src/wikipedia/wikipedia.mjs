@@ -6,6 +6,18 @@ export const packs=[
   {id:'top',title:'Top articles',count:703608,edition:'September 2026',description:'A general collection spanning history, culture, science and more.',name:'wikipedia_en_top_mini_2026-09.zim',bytes:296858160,sha256:'9e75b5f03b4ff61864772d811bd9715c9cdc27a429229abb779aaa3cc3aa8e05'}
 ].map(p=>({...p,url:'./knowledge/'+p.name,directory:'whittle-wikipedia'}));
 
+// The permissive JS reader (src/zim/) is the default. ?zimReader=libzim, or localStorage
+// whittle-zim-reader=libzim, selects the GPL openZIM libzim worker for comparison.
+export function zimReader(){
+  try{if(new URLSearchParams(globalThis.location?.search).get('zimReader')==='libzim')return 'libzim';}catch{}
+  try{if(globalThis.localStorage?.getItem('whittle-zim-reader')==='libzim')return 'libzim';}catch{}
+  return 'js';
+}
+function readerWorker(){
+  return zimReader()==='libzim'?new Worker(new URL('../../assets/libzim-wasm.js',import.meta.url))
+    :new Worker(new URL('../zim/zim-worker.mjs',import.meta.url),{type:'module'});
+}
+
 async function withReader(pack,operation,signal){
   signal?.throwIfAborted();
   const release=await holdSavedModel(pack);
@@ -14,7 +26,7 @@ async function withReader(pack,operation,signal){
     const file=await savedFile(pack);
     if(!file)throw Error(pack.title+' is no longer saved. Open Offline Wikipedia to install it.');
     signal?.throwIfAborted();
-    worker=new Worker(new URL('../../assets/libzim-wasm.js',import.meta.url));
+    worker=readerWorker();
     function ask(message){
       signal?.throwIfAborted();
       return new Promise((resolve,reject)=>{
@@ -28,7 +40,8 @@ async function withReader(pack,operation,signal){
         worker.postMessage(message,[channel.port2]);
       });
     }
-    await ask({action:'init',files:[file]});
+    // libzim ignores opfs; the JS reader uses it for synchronous OPFS reads where supported.
+    await ask({action:'init',files:[file],opfs:{directory:pack.directory,name:pack.sha256}});
     return await operation(ask);
   }finally{worker?.terminate();release();}
 }
