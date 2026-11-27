@@ -13,6 +13,20 @@ All generation rates in this table count accepted output tokens across the four 
 | [Subgroup normalization, transposed keys and adaptive drafting](bench/results/dovetail-m2-pro-final/RESULTS.md) | 58.46 weighted decode tok/s | Select this combination by total time to complete all twelve measured replies. |
 | [32-position copy verifier](bench/results/dovetail-m2-pro-copy-width/comparison.json) | 58.18 versus 58.53 weighted tok/s in the paired run | Keep the 16-position maximum. It also reduced the longest pause on the rewrite. |
 
+## 2026-11-26 · Replace the libzim worker with a permissive ZIM reader
+
+`src/zim/` ports the MIT-licensed Rust `zim` crate to JavaScript and speaks the libzim-wasm worker's message protocol. It is the default; `?zimReader=libzim` restores the GPL worker. Against libzim as an oracle, all 95,251 Physics entries and a 34,776-entry Top sample (random plus one contiguous block, 32,151 redirects) matched on path, title, redirect target, mimetype and content SHA-256. Measured in headless Chrome 158 on the M2 Pro, 300 random articles per pack:
+
+| Reader | Pack | init | cold lookup median / p95 | warm median | suggest median |
+|---|---|---|---|---|---|
+| JS, OPFS sync handle | Physics | 9 ms | 9.3 / 14.9 ms | 0.1 ms | 2.5 ms |
+| JS, OPFS sync handle | Top | 10 ms | 10.1 / 13.8 ms | 0.1 ms | 4.1 ms |
+| JS, File slices | Top | 9 ms | 12.5 / 18.9 ms | 0.1 ms | 13.7 ms |
+| libzim-wasm | Physics | 416 ms | 15.3 / 27.9 ms | 0.2 ms | 28 ms |
+| libzim-wasm | Top | 409 ms | 19.5 / 35.3 ms | 0.2 ms | 60 ms |
+
+A cold lookup is dominated by decompressing one 2.1 MB zstd cluster. A whole `searchWiki` call for one question took 49 to 77 ms with the JS reader against 756 to 953 ms with libzim, mostly libzim's start-up. Titles-only search (no Xapian reader) cited the same first article as libzim for 59 of 60 sampled "What is X?" questions; the exception picked the exact article where libzim picked a broader one.
+
 ## 2026-11-21 · Starting point
 
 Chrome 158.0.8127.36 on an Apple M2 Pro with 19 GPU cores and 16 GiB unified memory, on AC power. The original Dovetail-4 counting test passed the four-ID native check. Across three warm runs, median TTFT was 10.7981 s, prompt throughput 2.2243 tok/s and streamed decode 3.1792 tok/s. The original artifact includes the raw times and source hashes in [baseline-dovetail-4.json](baseline-dovetail-4.json).
@@ -390,3 +404,22 @@ The offline cache, benchmark CLI server and campaign freezer now discover the sh
 The ticket regression now checks both absent and present details. A separate matrix case produced the correct £54 calculation but placed its fare citations in the same brackets as a calculator label. The chat renderer now recognizes the document markers in a mixed group and still requires every linked passage to have been supplied during that turn.
 
 The final Apple WebGPU run on shell `3a9e13556e4578e333da2274` passed all 192 distinct configurations (152 replies and 40 correctly retained drafts), 80 button states, seven live starters, six file-suggestion journeys, and both eight-turn conversations. Chrome recorded zero external or unexpected requests and zero uncaught errors. In the two updated ticket tests the missing-field answers gave no service names as values. After replacement, the citations opened the actual Platform 4B and Coach C7 rows. [Full hardware report](bench/results/private-workspace/example-matrix.json)
+
+Re-pinned the release checkpoint to `whittle-9b.whittlebin` with SHA-256 `e3bf5b44a31e83d4e51e7d5d8ba9ba1b0f0fb0be93b12f9921b90a371e7e8969` (same size, 2,470,984,844 bytes). The independent compact CPU oracle was rebuilt from whittle-engine revision `01aba56` without Metal. It first reproduced the previous file's smoke IDs, 513, 279, 1132, 5981, then gave 220, 16, 13, 220 for the new file, which the loader now checks as `whittle-9b`; the previous file keeps its check as `whittle-9b-10983aac`. The compact CPU bundle was regenerated for the new file (2,445 output IDs across the eight cases, 808 s). The archived iPhone export still describes the previous checkpoint, so the benchmark panel and the compact audit compare with it only when the selected file is the one it measured. [Compact native bundle](bench/fixtures/compact-cpu.json)
+
+Fast now samples with the model card's settings for the whole turn (thinking on: temperature 1.0, top-p 0.95; off: 0.7, 0.8; both top-k 20, min-p 0, presence penalty 1.5); Greedy stays as an explicit option. The chat sampler matches whittle-engine `01aba56`'s on eight fixed-logit cases, both the processed distributions and 1,425 seeded draws, and draws from splitmix64 seeded per reply (`?seed=N` replays a page's replies; the release gate records its seed). Target-verified drafts stay greedy-only, so sampled replies decode one token per step: on the hardware WebGPU adapter with thinking and tools off, decode fell from 42.5 and 44.7 tok/s (Greedy, drafts) to 27.6 and 28.0 tok/s (Fast) on two prompts after a warm-up, with first tokens unchanged at about 1.6 s. With sampling, the train starter passed on 7 of 12 seeds: the others left out the departure time or the fare calculation's citations. The think, calculator and file starters passed on all 8 seeds tried.
+
+Tuned chat for the release checkpoint against the full offline release gate, one change at a time:
+
+| Experiment | Gate result | Decision |
+| --- | --- | --- |
+| Model-card sampling for every reply | Train starter passed 7 of 12 seeds | Sampling omitted departure times and fare citations; not enough on its own. |
+| Sampling for open chat, most likely token for replies that quote files, tools or Wikipedia | 182 of 192, starters and file journey passed | Every evidence row passed but one; 9 of about 100 sampled rows gave wrong facts (light "incident on a denser medium", "Today is Friday"). A 192-row conjunction cannot pass reliably with that per-reply error. |
+| Citation rule appended to every file prompt | Train starter failed | The rule displaced the departure time; reverted. |
+| File instructions moved after the records | File journey failed | The checkpoint then called a tool after answering; reverted. |
+| One-line marker reminder after the records, replies without reasoning only | Train rows without reasoning passed; with reasoning the reminder dropped details, so it is left out there | Kept. |
+| "Work it out in a line first" in the system prompt for every turn | Both conversations regressed | Reverted; kept only for turns without tools, where nothing calculates for the model. |
+| Attribute answers cite the value's row, not the heading | Ticket carriage citation passed | Kept. |
+| Fast takes the most likely token with a repetition stop for replies and reasoning; Model card samples | **192 of 192**, seven starters, six file-journey turns and both eight-turn conversations | Released. |
+
+The passing run took 36.8 min on the hardware WebGPU adapter. The file "Bring the spares." is no longer attributed to Lina: file prompts now say a line without a name gives no one the task, and the handover question answers from line 2 only. Fast keeps target-verified drafts (42.5–44.7 tok/s on two generation prompts); Model card replies without evidence decode one token per step (27.6–28.0 tok/s).

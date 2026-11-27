@@ -26,7 +26,7 @@ Save the team's `whittle-9b.whittlebin` in **Downloads**, then run the following
 ```sh
 mkdir -p ~/whittle-bench/models
 cp -n ~/Downloads/whittle-9b.whittlebin ~/whittle-bench/models/
-(cd ~/whittle-bench/models && echo '10983aac71a78452dae9380f161e6a3a9adb54a9d2afc9aece42ede6d2a09331  whittle-9b.whittlebin' | shasum -a 256 -c -)
+(cd ~/whittle-bench/models && echo 'e3bf5b44a31e83d4e51e7d5d8ba9ba1b0f0fb0be93b12f9921b90a371e7e8969  whittle-9b.whittlebin' | shasum -a 256 -c -)
 ```
 
 If the checksum fails, ask for a fresh copy and replace the file in `~/whittle-bench/models/`. Allow several GB of free disk space for the model and Chrome's saved copy. If you are waiting for the model, you can still do step 3 and open **Check my device**.

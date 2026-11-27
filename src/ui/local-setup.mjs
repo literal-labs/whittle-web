@@ -1,6 +1,14 @@
 import {inspectDevice} from '../runtime/device.mjs';
 import {releaseCheckpoint,removeSavedModel} from '../runtime/checkpoint.mjs';
+import {hostConfig} from '../runtime/host-config.mjs';
 const el=id=>document.getElementById(id);
+// The engine's id, in words: what the device check expects to run.
+const runtimes={
+  'resident-mtp-rms-kv-confidence':'Fastest: the whole model on the GPU, drafting several words at once',
+  'resident-lookahead':'Fast: the whole model on the GPU',
+  reference:'Compatible: slower, for GPUs without subgroup support',
+};
+const runtimeName=id=>runtimes[id]??id;
 export function installLocalSetup(refresh){
   let cacheReady=false,saved=false,storageError='',deleting=false;
   function show(){
@@ -29,7 +37,7 @@ export function installLocalSetup(refresh){
     try{
       const result=await inspectDevice();if(check!==current)return;
       el('device-result').textContent=result.software?'WebGPU reports a software adapter. Generation may be very slow.':'WebGPU is available for local inference.';
-      row('Adapter',result.adapter);row('Subgroup lanes',result.lanes);row('Expected runtime',result.expected);
+      row('Adapter',result.adapter);row('Subgroup lanes',result.lanes);row('Runtime',runtimeName(result.expected));
     }catch(error){if(check!==current)return;el('device-result').textContent=error.message;}
     row('Release download',(releaseCheckpoint.bytes/1e9).toFixed(2)+' GB');
     try{
@@ -40,7 +48,9 @@ export function installLocalSetup(refresh){
   el('device-close').onclick=()=>dlg.close();
   const openDevice=()=>{if(location.hash==='#device'&&!dlg.open)el('device-check').click();};
   window.addEventListener('hashchange',openDevice);openDevice();
-  if('serviceWorker' in navigator){
+  // A hosting page brings its own offline cache (and its own page around the app).
+  if(hostConfig.hosted){cacheReady=true;}
+  else if('serviceWorker' in navigator){
     navigator.serviceWorker.register('./offline-worker.mjs',{type:'module',updateViaCache:'none'}).then(async reg=>{
       const worker=reg.installing;
       worker?.addEventListener('statechange',()=>{

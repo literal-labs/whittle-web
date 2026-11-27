@@ -1,10 +1,26 @@
-// The two immutable Kiwix editions are hosted alongside the app. Only explicit
+// The two immutable Kiwix editions are hosted alongside the app, or at the hosting
+// page's knowledgeUrl (host-config.mjs). Only explicit
 // installation reads a pack URL. Every subsequent operation takes a local File.
 import {savedFile,holdSavedModel} from '../runtime/checkpoint.mjs';
+import {hostConfig} from '../runtime/host-config.mjs';
 export const packs=[
   {id:'physics',title:'Physics',count:88753,edition:'October 2026',description:'Physics, optics, astronomy and related subjects.',name:'wikipedia_en_physics_mini_2026-10.zim',bytes:53103685,sha256:'b7c409786d17cbaee9fb8d8baa9d7f9210747240d482cd98ba4b518796ff710c'},
   {id:'top',title:'Top articles',count:703608,edition:'September 2026',description:'A general collection spanning history, culture, science and more.',name:'wikipedia_en_top_mini_2026-09.zim',bytes:296858160,sha256:'9e75b5f03b4ff61864772d811bd9715c9cdc27a429229abb779aaa3cc3aa8e05'}
-].map(p=>({...p,url:'./knowledge/'+p.name,directory:'whittle-wikipedia'}));
+].map(p=>({...p,url:hostConfig.packUrls?.[p.id]??(hostConfig.knowledgeUrl??'./knowledge/')+p.name,directory:'whittle-wikipedia'}));
+
+// The permissive JS reader (src/zim/) is the default. ?zimReader=libzim, or localStorage
+// whittle-zim-reader=libzim, selects the GPL openZIM libzim worker for comparison.
+export function zimReader(){
+  // A hosting page that doesn't serve libzim turns the switch off (host-config.mjs).
+  if(hostConfig.libzim===false)return 'js';
+  try{if(new URLSearchParams(globalThis.location?.search).get('zimReader')==='libzim')return 'libzim';}catch{}
+  try{if(globalThis.localStorage?.getItem('whittle-zim-reader')==='libzim')return 'libzim';}catch{}
+  return 'js';
+}
+function readerWorker(){
+  return zimReader()==='libzim'?new Worker(new URL('../../assets/libzim-wasm.js',import.meta.url))
+    :new Worker(new URL('../zim/zim-worker.mjs',import.meta.url),{type:'module'});
+}
 
 async function withReader(pack,operation,signal){
   signal?.throwIfAborted();
@@ -14,23 +30,48 @@ async function withReader(pack,operation,signal){
     const file=await savedFile(pack);
     if(!file)throw Error(pack.title+' is no longer saved. Open Offline Wikipedia to install it.');
     signal?.throwIfAborted();
-    worker=new Worker(new URL('../../assets/libzim-wasm.js',import.meta.url));
-    function ask(message){
+    worker=readerWorker();
+    // Long operations report {progress:[done,total]}, which also restarts the timeout.
+    function ask(message,onProgress){
       signal?.throwIfAborted();
       return new Promise((resolve,reject)=>{
         const channel=new MessageChannel();
         const failed=()=>finish(reject,Error('The local Wikipedia reader could not open this archive.'));
         const abort=()=>finish(reject,signal.reason);
-        const timer=setTimeout(failed,30000);
+        let timer=setTimeout(failed,30000);
         function finish(fn,value){clearTimeout(timer);signal?.removeEventListener('abort',abort);channel.port1.close();worker.removeEventListener('error',failed);fn(value);}
         signal?.addEventListener('abort',abort,{once:true});worker.addEventListener('error',failed);
-        channel.port1.onmessage=({data})=>data?.error?finish(reject,Error(data.error)):finish(resolve,data);
+        channel.port1.onmessage=({data})=>{
+          if(data?.progress){clearTimeout(timer);timer=setTimeout(failed,30000);onProgress?.(...data.progress);}
+          else if(data?.error)finish(reject,Error(data.error));
+          else finish(resolve,data);
+        };
         worker.postMessage(message,[channel.port2]);
       });
     }
-    await ask({action:'init',files:[file]});
+    // libzim ignores opfs and fullText; the JS reader uses opfs for synchronous OPFS reads where
+    // supported and searches article text with the index saved next to the pack, if any.
+    await ask({action:'init',files:[file],opfs:{directory:pack.directory,name:pack.sha256},fullText:{type:'index',...indexFile(pack)}});
     return await operation(ask);
   }finally{worker?.terminate();release();}
+}
+
+// The JS reader's full-text index for a pack, built on this device from the pack's own articles
+// (src/zim/zim-fulltext.mjs) and saved beside it. Until it exists, search matches titles only.
+const indexFile=pack=>({directory:pack.directory,name:pack.sha256+'.fulltext'});
+const indexing=new Map();
+export function indexWikiPack(pack,{signal,onProgress}={}){
+  if(zimReader()==='libzim')return Promise.resolve(null);
+  if(indexing.has(pack.id))return indexing.get(pack.id);
+  const build=()=>withReader(pack,ask=>ask({action:'buildFullText',ifMissing:true,opfs:indexFile(pack)},onProgress),signal);
+  // One build per pack across tabs; a tab that waited finds the saved index and returns at once.
+  const run=(navigator.locks?navigator.locks.request('whittle-index-'+pack.sha256,{signal},build):build()).finally(()=>indexing.delete(pack.id));
+  indexing.set(pack.id,run);
+  return run;
+}
+export async function removeWikiIndex(pack){
+  try{await (await (await navigator.storage.getDirectory()).getDirectoryHandle(pack.directory)).removeEntry(indexFile(pack).name);}
+  catch(e){if(e.name!=='NotFoundError')throw e;}
 }
 
 const compact=text=>text.replace(/\s+/gu,' ').trim();
@@ -73,16 +114,22 @@ export async function searchWiki(ids,question,signal){
   const terms=[...new Set(norm(subject.replace(/\bfibre(s?)\b/gi,'fiber$1')))].slice(0,12);
   if(!terms.length)return [];
   const results=await Promise.all(packs.filter(p=>ids.includes(p.id)).map(pack=>withReader(pack,async ask=>{
-    const search=async text=>(await ask({action:'searchWithSnippets',text,numResults:3})).results;
+    const search=async text=>(await ask({action:'searchWithSnippets',text,numResults:3}));
     // Consult both indexes: the subject can name an article exactly even
     // when that article's body has fewer matching words than a related page.
-    const key=terms.join(' ');
-    let hits=await search(key);
+    const key=terms.join(' '),first=await search(key);
+    // The JS reader's own full-text index ranks article text and titles together, so its order
+    // counts below. Without it (a pack saved before indexing existed), index in the background.
+    const fullText=first.fullText===true;
+    if(first.fullText===false)void indexWikiPack(pack).catch(()=>{});
+    let hits=first.results.map((r,i)=>fullText?{...r,engine:i}:r);
     const suggested=(await ask({action:'suggest',text:key,numResults:8})).suggestions;
     hits.push(...suggested);
-    if(!hits.some(r=>norm(r.title).join(' ')===key)&&terms.length>1){
+    // Two-word phrases help title-only search and libzim reach articles named by part of the
+    // question; with our full-text ranking they mostly add title-word noise.
+    if(!fullText&&!hits.some(r=>norm(r.title).join(' ')===key)&&terms.length>1){
       const phrases=terms.slice(1).map((word,i)=>terms[i]+' '+word);
-      for(const phrase of [...new Set(phrases)].slice(-6))hits.push(...await search(phrase));
+      for(const phrase of [...new Set(phrases)].slice(-6))hits.push(...(await search(phrase)).results);
     }
     const ranked=hits.filter(r=>r.path&&r.title).map((r,i)=>{
       const title=norm(r.title),matches=terms.filter(w=>title.includes(w)).length;
@@ -90,7 +137,7 @@ export async function searchWiki(ids,question,signal){
       return {pack:pack.id,path:r.path,title:r.title,edition:pack.edition,packTitle:pack.title,
         passage:compact(fragment(r.snippet??'').textContent).slice(0,720),
         matchesSubject:matches===terms.length,
-        rank:(exact?12:0)+4*matches/terms.length+matches/Math.max(1,title.length)+1/(i+2)};
+        rank:(exact?12:0)+4*matches/terms.length+matches/Math.max(1,title.length)+1/(i+2)+(r.engine===undefined?0:6/(r.engine+1))};
     }).sort((a,b)=>b.rank-a.rank);
     // An index snippet can end halfway through a qualification. Include
     // the opening paragraph from the same article for the best matches.

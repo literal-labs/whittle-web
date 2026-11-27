@@ -22,8 +22,11 @@ const {values:opt}=parseArgs({options:{
   chrome:{type:'string',default:process.env.CHROME_BIN??(process.platform==='darwin'?'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':'google-chrome')},
   model:{type:'string',default:join(homedir(),'whittle-bench/models/whittle-9b.whittlebin')},
   checks:{type:'string',default:'train,documents,previews,wikipedia,design'},out:{type:'string'},
-  'saved-model':{type:'boolean',default:false},'matrix-cases':{type:'string'}
+  'saved-model':{type:'boolean',default:false},'matrix-cases':{type:'string'},
+  // Reply i of the run samples with seed+i (chat.mjs), so a run can be replayed.
+  seed:{type:'string',default:'1'}
 }});
+assert.match(opt.seed,/^[1-9]\d*$/,'--seed takes a positive integer');
 const checks=new Set(opt.checks.split(','));
 const profile=await mkdtemp(join(tmpdir(),'whittle-workspace-'));
 const server=spawn('python3',['tools/serve.py','--port','0','--model',resolve(opt.model)],{cwd:root,stdio:['ignore','pipe','ignore']});
@@ -39,7 +42,7 @@ async function until(fn,description){
 }
 let socket;
 let offline=false;
-const report={shellRevision:revision,checks:{},errors:[],externalRequests:[],unexpectedRequests:[],offlineRequests:0};
+const report={shellRevision:revision,seed:Number(opt.seed),checks:{},errors:[],externalRequests:[],unexpectedRequests:[],offlineRequests:0};
 async function checkPage(){
   const [debugPort,path]=(await until(()=>readFile(join(profile,'DevToolsActivePort'),'utf8').catch(()=>null),'Chrome')).trim().split('\n');
   socket=new WebSocket('ws://127.0.0.1:'+debugPort+path);
@@ -61,7 +64,9 @@ async function checkPage(){
         if(offline){
           report.offlineRequests++;
           const path=address.pathname.slice(1)||'index.html',method=m.params.request?.method;
-          if(!Object.hasOwn(files,path)||method!=='GET'||address.search&&!/^\?v=release-\d+$/.test(address.search))report.unexpectedRequests.push({method,path});
+          // The page itself may carry the run's ?seed= (the worker serves index.html for any search).
+          const search=path==='index.html'?/^\?(?:seed=\d+|v=release-\d+)$/:/^\?v=release-\d+$/;
+          if(!Object.hasOwn(files,path)||method!=='GET'||address.search&&!search.test(address.search))report.unexpectedRequests.push({method,path});
         }
       }
     }
@@ -93,7 +98,8 @@ async function checkPage(){
     for(const [id,name] of [['physics','wikipedia_en_physics_mini_2026-10.zim'],['top','wikipedia_en_top_mini_2026-09.zim']]){
       if(!checks.has('matrix')&&!checks.has('wikipedia')&&id!=='top')continue;
       await input('#wiki-import-file',join(root,'knowledge',name));
-      await wait("document.querySelector('[data-pack="+id+"]').dataset.saved==='true'");
+      // Saved and indexed: while an edition indexes, its main button cancels indexing.
+      await wait("!!document.querySelector('[data-pack="+id+"][data-saved=true][data-busy=false]')");
       if(id!=='top'||(!checks.has('train')&&!checks.has('mixed')&&!checks.has('calendar')))await ev("document.querySelector('[data-pack="+id+"] input').click()");
     }
     await ev("document.querySelector('#wiki-library [data-close]').click()");
@@ -105,7 +111,7 @@ async function checkPage(){
   server.kill();await serverExit;await assert.rejects(fetch(url));offline=true;
   await page('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
   await page('Page.navigate',{url:'about:blank'});await wait("location.href==='about:blank'");
-  await page('Page.navigate',{url:url+'#challenge'});await wait("document.getElementById('offline-status')?.textContent.includes('saved')");
+  await page('Page.navigate',{url:url+'?seed='+opt.seed+'#challenge'});await wait("document.getElementById('offline-status')?.textContent.includes('saved')");
   if(checks.size===1&&checks.has('shell')){
     assert(await ev('!navigator.onLine && !!navigator.serviceWorker.controller'));
     await click('device-check');assert(await ev("document.getElementById('device-dialog').open"));await click('device-close');
@@ -153,7 +159,8 @@ async function checkPage(){
     await starter('file',0,true,false,true);await starter('train',0,true,true,true);
     for(const [id,name,packs] of [['physics','wikipedia_en_physics_mini_2026-10.zim',1],['top','wikipedia_en_top_mini_2026-09.zim',3]]){
       await click('wiki-source-button');await input('#wiki-import-file',join(root,'knowledge',name));
-      await wait("document.querySelector('[data-pack="+id+"]').dataset.saved==='true'");
+      // Saved and indexed: while an edition indexes, its main button cancels indexing.
+      await wait("!!document.querySelector('[data-pack="+id+"][data-saved=true][data-busy=false]')");
       await ev("document.querySelector('#wiki-library [data-close]').click()");
       await starter(id,packs,true,false,false);
     }
@@ -164,7 +171,7 @@ async function checkPage(){
     await starter('top',2,true,false,false);
     if(wantsPacks){
       await click('wiki-source-button');await input('#wiki-import-file',join(root,'knowledge','wikipedia_en_physics_mini_2026-10.zim'));
-      await wait("document.querySelector('[data-pack=physics]').dataset.saved==='true'");
+      await wait("!!document.querySelector('[data-pack=physics][data-saved=true][data-busy=false]')");
       await ev("document.querySelector('[data-pack=physics] input').click();document.querySelector('#wiki-library [data-close]').click()");
     }
     await click('reset');

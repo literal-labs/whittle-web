@@ -27,6 +27,8 @@ function verify(report,digest){
   assert.equal(report.gateDigest,digest,'The source or gate changed. Run make check.');
   assert.equal(report.shellRevision,revision,'Stale app build');
   assert(report.originOffline&&report.browserOffline);
+  // Replies sample from recorded seeds, so a run can be replayed.
+  assert(Number.isInteger(report.seed)&&report.seed>0,'The report has no sampling seed');
   for(const key of ['externalRequests','unexpectedRequests','errors'])assert.deepEqual(report[key],[]);
   const cases=report.checks.examples;
   const key=r=>JSON.stringify([r.example,r.packs,r.tools,r.thinking,r.files]);
@@ -36,7 +38,10 @@ function verify(report,digest){
     for(const tools of [true,false])for(const thinking of [true,false])for(const files of [true,false]){
       assert(seen.has(key({example,packs,tools,thinking,files})),'Missing example configuration');
     }
-  for(const row of cases)assert.deepEqual(row.failures,[]);
+  for(const row of cases){
+    assert.deepEqual(row.failures,[]);
+    if(row.delivered)assert(Number.isInteger(row.delivered.seed),'A reply without a recorded seed');
+  }
   assert.equal(report.checks.buttons.length,80);
   assert(report.checks.buttons.every(row=>row.failures.length===0));
   assert.equal(report.checks.liveStarters.length,7);
@@ -55,7 +60,9 @@ if(args.length){
   const out=await mkdtemp(join(tmpdir(),'whittle-release-gate-'));
   console.log('Offline release run at '+out);
   run('tools/check-chat-tools.mjs');
-  run('tools/check-offline-workspace.mjs','--checks','starters,file-journey,conversations,matrix','--out',out);
+  // WHITTLE_GATE_SEED replays or varies the run; the report records it.
+  run('tools/check-offline-workspace.mjs','--checks','starters,file-journey,conversations,matrix','--out',out,
+    '--seed',process.env.WHITTLE_GATE_SEED??'1');
   run('tools/update-offline.mjs','--check');
   assert.equal(await fingerprint(),digest,'Source changed during verification. Rerun the gate.');
   const report=JSON.parse(await readFile(join(out,'checks.json'),'utf8'));

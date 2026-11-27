@@ -124,7 +124,9 @@ export function installBenchmark({getWorker,lock}) {
         Math.abs(checkpointProof.mtime-file.lastModified)>1 || !/^[0-9a-f]{64}$/.test(checkpointProof.sha256)))
         throw Error('Selected file differs from the independently hashed checkpoint.');
       const sha256=checkpointProof?.sha256 ?? await hashFile();
-      const compact=sha256===archive.checkpoint.sha256?await loadJSON('bench/fixtures/compact-cpu.json'):null;
+      // The native CPU bundle belongs to one checkpoint, the iPhone archive to the one it measured.
+      const compactBundle=await loadJSON('bench/fixtures/compact-cpu.json');
+      const compact=sha256===compactBundle.modelSha256?compactBundle:null,archived=sha256===archive.checkpoint.sha256;
       const synthetic=selected.some(j=>j.kind==='synthetic')?await loadJSON('bench/fixtures/dovetail-synthetic.json'):null;
       const nativeSynthetic=synthetic?.checkpointSha256===sha256?synthetic:null;
       if(nativeSynthetic && JSON.stringify(nativeRandomIds(4096))!==JSON.stringify(nativeSynthetic.inputs))
@@ -180,10 +182,10 @@ export function installBenchmark({getWorker,lock}) {
               nativeCpuParity=compareIds([nativeSynthetic.promptLast[depth]],[result.lastId]);
             }
           }
-          let archivedIosParity=compact?compareIds(job.archiveOutputIds):null;
+          let archivedIosParity=archived?compareIds(job.archiveOutputIds):null;
           const outputText=el('bench-preview').textContent;
           const outputTextSha256=ids.length && job.kind!=='synthetic' ? await digestText(outputText) : null;
-          if(job.archiveTextSha256 && sha256===archive.checkpoint.sha256){
+          if(job.archiveTextSha256 && archived){
             archivedIosParity=outputTextSha256===job.archiveTextSha256 && ids.length===job.archiveGeneratedCount
               ? 'archived text and count pass' : 'mismatch with archived generation';
           }

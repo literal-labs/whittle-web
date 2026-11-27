@@ -79,7 +79,8 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const url=new URL('http://localhost:'+server.address().port+'/');
 const knownChecks={
   'f5c58975ec36d91fa561ee1636d41455ddd26970a9ac1f507afbc1fad0424d33':'dovetail-4',
-  '10983aac71a78452dae9380f161e6a3a9adb54a9d2afc9aece42ede6d2a09331':'whittle-9b',
+  '10983aac71a78452dae9380f161e6a3a9adb54a9d2afc9aece42ede6d2a09331':'whittle-9b-10983aac',
+  'e3bf5b44a31e83d4e51e7d5d8ba9ba1b0f0fb0be93b12f9921b90a371e7e8969':'whittle-9b',
 };
 url.search=new URLSearchParams({verify:opt.diagnose?'':opt.verify??knownChecks[checkpointProof?.sha256]??'',engine:opt.engine,...(opt.profile?{profile:'1'}:{})});
 const profile=await mkdtemp(join(tmpdir(),'whittle-bench-'));
