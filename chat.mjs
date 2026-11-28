@@ -16,6 +16,8 @@ import {hostConfig} from './src/runtime/host-config.mjs';
 const el=id=>document.getElementById(id);
 // A hosting page that found this device can't run the model says so in its own words
 // (host-config.mjs `unavailable`): the download and file controls stay off.
+// Inside a host page the brand is the page's (style.css .is-hosted).
+if(hostConfig.hosted)document.querySelector('.masthead')?.classList.add('is-hosted');
 if(hostConfig.unavailable){
   el('welcome').classList.add('unavailable');
   el('file').setAttribute('aria-disabled','true');
