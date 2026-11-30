@@ -33,7 +33,7 @@ Open the app with `?verify=whittle-9b` and load the release model. After loading
 To produce the reference yourself, build [whittle-engine](https://github.com/literal-labs/whittle-engine) and run its CPU path:
 
 ```sh
-path/to/whittle-engine/tg_cli ~/models/whittle/whittle-9b.whittlebin \
+path/to/whittle-engine/tg_cli ~/models/whittle/whittle-9b-WTG2_0.whittlebin \
   --ctx 16 --ids 1 -n 4 --greedy-ids --threads 4
 ```
 

@@ -19,7 +19,7 @@ make test-browser
 
 | What | Where | To change it |
 | --- | --- | --- |
-| The model | `~/models/whittle/whittle-9b.whittlebin` | Set `WHITTLE_MODELS` to another folder, or pass `--model` |
+| The model | `~/models/whittle/whittle-9b-WTG2_0.whittlebin` (or an older copy named `whittle-9b.whittlebin`) | Set `WHITTLE_MODELS` to another folder, or pass `--model` |
 | Chrome | `CHROME_BIN`, then `/Applications/Google Chrome.app` on a Mac, then `google-chrome`, `chromium` or `chromium-browser` on your `PATH` | Pass `--chrome` |
 | A whittle-engine checkout, for the tools that compare against it | No default | Pass `--engine` (or `--native-engine` to `tools/campaign.mjs`) |
 | Reports and screenshots you ask for | The folder or file you pass to `--out` | The examples use `results/`, which Git ignores |

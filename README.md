@@ -34,22 +34,24 @@ You need Git, Python 3 and Chrome, and about 5 GB of free disk space: one copy o
    cd whittle-web
    ```
 
-2. Download the model and its checksums from [Hugging Face](https://huggingface.co/literal-labs/whittle-9b) into `~/models/whittle`, then check the download. The last command should print `whittle-9b.whittlebin: OK`.
+2. Open [Whittle 9B on Hugging Face](https://huggingface.co/literal-labs/whittle-9b) while signed in and accept the Literal Labs Non-Production Licence. Access is granted straight away. Then sign in on the command line once with `hf auth login` (the `hf` command comes with `pip install -U huggingface_hub`).
+
+3. Download the model and its checksums into `~/models/whittle`, then check the download. The last command should print `whittle-9b-WTG2_0.whittlebin: OK`.
 
    ```sh
-   hf download literal-labs/whittle-9b whittle-9b.whittlebin SHA256SUMS --local-dir ~/models/whittle
+   hf download literal-labs/whittle-9b whittle-9b-WTG2_0.whittlebin SHA256SUMS --local-dir ~/models/whittle
    (cd ~/models/whittle && shasum -a 256 -c --ignore-missing SHA256SUMS)
    ```
 
-   The `hf` command comes with `pip install -U huggingface_hub`. You can also download both files in your browser and move them into `~/models/whittle`.
+   You can also download both files in your browser and move them into `~/models/whittle`.
 
-3. Start the local server and leave it running:
+4. Start the local server and leave it running:
 
    ```sh
    python3 tools/serve.py --port 8765
    ```
 
-4. Open <http://localhost:8765/> in Chrome. Choose Check my device, then Download model. The app copies the model from your local server into browser storage and checks its SHA-256. On later visits, Open saved model skips the copy.
+5. Open <http://localhost:8765/> in Chrome. Choose Check my device, then Download model. The app copies the model from your local server into browser storage and checks its SHA-256. On later visits, Open saved model skips the copy.
 
 To check it works, open More examples and choose Try the calculator. The answer to 48,213 × 7,919 is 381,798,747. The [local setup guide](docs/run-locally.md) covers server options and what to do when something goes wrong.
 
