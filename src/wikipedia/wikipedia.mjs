@@ -8,18 +8,9 @@ export const packs=[
   {id:'top',title:'Top articles',count:703608,edition:'September 2026',description:'A general collection spanning history, culture, science and more.',name:'wikipedia_en_top_mini_2026-09.zim',bytes:296858160,sha256:'9e75b5f03b4ff61864772d811bd9715c9cdc27a429229abb779aaa3cc3aa8e05'}
 ].map(p=>({...p,url:hostConfig.packUrls?.[p.id]??(hostConfig.knowledgeUrl??'./knowledge/')+p.name,directory:'whittle-wikipedia'}));
 
-// The permissive JS reader (src/zim/) is the default. ?zimReader=libzim, or localStorage
-// whittle-zim-reader=libzim, selects the GPL openZIM libzim worker for comparison.
-export function zimReader(){
-  // A hosting page that doesn't serve libzim turns the switch off (host-config.mjs).
-  if(hostConfig.libzim===false)return 'js';
-  try{if(new URLSearchParams(globalThis.location?.search).get('zimReader')==='libzim')return 'libzim';}catch{}
-  try{if(globalThis.localStorage?.getItem('whittle-zim-reader')==='libzim')return 'libzim';}catch{}
-  return 'js';
-}
+// Each operation runs in its own reader worker (src/zim/zim-worker.mjs).
 function readerWorker(){
-  return zimReader()==='libzim'?new Worker(new URL('../../assets/libzim-wasm.js',import.meta.url))
-    :new Worker(new URL('../zim/zim-worker.mjs',import.meta.url),{type:'module'});
+  return new Worker(new URL('../zim/zim-worker.mjs',import.meta.url),{type:'module'});
 }
 
 async function withReader(pack,operation,signal){
@@ -49,19 +40,18 @@ async function withReader(pack,operation,signal){
         worker.postMessage(message,[channel.port2]);
       });
     }
-    // libzim ignores opfs and fullText; the JS reader uses opfs for synchronous OPFS reads where
-    // supported and searches article text with the index saved next to the pack, if any.
+    // The reader uses opfs for synchronous OPFS reads where supported and searches article text
+    // with the index saved next to the pack, if any.
     await ask({action:'init',files:[file],opfs:{directory:pack.directory,name:pack.sha256},fullText:{type:'index',...indexFile(pack)}});
     return await operation(ask);
   }finally{worker?.terminate();release();}
 }
 
-// The JS reader's full-text index for a pack, built on this device from the pack's own articles
+// The reader's full-text index for a pack, built on this device from the pack's own articles
 // (src/zim/zim-fulltext.mjs) and saved beside it. Until it exists, search matches titles only.
 const indexFile=pack=>({directory:pack.directory,name:pack.sha256+'.fulltext'});
 const indexing=new Map();
 export function indexWikiPack(pack,{signal,onProgress}={}){
-  if(zimReader()==='libzim')return Promise.resolve(null);
   if(indexing.has(pack.id))return indexing.get(pack.id);
   const build=()=>withReader(pack,ask=>ask({action:'buildFullText',ifMissing:true,opfs:indexFile(pack)},onProgress),signal);
   // One build per pack across tabs; a tab that waited finds the saved index and returns at once.
@@ -118,15 +108,15 @@ export async function searchWiki(ids,question,signal){
     // Consult both indexes: the subject can name an article exactly even
     // when that article's body has fewer matching words than a related page.
     const key=terms.join(' '),first=await search(key);
-    // The JS reader's own full-text index ranks article text and titles together, so its order
+    // The reader's full-text index ranks article text and titles together, so its order
     // counts below. Without it (a pack saved before indexing existed), index in the background.
     const fullText=first.fullText===true;
     if(first.fullText===false)void indexWikiPack(pack).catch(()=>{});
     let hits=first.results.map((r,i)=>fullText?{...r,engine:i}:r);
     const suggested=(await ask({action:'suggest',text:key,numResults:8})).suggestions;
     hits.push(...suggested);
-    // Two-word phrases help title-only search and libzim reach articles named by part of the
-    // question; with our full-text ranking they mostly add title-word noise.
+    // Two-word phrases help title-only search reach articles named by part of the question;
+    // with full-text ranking they mostly add title-word noise.
     if(!fullText&&!hits.some(r=>norm(r.title).join(' ')===key)&&terms.length>1){
       const phrases=terms.slice(1).map((word,i)=>terms[i]+' '+word);
       for(const phrase of [...new Set(phrases)].slice(-6))hits.push(...(await search(phrase)).results);

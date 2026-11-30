@@ -20,6 +20,7 @@ Open Offline Wikipedia on the landing page, or Options and then Wikipedia in the
 When you run the app locally, the server sends the editions from the `knowledge/` folder, so download them there first:
 
 ```sh
+mkdir -p knowledge
 curl -fL --retry 2 -o knowledge/wikipedia_en_physics_mini_2026-10.zim https://download.kiwix.org/zim/wikipedia/wikipedia_en_physics_mini_2026-10.zim
 curl -fL --retry 2 -o knowledge/wikipedia_en_top_mini_2026-09.zim https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_mini_2026-09.zim
 echo 'b7c409786d17cbaee9fb8d8baa9d7f9210747240d482cd98ba4b518796ff710c  knowledge/wikipedia_en_physics_mini_2026-10.zim' | shasum -a 256 -c -
@@ -41,5 +42,3 @@ Switch an edition off, or turn Local tools off, to stop lookups. If an edition c
 The reader is a JavaScript port of the MIT-licensed Rust [`zim`](https://github.com/dignifiedquire/zim) crate. It runs in its own worker and reads slices of the saved file, so it never loads a whole edition into memory. It reads zstd and uncompressed archives; older archives that use xz compression, written before about 2021, fail with an "Unsupported compression (xz/LZMA2)" error.
 
 Title suggestions match the start of a title, ignoring case and accents. After an edition is saved, the reader goes through every article once and saves a compact full-text index beside it. On an M-series Mac that takes about 5 seconds and 6 MB for Physics, and 30 seconds and 29 MB for Top articles. You can use the edition while it indexes; until the index is ready, search matches titles only. Results are ranked by BM25 over the article text, with a bonus for title matches. The code is in [`src/zim/`](../src/zim/).
-
-For comparison, opening the page with `?zimReader=libzim` switches to openZIM's libzim reader instead, which is licensed under GPL-3.0. The app never uses it unless you ask.

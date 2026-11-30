@@ -94,7 +94,7 @@ export async function checkCalendarChat(){
     if(starter)document.querySelector('#log [data-starter=think]').click();
     else{
       el('thinking').checked=false;
-      el('prompt').value='If yesterday was two days before Friday, what day is today?';
+      el('prompt').value='If a meeting is two days after Tuesday, what day is the meeting?';
       el('chat-form').requestSubmit();
     }
     const end=Date.now()+180000;

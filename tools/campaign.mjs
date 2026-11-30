@@ -43,7 +43,7 @@ if(await exists(manifest)){
   }
   for(const rel of await snapshotFiles(root))await copy(rel);
   for(const rel of ['tools/app-files.mjs','tools/campaign.mjs','tools/benchmark.mjs','tests/browser/chat-check.mjs','tests/browser/interactive-chat-check.mjs','tools/check-chat-tools.mjs','tools/serve.py','tools/compare.mjs','tools/compare-chat.mjs','tools/interleave.mjs','tools/verify-compact.mjs',
-    'tools/native-synthetic.c','tools/native-synthetic.py','tools/host-observer.m','assets/marked-LICENSE.txt','assets/openzim-LICENSE.txt','assets/pdfjs-LICENSE.txt','assets/fflate-LICENSE.txt','LICENSE','NOTICE'])await copy(rel);
+    'tools/native-synthetic.c','tools/native-synthetic.py','tools/host-observer.m','assets/marked-LICENSE.txt','assets/pdfjs-LICENSE.txt','assets/fflate-LICENSE.txt','LICENSE','NOTICE'])await copy(rel);
   await save(manifest,JSON.stringify({config,created:new Date().toISOString(),sources},null,2)+'\n');
 }
 const archive=await json(join(frozen,'bench/fixtures/ios.json'));
@@ -141,7 +141,7 @@ for(const path of [countingFixture,supplementalCounting]){
 }
 const parityPath=join(out,'native-parity.json');
 if(Object.keys(nativeChecks).length)await save(parityPath,JSON.stringify(nativeChecks,null,2)+'\n');
-let syntheticLink=await exists(join(frozen,'bench/fixtures/dovetail-synthetic.json'))?'source/bench/fixtures/dovetail-synthetic.json':null;
+let syntheticLink=await exists(join(frozen,'bench/fixtures/whittle-9b-synthetic.json'))?'source/bench/fixtures/whittle-9b-synthetic.json':null;
 function generationComparison(){
   const names=[...new Set(referenceGeneration.map(s=>s.name))];
   if(!names.length)return null;

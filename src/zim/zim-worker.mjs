@@ -1,5 +1,4 @@
-// Drop-in replacement for the libzim-wasm worker's message protocol, backed by the permissive
-// reader in zim-reader.mjs. Each request carries a MessagePort; the reply (or {error}) goes there.
+// The Wikipedia reader worker, backed by zim-reader.mjs. Each request carries a MessagePort; the reply (or {error}) goes there.
 //
 //   {action:'init', files:[File], opfs?:{directory,name}}       -> 'runtime initialized'
 //   {action:'getEntryByPath', path, follow}                     -> {content, mimetype, isRedirect, path, title}

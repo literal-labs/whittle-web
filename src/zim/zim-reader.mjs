@@ -238,7 +238,7 @@ export class ZimArchive{
     return null;
   }
   async getByPath(namespace,path){const idx=await this.findByPath(namespace,path);return idx===null?null:this.entryAt(idx);}
-  // The path an application sees, as libzim reports it: new-scheme paths carry no namespace,
+  // The path an application sees, as the ZIM reference library reports it: new-scheme paths carry no namespace,
   // old-scheme paths always do ("A/Physics").
   pathOf(entry){return this.newNamespaceScheme?entry.path:entry.namespace+'/'+entry.path;}
   // Looks up a path as an application passes it. New scheme: the C namespace, retrying once

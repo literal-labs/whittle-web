@@ -38,7 +38,7 @@ test('opens a 6.3 archive and reads header, metadata and the main page',async()=
   assert.equal(await z.verifyChecksum(),true);
 });
 
-test('looks up paths by binary search, follows redirect chains and maps namespaces like libzim',async()=>{
+test('looks up paths by binary search, follows redirect chains and maps namespaces like the ZIM reference library',async()=>{
   const z=await open(buildZim({entries:physics,clusters:[{compression:'zstd'},{compression:'none',extended:true}]}));
   for(const e of physics.filter(e=>!e.redirect)){
     const found=await z.getByPath(e.ns,e.path);
@@ -50,7 +50,7 @@ test('looks up paths by binary search, follows redirect chains and maps namespac
   assert.equal(tir.kind,'redirect');
   const resolved=await z.resolve(tir);
   assert.equal(resolved.path,'Total_internal_reflection');assert.equal(text(await z.content(resolved)),'<p>TIR</p>');
-  // A leading one-character namespace is accepted once, as libzim does on new-scheme archives.
+  // A leading one-character namespace is accepted once, as the ZIM reference library does on new-scheme archives.
   assert.equal((await z.entryByPath('A/Optics')).path,'Optics');
   assert.equal((await z.entryByPath('C/Optics')).path,'Optics');
   assert.equal(await z.entryByPath('C/C/Optics'),null);

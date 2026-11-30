@@ -1,0 +1,170 @@
+{
+  "recorded_utc": "2026-11-21T00:20:40+00:00",
+  "url": "http://localhost:8765/?verify=prerelease-4",
+  "environment": {
+    "os": "macOS 26.7.2 (25G332)",
+    "unified_memory_gib": 16,
+    "gpu": "Apple M2 Pro (19 GPU cores)",
+    "power_source": "AC",
+    "browser": "Chrome/158.0.8127.36",
+    "profile": "fresh temporary profile",
+    "worker_gpu_device_adapter_info": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": false
+    },
+    "chrome_gpu_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Version 26.7.2 (Build 25G332))"
+  },
+  "model": {
+    "filename": "whittle-9b-prerelease-4.whittlebin",
+    "bytes": 4219157708,
+    "sha256": "f5c58975ec36d91fa561ee1636d41455ddd26970a9ac1f507afbc1fad0424d33"
+  },
+  "parity": {
+    "seed_token_id": 1,
+    "worker_status": "GPU check passed · 513, 279, 4252, 10926",
+    "expected_ids": [
+      513,
+      279,
+      4252,
+      10926
+    ]
+  },
+  "source_sha256": {
+    "chat.mjs": "6e6a6aea0f9c4ae2cd28d8796d1f25128feeea70d7aa559249368bacc15e71d2",
+    "forward.mjs": "eea3f33f6a455615d7cde279104cea215075b835dc22651e5fa313e2823e194a",
+    "index.html": "4919aa5481017685cef5ea4e5de6caef9a59acfcba8b905ab5dec121686de8cc",
+    "model.mjs": "48cbc87108a157f4d45c940b804e1cfe312fd1c76ec5ef8d1e1886a445cba913",
+    "projection.mjs": "0145700a488d36afce7115e1e3769d1284bec2ebb7d21a8e573da72f6e26758c",
+    "tokenizer.mjs": "98a6bdfd84dcefd3156ad246f899411c64b1d1a6915b57dc1533a3186127c42c",
+    "worker.mjs": "51f3af842b6f19d9f8a2b5392910dacbbb2ce43386dcce4a1d64d7788b676b7f"
+  },
+  "prompt": "Count from one to twenty in words, separated by commas.",
+  "method": "The built-in chat template and greedy generator processed one user turn. One full warm-up preceded three measured runs in the same loaded worker. New chat reset the recurrent state and prompt prefix before every measured run. Stop was sent on output token 16. Times use the foreground page performance.now() clock at form submission and worker message receipt.",
+  "metric_definitions": {
+    "ttft_s": "Seconds from immediately before form submission to receipt of output token 1.",
+    "prompt_tokens_per_s": "Full templated prompt token count divided by seconds from the first Reading prompt status to receipt of output token 1. Includes the final prompt projection and first token selection.",
+    "decode_tokens_per_s": "15 inter-token intervals divided by elapsed seconds between receipt of output tokens 1 and 16."
+  },
+  "warm_up_excluded": {
+    "run": "warm-up",
+    "prompt_tokens": 24,
+    "output_tokens": 16,
+    "ttft_s": 8.2137,
+    "prompt_tokens_per_s": 2.934452,
+    "decode_tokens_per_s": 3.22546,
+    "first_prefill_status_ms_after_submit": 35.0,
+    "output_token_ms_after_submit": [
+      8213.7,
+      8531.8,
+      8843.3,
+      9151.9,
+      9461.8,
+      9771.1,
+      10083.5,
+      10395.6,
+      10700.4,
+      11003.6,
+      11308.1,
+      11630.7,
+      11940.1,
+      12250.4,
+      12555.8,
+      12864.2
+    ],
+    "generated_text": "One, two, three, four, five, six, seven, eight,"
+  },
+  "runs": [
+    {
+      "run": "run-1",
+      "prompt_tokens": 24,
+      "output_tokens": 16,
+      "ttft_s": 10.7981,
+      "prompt_tokens_per_s": 2.224261,
+      "decode_tokens_per_s": 3.196045,
+      "first_prefill_status_ms_after_submit": 8,
+      "output_token_ms_after_submit": [
+        10798.1,
+        11113.9,
+        11421.9,
+        11731.9,
+        12040.7,
+        12356.1,
+        12695.7,
+        13006.4,
+        13315.2,
+        13625.6,
+        13935.7,
+        14247.3,
+        14557.5,
+        14870.9,
+        15182.6,
+        15491.4
+      ],
+      "generated_text": "One, two, three, four, five, six, seven, eight,"
+    },
+    {
+      "run": "run-2",
+      "prompt_tokens": 24,
+      "output_tokens": 16,
+      "ttft_s": 19.7932,
+      "prompt_tokens_per_s": 1.212924,
+      "decode_tokens_per_s": 2.317605,
+      "first_prefill_status_ms_after_submit": 6.3,
+      "output_token_ms_after_submit": [
+        19793.2,
+        20670.2,
+        21569.3,
+        22375.1,
+        22744.8,
+        23124.9,
+        23452.0,
+        23761.8,
+        24072.4,
+        24384.1,
+        24699.2,
+        25011.4,
+        25324.7,
+        25638.1,
+        25950.1,
+        26265.4
+      ],
+      "generated_text": "One, two, three, four, five, six, seven, eight,"
+    },
+    {
+      "run": "run-3",
+      "prompt_tokens": 24,
+      "output_tokens": 16,
+      "ttft_s": 7.0895,
+      "prompt_tokens_per_s": 3.387199,
+      "decode_tokens_per_s": 3.179246,
+      "first_prefill_status_ms_after_submit": 4.0,
+      "output_token_ms_after_submit": [
+        7089.5,
+        7399.8,
+        7709.0,
+        8019.0,
+        8326.5,
+        8634.4,
+        8943.0,
+        9262.1,
+        9573.7,
+        9883.1,
+        10192.3,
+        10503.4,
+        10819.2,
+        11154.8,
+        11486.9,
+        11807.6
+      ],
+      "generated_text": "One, two, three, four, five, six, seven, eight,"
+    }
+  ],
+  "median": {
+    "ttft_s": 10.7981,
+    "prompt_tokens_per_s": 2.224261,
+    "decode_tokens_per_s": 3.179246
+  }
+}

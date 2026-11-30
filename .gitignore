@@ -9,3 +9,9 @@
 
 node_modules/
 .DS_Store
+
+# Benchmark runs write here; only the release test's saved report is kept.
+bench/results/*
+!bench/results/private-workspace/
+bench/results/private-workspace/*
+!bench/results/private-workspace/example-matrix.json

@@ -1,6 +1,6 @@
 // Reader and worker tests against the pinned Wikipedia packs in knowledge/. Each pack's tests are
 // skipped, with a message, when the file is absent; docs/offline-wikipedia.md shows how to download them.
-// Expected hashes were taken from libzim, used only as a test oracle.
+// Expected hashes were recorded with an independent ZIM reader.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -75,7 +75,7 @@ for(const pack of packs){
       assert.ok(first.snippet.length>40&&first.snippet.length<=242&&!/[<>]/.test(first.snippet),first.snippet);
     }
   });
-  test(pack.title+' pack: worker protocol matches libzim-wasm',{skip},async()=>{
+  test(pack.title+' pack: worker answers each message type',{skip},async()=>{
     const ask=await workerClient();
     assert.equal(await ask({action:'init',files:[await openAsBlob(file)]}),'runtime initialized');
     const [path,{size,sha256:hash}]=Object.entries(want.articles_)[0];

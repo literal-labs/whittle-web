@@ -65,6 +65,6 @@ Use a new output folder for each build. The runner checks the model, browser, GP
 
 For a close comparison of two runtimes, `tools/interleave.mjs` runs the four generation prompts in alternating order. Pass `--a ENGINE --b ENGINE --model FILE --out FOLDER --headless`. The result has all 24 timed replies, the median for each prompt and the token-weighted decode rates.
 
-## Archived results
+## Where results go
 
-[`bench/results/`](../bench/results/) keeps the reports from past runs, each with the code and settings it used. Most were measured on an Apple M2 Pro with an earlier development checkpoint of the same architecture, so measure the release model yourself before comparing numbers. [`bench/results/compact-m2-pro-results.md`](../bench/results/compact-m2-pro-results.md) compares the browser on a Mac with the native engine on an iPhone 17 Pro Max.
+Each run writes its report to the folder you pass with `--out`, or to `bench/results/` by default. Git ignores that folder, apart from the release test's saved report, so measure the release model on your own hardware rather than comparing against someone else's numbers.

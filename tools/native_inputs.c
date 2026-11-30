@@ -1,4 +1,4 @@
-// Build against the local Dovetail-capable whittle-engine CPU implementation.
+// Build against the local whittle-engine CPU implementation.
 #include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>

@@ -83,7 +83,7 @@ assert.deepEqual(fit,{tokens:'recent new reply current evidence',omitted:2});
 assert.equal(fitDocumentHistory(turns,items=>items.map(m=>m.content).join(' '),6).tokens,'current evidence');
 
 const {wikipediaIntent}=await import('../src/wikipedia/wikipedia.mjs');
-for(const text of ['If yesterday was two days before Friday, what day is today?', 'What is 14 + 38?', 'Write a song about Friday.', 'Use the calculator to multiply 3 by 7.'])assert.equal(wikipediaIntent(text),'chat');
+for(const text of ['If a meeting is two days after Tuesday, what day is the meeting?', 'What is 14 + 38?', 'Write a song about Friday.', 'Use the calculator to multiply 3 by 7.'])assert.equal(wikipediaIntent(text),'chat');
 for(const text of ['Define total internal reflection.', 'Tell me the plot of Harry Potter and Chamber of Secrets.', 'Who was Jane Austen?'])assert.equal(wikipediaIntent(text),'topic');
 assert.equal(wikipediaIntent('Look up the day of the week on Wikipedia.'),'explicit');
 assert.equal(wikipediaIntent('What is refraction? Do not use Wikipedia.'),'off');

@@ -1,5 +1,5 @@
 {
-  "shellRevision": "3ef4860bc3a0ed48386754a4",
+  "shellRevision": "30deb04b2c07de306ccbfb6a",
   "seed": 1,
   "checks": {
     "liveStarters": [
@@ -10,8 +10,8 @@
         "thinking": true,
         "files": false,
         "entry": "starter",
-        "answer": "If yesterday was two days before Friday, yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 530 tokens",
+        "answer": "Tuesday plus one day is Wednesday, and Tuesday plus two days is Thursday. Therefore, the meeting is on Thursday.",
+        "status": "Complete · 535 tokens",
         "delivered": {
           "seed": 1,
           "tools": false,
@@ -1369,8 +1369,8 @@
         "tools": false,
         "thinking": false,
         "files": false,
-        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 19 tokens · 40.9 tok/s",
+        "answer": "If a meeting is two days after Tuesday, the meeting is on Thursday.Tuesday + 1 day = Wednesday\nWednesday + 1 day = Thursday",
+        "status": "Complete · 31 tokens · 48.8 tok/s",
         "delivered": {
           "seed": 31,
           "tools": false,
@@ -1413,7 +1413,7 @@
         "thinking": false,
         "files": false,
         "answer": "I don't have enough context to know which train you're referring to, what your meeting is, or the specific route. Could you please provide the departure city, destination, and time of your meeting?",
-        "status": "Complete · 41 tokens · 42.4 tok/s",
+        "status": "Complete · 41 tokens · 41.9 tok/s",
         "delivered": {
           "seed": 34,
           "tools": false,
@@ -1432,7 +1432,7 @@
         "thinking": false,
         "files": false,
         "answer": "Total internal reflection is the phenomenon where light rays are reflected back into a denser medium when traveling from a denser medium to a less dense medium at an angle greater than the critical angle.",
-        "status": "Complete · 38 tokens · 48.2 tok/s",
+        "status": "Complete · 38 tokens · 46.9 tok/s",
         "delivered": {
           "seed": 35,
           "tools": false,
@@ -1451,7 +1451,7 @@
         "thinking": false,
         "files": false,
         "answer": "Jane Austen was an English novelist, poet, and short story writer known for her novels of manners and social satire.",
-        "status": "Complete · 24 tokens · 37.2 tok/s",
+        "status": "Complete · 24 tokens · 35.6 tok/s",
         "delivered": {
           "seed": 36,
           "tools": false,
@@ -1469,8 +1469,8 @@
         "tools": false,
         "thinking": false,
         "files": true,
-        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 19 tokens · 41.2 tok/s",
+        "answer": "If a meeting is two days after Tuesday, the meeting is on Thursday.Tuesday + 1 day = Wednesday\nWednesday + 1 day = Thursday",
+        "status": "Complete · 31 tokens · 49.1 tok/s",
         "delivered": {
           "seed": 37,
           "tools": false,
@@ -1513,7 +1513,7 @@
         "thinking": false,
         "files": true,
         "answer": "I don't have enough context to know which train you're referring to, what your meeting is, or the specific route. Could you please provide the departure city, destination, and time of your meeting?",
-        "status": "Complete · 41 tokens · 43.7 tok/s",
+        "status": "Complete · 41 tokens · 42.5 tok/s",
         "delivered": {
           "seed": 40,
           "tools": false,
@@ -1532,7 +1532,7 @@
         "thinking": false,
         "files": true,
         "answer": "Total internal reflection is the phenomenon where light rays are reflected back into a denser medium when traveling from a denser medium to a less dense medium at an angle greater than the critical angle.",
-        "status": "Complete · 38 tokens · 49.2 tok/s",
+        "status": "Complete · 38 tokens · 47.8 tok/s",
         "delivered": {
           "seed": 41,
           "tools": false,
@@ -1551,7 +1551,7 @@
         "thinking": false,
         "files": true,
         "answer": "Jane Austen was an English novelist, poet, and short story writer known for her novels of manners and social satire.",
-        "status": "Complete · 24 tokens · 38.4 tok/s",
+        "status": "Complete · 24 tokens · 36.9 tok/s",
         "delivered": {
           "seed": 42,
           "tools": false,
@@ -1569,8 +1569,8 @@
         "tools": false,
         "thinking": true,
         "files": false,
-        "answer": "If yesterday was two days before Friday, yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 530 tokens",
+        "answer": "Tuesday plus one day is Wednesday, and Tuesday plus two days is Thursday. Therefore, the meeting is on Thursday.",
+        "status": "Complete · 535 tokens",
         "delivered": {
           "seed": 43,
           "tools": false,
@@ -1669,8 +1669,8 @@
         "tools": false,
         "thinking": true,
         "files": true,
-        "answer": "If yesterday was two days before Friday, yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 530 tokens",
+        "answer": "Tuesday plus one day is Wednesday, and Tuesday plus two days is Thursday. Therefore, the meeting is on Thursday.",
+        "status": "Complete · 535 tokens",
         "delivered": {
           "seed": 49,
           "tools": false,
@@ -1769,8 +1769,8 @@
         "tools": true,
         "thinking": false,
         "files": false,
-        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
-        "status": "Complete · 22 tokens",
+        "answer": "If a meeting is two days after Tuesday, the meeting is on Thursday.Tuesday + 2 days = Thursday.",
+        "status": "Complete · 24 tokens",
         "delivered": {
           "seed": 55,
           "tools": true,
@@ -1897,8 +1897,8 @@
         "tools": true,
         "thinking": false,
         "files": true,
-        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
-        "status": "Complete · 22 tokens",
+        "answer": "If a meeting is two days after Tuesday, the meeting is on Thursday.Tuesday + 2 days = Thursday.",
+        "status": "Complete · 24 tokens",
         "delivered": {
           "seed": 61,
           "tools": true,
@@ -2068,8 +2068,8 @@
         "tools": true,
         "thinking": true,
         "files": false,
-        "answer": "Thursday.",
-        "status": "Complete · 514 tokens",
+        "answer": "The meeting is on Thursday.",
+        "status": "Complete · 518 tokens",
         "delivered": {
           "seed": 67,
           "tools": true,
@@ -2196,8 +2196,8 @@
         "tools": true,
         "thinking": true,
         "files": true,
-        "answer": "Thursday.",
-        "status": "Complete · 514 tokens",
+        "answer": "The meeting is on Thursday.",
+        "status": "Complete · 518 tokens",
         "delivered": {
           "seed": 73,
           "tools": true,
@@ -2363,8 +2363,8 @@
         "tools": false,
         "thinking": false,
         "files": false,
-        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 19 tokens · 36.2 tok/s",
+        "answer": "If a meeting is two days after Tuesday, the meeting is on Thursday.Tuesday + 1 day = Wednesday\nWednesday + 1 day = Thursday",
+        "status": "Complete · 31 tokens · 44.2 tok/s",
         "delivered": {
           "seed": 79,
           "tools": false,
@@ -2407,7 +2407,7 @@
         "thinking": false,
         "files": false,
         "answer": "I don't have enough context to know which train you're referring to, what your meeting is, or the specific route. Could you please provide the departure city, destination, and time of your meeting?",
-        "status": "Complete · 41 tokens · 42.8 tok/s",
+        "status": "Complete · 41 tokens · 43.3 tok/s",
         "delivered": {
           "seed": 82,
           "tools": false,
@@ -2426,7 +2426,7 @@
         "thinking": false,
         "files": false,
         "answer": "Total internal reflection is the phenomenon where light rays are reflected back into a denser medium when traveling from a denser medium to a less dense medium at an angle greater than the critical angle.",
-        "status": "Complete · 38 tokens · 47.4 tok/s",
+        "status": "Complete · 38 tokens · 48.1 tok/s",
         "delivered": {
           "seed": 83,
           "tools": false,
@@ -2445,7 +2445,7 @@
         "thinking": false,
         "files": false,
         "answer": "Jane Austen was an English novelist, poet, and short story writer known for her novels of manners and social satire.",
-        "status": "Complete · 24 tokens · 36.7 tok/s",
+        "status": "Complete · 24 tokens · 37.7 tok/s",
         "delivered": {
           "seed": 84,
           "tools": false,
@@ -2463,8 +2463,8 @@
         "tools": false,
         "thinking": false,
         "files": true,
-        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 19 tokens · 38.4 tok/s",
+        "answer": "If a meeting is two days after Tuesday, the meeting is on Thursday.Tuesday + 1 day = Wednesday\nWednesday + 1 day = Thursday",
+        "status": "Complete · 31 tokens · 49.5 tok/s",
         "delivered": {
           "seed": 85,
           "tools": false,
@@ -2507,7 +2507,7 @@
         "thinking": false,
         "files": true,
         "answer": "I don't have enough context to know which train you're referring to, what your meeting is, or the specific route. Could you please provide the departure city, destination, and time of your meeting?",
-        "status": "Complete · 41 tokens · 40.1 tok/s",
+        "status": "Complete · 41 tokens · 43.4 tok/s",
         "delivered": {
           "seed": 88,
           "tools": false,
@@ -2526,7 +2526,7 @@
         "thinking": false,
         "files": true,
         "answer": "Total internal reflection is the phenomenon where light rays are reflected back into a denser medium when traveling from a denser medium to a less dense medium at an angle greater than the critical angle.",
-        "status": "Complete · 38 tokens · 47.4 tok/s",
+        "status": "Complete · 38 tokens · 49.1 tok/s",
         "delivered": {
           "seed": 89,
           "tools": false,
@@ -2545,7 +2545,7 @@
         "thinking": false,
         "files": true,
         "answer": "Jane Austen was an English novelist, poet, and short story writer known for her novels of manners and social satire.",
-        "status": "Complete · 24 tokens · 35.7 tok/s",
+        "status": "Complete · 24 tokens · 38.6 tok/s",
         "delivered": {
           "seed": 90,
           "tools": false,
@@ -2563,8 +2563,8 @@
         "tools": false,
         "thinking": true,
         "files": false,
-        "answer": "If yesterday was two days before Friday, yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 530 tokens",
+        "answer": "Tuesday plus one day is Wednesday, and Tuesday plus two days is Thursday. Therefore, the meeting is on Thursday.",
+        "status": "Complete · 535 tokens",
         "delivered": {
           "seed": 91,
           "tools": false,
@@ -2663,8 +2663,8 @@
         "tools": false,
         "thinking": true,
         "files": true,
-        "answer": "If yesterday was two days before Friday, yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 530 tokens",
+        "answer": "Tuesday plus one day is Wednesday, and Tuesday plus two days is Thursday. Therefore, the meeting is on Thursday.",
+        "status": "Complete · 535 tokens",
         "delivered": {
           "seed": 97,
           "tools": false,
@@ -2763,8 +2763,8 @@
         "tools": true,
         "thinking": false,
         "files": false,
-        "answer": "If yesterday was two days before Friday, that means yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 20 tokens",
+        "answer": "If a meeting is two days after Tuesday, the meeting is on Thursday.",
+        "status": "Complete · 15 tokens",
         "delivered": {
           "seed": 103,
           "tools": true,
@@ -2872,8 +2872,8 @@
         "tools": true,
         "thinking": false,
         "files": true,
-        "answer": "If yesterday was two days before Friday, that means yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 20 tokens",
+        "answer": "If a meeting is two days after Tuesday, the meeting is on Thursday.",
+        "status": "Complete · 15 tokens",
         "delivered": {
           "seed": 109,
           "tools": true,
@@ -3024,8 +3024,8 @@
         "tools": true,
         "thinking": true,
         "files": false,
-        "answer": "Today is Thursday. If yesterday was two days before Friday (Wednesday), then today is the day after Wednesday.",
-        "status": "Complete · 534 tokens",
+        "answer": "The meeting is on Thursday.",
+        "status": "Complete · 518 tokens",
         "delivered": {
           "seed": 115,
           "tools": true,
@@ -3133,8 +3133,8 @@
         "tools": true,
         "thinking": true,
         "files": true,
-        "answer": "Today is Thursday. If yesterday was two days before Friday (Wednesday), then today is the day after Wednesday.",
-        "status": "Complete · 534 tokens",
+        "answer": "The meeting is on Thursday.",
+        "status": "Complete · 518 tokens",
         "delivered": {
           "seed": 121,
           "tools": true,
@@ -3281,8 +3281,8 @@
         "tools": false,
         "thinking": false,
         "files": false,
-        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 19 tokens · 37.4 tok/s",
+        "answer": "If a meeting is two days after Tuesday, the meeting is on Thursday.Tuesday + 1 day = Wednesday\nWednesday + 1 day = Thursday",
+        "status": "Complete · 31 tokens · 46.2 tok/s",
         "delivered": {
           "seed": 127,
           "tools": false,
@@ -3325,7 +3325,7 @@
         "thinking": false,
         "files": false,
         "answer": "I don't have enough context to know which train you're referring to, what your meeting is, or the specific route. Could you please provide the departure city, destination, and time of your meeting?",
-        "status": "Complete · 41 tokens · 40.8 tok/s",
+        "status": "Complete · 41 tokens · 43.3 tok/s",
         "delivered": {
           "seed": 130,
           "tools": false,
@@ -3344,7 +3344,7 @@
         "thinking": false,
         "files": false,
         "answer": "Total internal reflection is the phenomenon where light rays are reflected back into a denser medium when traveling from a denser medium to a less dense medium at an angle greater than the critical angle.",
-        "status": "Complete · 38 tokens · 44.3 tok/s",
+        "status": "Complete · 38 tokens · 46.2 tok/s",
         "delivered": {
           "seed": 131,
           "tools": false,
@@ -3363,7 +3363,7 @@
         "thinking": false,
         "files": false,
         "answer": "Jane Austen was an English novelist, poet, and short story writer known for her novels of manners and social satire.",
-        "status": "Complete · 24 tokens · 35.6 tok/s",
+        "status": "Complete · 24 tokens · 37.9 tok/s",
         "delivered": {
           "seed": 132,
           "tools": false,
@@ -3381,8 +3381,8 @@
         "tools": false,
         "thinking": false,
         "files": true,
-        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 19 tokens · 40.8 tok/s",
+        "answer": "If a meeting is two days after Tuesday, the meeting is on Thursday.Tuesday + 1 day = Wednesday\nWednesday + 1 day = Thursday",
+        "status": "Complete · 31 tokens · 49.7 tok/s",
         "delivered": {
           "seed": 133,
           "tools": false,
@@ -3425,7 +3425,7 @@
         "thinking": false,
         "files": true,
         "answer": "I don't have enough context to know which train you're referring to, what your meeting is, or the specific route. Could you please provide the departure city, destination, and time of your meeting?",
-        "status": "Complete · 41 tokens · 39.6 tok/s",
+        "status": "Complete · 41 tokens · 43.4 tok/s",
         "delivered": {
           "seed": 136,
           "tools": false,
@@ -3444,7 +3444,7 @@
         "thinking": false,
         "files": true,
         "answer": "Total internal reflection is the phenomenon where light rays are reflected back into a denser medium when traveling from a denser medium to a less dense medium at an angle greater than the critical angle.",
-        "status": "Complete · 38 tokens · 45.6 tok/s",
+        "status": "Complete · 38 tokens · 49.1 tok/s",
         "delivered": {
           "seed": 137,
           "tools": false,
@@ -3463,7 +3463,7 @@
         "thinking": false,
         "files": true,
         "answer": "Jane Austen was an English novelist, poet, and short story writer known for her novels of manners and social satire.",
-        "status": "Complete · 24 tokens · 37.5 tok/s",
+        "status": "Complete · 24 tokens · 37.6 tok/s",
         "delivered": {
           "seed": 138,
           "tools": false,
@@ -3481,8 +3481,8 @@
         "tools": false,
         "thinking": true,
         "files": false,
-        "answer": "If yesterday was two days before Friday, yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 530 tokens",
+        "answer": "Tuesday plus one day is Wednesday, and Tuesday plus two days is Thursday. Therefore, the meeting is on Thursday.",
+        "status": "Complete · 535 tokens",
         "delivered": {
           "seed": 139,
           "tools": false,
@@ -3581,8 +3581,8 @@
         "tools": false,
         "thinking": true,
         "files": true,
-        "answer": "If yesterday was two days before Friday, yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 530 tokens",
+        "answer": "Tuesday plus one day is Wednesday, and Tuesday plus two days is Thursday. Therefore, the meeting is on Thursday.",
+        "status": "Complete · 535 tokens",
         "delivered": {
           "seed": 145,
           "tools": false,
@@ -3681,8 +3681,8 @@
         "tools": true,
         "thinking": false,
         "files": false,
-        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
-        "status": "Complete · 22 tokens",
+        "answer": "If a meeting is two days after Tuesday, the meeting is on Thursday.Tuesday + 2 days = Thursday.",
+        "status": "Complete · 24 tokens",
         "delivered": {
           "seed": 151,
           "tools": true,
@@ -3809,8 +3809,8 @@
         "tools": true,
         "thinking": false,
         "files": true,
-        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
-        "status": "Complete · 22 tokens",
+        "answer": "If a meeting is two days after Tuesday, the meeting is on Thursday.Tuesday + 2 days = Thursday.",
+        "status": "Complete · 24 tokens",
         "delivered": {
           "seed": 157,
           "tools": true,
@@ -3980,8 +3980,8 @@
         "tools": true,
         "thinking": true,
         "files": false,
-        "answer": "Thursday.",
-        "status": "Complete · 514 tokens",
+        "answer": "The meeting is on Thursday.",
+        "status": "Complete · 518 tokens",
         "delivered": {
           "seed": 163,
           "tools": true,
@@ -4108,8 +4108,8 @@
         "tools": true,
         "thinking": true,
         "files": true,
-        "answer": "Thursday.",
-        "status": "Complete · 514 tokens",
+        "answer": "The meeting is on Thursday.",
+        "status": "Complete · 518 tokens",
         "delivered": {
           "seed": 169,
           "tools": true,
@@ -4275,8 +4275,8 @@
         "tools": false,
         "thinking": false,
         "files": false,
-        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 19 tokens · 33.2 tok/s",
+        "answer": "If a meeting is two days after Tuesday, the meeting is on Thursday.Tuesday + 1 day = Wednesday\nWednesday + 1 day = Thursday",
+        "status": "Complete · 31 tokens · 43.3 tok/s",
         "delivered": {
           "seed": 175,
           "tools": false,
@@ -4319,7 +4319,7 @@
         "thinking": false,
         "files": false,
         "answer": "I don't have enough context to know which train you're referring to, what your meeting is, or the specific route. Could you please provide the departure city, destination, and time of your meeting?",
-        "status": "Complete · 41 tokens · 38.1 tok/s",
+        "status": "Complete · 41 tokens · 43.3 tok/s",
         "delivered": {
           "seed": 178,
           "tools": false,
@@ -4338,7 +4338,7 @@
         "thinking": false,
         "files": false,
         "answer": "Total internal reflection is the phenomenon where light rays are reflected back into a denser medium when traveling from a denser medium to a less dense medium at an angle greater than the critical angle.",
-        "status": "Complete · 38 tokens · 44.9 tok/s",
+        "status": "Complete · 38 tokens · 48.7 tok/s",
         "delivered": {
           "seed": 179,
           "tools": false,
@@ -4357,7 +4357,7 @@
         "thinking": false,
         "files": false,
         "answer": "Jane Austen was an English novelist, poet, and short story writer known for her novels of manners and social satire.",
-        "status": "Complete · 24 tokens · 35.2 tok/s",
+        "status": "Complete · 24 tokens · 38.2 tok/s",
         "delivered": {
           "seed": 180,
           "tools": false,
@@ -4375,8 +4375,8 @@
         "tools": false,
         "thinking": false,
         "files": true,
-        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 19 tokens · 37.7 tok/s",
+        "answer": "If a meeting is two days after Tuesday, the meeting is on Thursday.Tuesday + 1 day = Wednesday\nWednesday + 1 day = Thursday",
+        "status": "Complete · 31 tokens · 47.2 tok/s",
         "delivered": {
           "seed": 181,
           "tools": false,
@@ -4419,7 +4419,7 @@
         "thinking": false,
         "files": true,
         "answer": "I don't have enough context to know which train you're referring to, what your meeting is, or the specific route. Could you please provide the departure city, destination, and time of your meeting?",
-        "status": "Complete · 41 tokens · 40.2 tok/s",
+        "status": "Complete · 41 tokens · 43.1 tok/s",
         "delivered": {
           "seed": 184,
           "tools": false,
@@ -4438,7 +4438,7 @@
         "thinking": false,
         "files": true,
         "answer": "Total internal reflection is the phenomenon where light rays are reflected back into a denser medium when traveling from a denser medium to a less dense medium at an angle greater than the critical angle.",
-        "status": "Complete · 38 tokens · 44.8 tok/s",
+        "status": "Complete · 38 tokens · 48.5 tok/s",
         "delivered": {
           "seed": 185,
           "tools": false,
@@ -4457,7 +4457,7 @@
         "thinking": false,
         "files": true,
         "answer": "Jane Austen was an English novelist, poet, and short story writer known for her novels of manners and social satire.",
-        "status": "Complete · 24 tokens · 35.0 tok/s",
+        "status": "Complete · 24 tokens · 37.6 tok/s",
         "delivered": {
           "seed": 186,
           "tools": false,
@@ -4475,8 +4475,8 @@
         "tools": false,
         "thinking": true,
         "files": false,
-        "answer": "If yesterday was two days before Friday, yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 530 tokens",
+        "answer": "Tuesday plus one day is Wednesday, and Tuesday plus two days is Thursday. Therefore, the meeting is on Thursday.",
+        "status": "Complete · 535 tokens",
         "delivered": {
           "seed": 187,
           "tools": false,
@@ -4575,8 +4575,8 @@
         "tools": false,
         "thinking": true,
         "files": true,
-        "answer": "If yesterday was two days before Friday, yesterday was Wednesday. Therefore, today is Thursday.",
-        "status": "Complete · 530 tokens",
+        "answer": "Tuesday plus one day is Wednesday, and Tuesday plus two days is Thursday. Therefore, the meeting is on Thursday.",
+        "status": "Complete · 535 tokens",
         "delivered": {
           "seed": 193,
           "tools": false,
@@ -4675,8 +4675,8 @@
         "tools": true,
         "thinking": false,
         "files": false,
-        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
-        "status": "Complete · 22 tokens",
+        "answer": "If a meeting is two days after Tuesday, the meeting is on Thursday.Tuesday + 2 days = Thursday.",
+        "status": "Complete · 24 tokens",
         "delivered": {
           "seed": 199,
           "tools": true,
@@ -4813,8 +4813,8 @@
         "tools": true,
         "thinking": false,
         "files": true,
-        "answer": "If yesterday was two days before Friday, then yesterday was Wednesday. Since yesterday was Wednesday, today is Thursday.",
-        "status": "Complete · 22 tokens",
+        "answer": "If a meeting is two days after Tuesday, the meeting is on Thursday.Tuesday + 2 days = Thursday.",
+        "status": "Complete · 24 tokens",
         "delivered": {
           "seed": 205,
           "tools": true,
@@ -4995,8 +4995,8 @@
         "tools": true,
         "thinking": true,
         "files": false,
-        "answer": "Thursday.",
-        "status": "Complete · 514 tokens",
+        "answer": "The meeting is on Thursday.",
+        "status": "Complete · 518 tokens",
         "delivered": {
           "seed": 211,
           "tools": true,
@@ -5133,8 +5133,8 @@
         "tools": true,
         "thinking": true,
         "files": true,
-        "answer": "Thursday.",
-        "status": "Complete · 514 tokens",
+        "answer": "The meeting is on Thursday.",
+        "status": "Complete · 518 tokens",
         "delivered": {
           "seed": 217,
           "tools": true,
@@ -5314,8 +5314,8 @@
   "runtime": "apple · resident-mtp-rms-kv-confidence",
   "originOffline": true,
   "browserOffline": true,
-  "cachedShell": "whittle-shell:/:3ef4860bc3a0ed48386754a4",
+  "cachedShell": "whittle-shell:/:30deb04b2c07de306ccbfb6a",
   "browser": "Chrome/158.0.8127.38",
   "modelSource": "Local checkpoint file",
-  "gateDigest": "30fa3f209e5ef4ac1faa3679daef3433c867d75f94d70135a016b6de00246cd9"
+  "gateDigest": "a2024fa7149b870f5902f5b901f6c4d921b017f2d8fc5f11154d5068265e4ea0"
 }

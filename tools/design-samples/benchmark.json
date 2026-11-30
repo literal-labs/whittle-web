@@ -1,0 +1,107 @@
+{
+ "checkpoint": {
+  "name": "Whittle 9B (pre-release checkpoint)"
+ },
+ "summary": [
+  {
+   "name": "gen_mtp0_code_greedy",
+   "runs": 3,
+   "metrics": {
+    "textPaintMs": {
+     "median": 298.19999998807907
+    },
+    "ttftMs": {
+     "median": 288.10000002384186
+    },
+    "completionMs": {
+     "median": 10109.100000023842
+    },
+    "promptTps": {
+     "median": 145.78271432323592
+    },
+    "decodeTps": {
+     "median": 52.17090045764109
+    },
+    "p95GapMs": {
+     "median": 55.69999998807907
+    }
+   }
+  },
+  {
+   "name": "gen_mtp0_arith_greedy",
+   "runs": 3,
+   "metrics": {
+    "textPaintMs": {
+     "median": 408.69999998807907
+    },
+    "ttftMs": {
+     "median": 395.4000000357628
+    },
+    "completionMs": {
+     "median": 8882.5
+    },
+    "promptTps": {
+     "median": 154.2741527427484
+    },
+    "decodeTps": {
+     "median": 60.39017715990663
+    },
+    "p95GapMs": {
+     "median": 56.69999998807907
+    }
+   }
+  },
+  {
+   "name": "gen_mtp0_prose_greedy",
+   "runs": 3,
+   "metrics": {
+    "textPaintMs": {
+     "median": 207.79999995231628
+    },
+    "ttftMs": {
+     "median": 195.70000004768372
+    },
+    "completionMs": {
+     "median": 11417.299999952316
+    },
+    "promptTps": {
+     "median": 127.74655081200086
+    },
+    "decodeTps": {
+     "median": 45.634832211774146
+    },
+    "p95GapMs": {
+     "median": 54.19999998807907
+    }
+   }
+  },
+  {
+   "name": "gen_mtp0_copy_greedy",
+   "runs": 3,
+   "metrics": {
+    "textPaintMs": {
+     "median": 2946.599999964237
+    },
+    "ttftMs": {
+     "median": 2937.099999964237
+    },
+    "completionMs": {
+     "median": 7341.399999976158
+    },
+    "promptTps": {
+     "median": 165.14573685577204
+    },
+    "decodeTps": {
+     "median": 101.55628762921731
+    },
+    "p95GapMs": {
+     "median": 122.80000001192093
+    }
+   }
+  }
+ ],
+ "generationAggregate": {
+  "tokens": 5949,
+  "tokenWeightedDecodeTps": 58.45729345389917
+ }
+}

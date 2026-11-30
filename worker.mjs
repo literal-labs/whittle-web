@@ -262,7 +262,7 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
     }
   }
   if(!fileEvidence&&!sources.size&&articleIntent!=='explicit'&&!wiki?.sources?.length&&input.at(-1).content===question)input=conciseReference(input,question);
-  const system=[promptForToday(tools?config.systemPrompt:withoutTools(config.systemPrompt)),tools?getToolSystem(fileEvidence?documents.map(d=>d.name).join(', '):attachment?.file?.name,wikiIds.length>0,!!fileEvidence,sources.size>0):''].filter(Boolean).join('\n\n');
+  const system=[promptForToday(tools?config.systemPrompt:withoutTools(config.systemPrompt),promptDate()),tools?getToolSystem(fileEvidence?documents.map(d=>d.name).join(', '):attachment?.file?.name,wikiIds.length>0,!!fileEvidence,sources.size>0):''].filter(Boolean).join('\n\n');
   const mode=JSON.stringify([thinking,tools,tools?attachment?.id:null,documents.map(d=>[d.key,d.revision]),wikiIds,system]);
   const follows=!topicPrefix&&!fileEvidence&&previousTurn?.mode===mode && messages.length===previousTurn.messages.length+1 &&
     previousTurn.messages.every((m,i)=>m.role===messages[i].role && m.content===messages[i].content);
@@ -431,7 +431,7 @@ async function generateWithActivity(messages,{thinking=false,tools=false,config=
         const content='<documents>\n'+fileEvidence+'\n</documents>\nLocal tool results:\n'+toolResults.join('\n')+
           '\n\n'+question+'\nThe local lookup is complete. Answer directly from the quoted records. End each factual sentence with its exact bracketed citation. For a file use [D1:2] with the actual document and row numbers. For Wikipedia use [1] with the actual article number.';
         const items=[...messages.slice(0,-1),{role:'user',content}];
-        const encode=items=>model.tokenizer.encode(chatPrompt([{role:'system',content:promptForToday(config.systemPrompt)},...items],thinking));
+        const encode=items=>model.tokenizer.encode(chatPrompt([{role:'system',content:promptForToday(config.systemPrompt,promptDate())},...items],thinking));
         const fit=fitDocumentHistory(items,encode,context-Math.min(640,maxTokens-count));
         ids=fit.tokens;
         if(fit.omitted>omitted)send('contextWindow',{omitted:fit.omitted});
@@ -472,6 +472,8 @@ async function benchmark(job) {
   } finally {isolated.dispose?.();}
 }
 
+let fixedDate=null;
+const promptDate=()=>fixedDate??new Date();
 onmessage = async ({data}) => {
   if (data.type === 'stop') { stopped = true;shownAtStop=data.shown;return; }
   if (busy) return;
@@ -524,7 +526,7 @@ onmessage = async ({data}) => {
       const loadMs = performance.now()-start;
       let check;
       if (data.verify) {
-        const references = {'dovetail-2':[513,279,1379,4047], 'dovetail-4':[513,279,4252,10926],
+        const references = {'prerelease-2':[513,279,1379,4047], 'prerelease-4':[513,279,4252,10926],
           'whittle-9b':[220,16,13,220], 'whittle-9b-10983aac':[513,279,1132,5981]};
         const expected = references[data.verify];
         if (!Array.isArray(expected)) throw Error('Unknown verification checkpoint.');
@@ -561,9 +563,11 @@ onmessage = async ({data}) => {
       for(const key of sourceCache.keys())if(!attached.has(key))sourceCache.delete(key);
       decoderTrace={drafted:0,accepted:0,steps:[]};
       const settings=data.settings??{},config=settings.config??presetSettings();
+      // A test pins the date the system prompt gives (?today=YYYY-MM-DD) so its runs repeat.
+      fixedDate=/^\d{4}-\d\d-\d\d$/.test(settings.today??'')?new Date(settings.today+'T12:00:00'):null;
       if(settings.thinking || settings.tools || !config.greedy)await generateWithActivity(data.messages,{...settings,config},data.attachment,settings.tools?(data.wiki?.ids??data.wikiIds):[],data.wiki,data.documents);
       else{
-        const system=promptForToday(withoutTools(config.systemPrompt));
+        const system=promptForToday(withoutTools(config.systemPrompt),promptDate());
         const messages=conciseReference(data.messages,data.messages.at(-1).content);
         await generate(system?[{role:'system',content:system},...messages]:messages,config.maxTokens);
       }

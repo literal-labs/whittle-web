@@ -1,4 +1,4 @@
-// SHA-256 over bounded slices. A full Dovetail checkpoint exceeds ArrayBuffer limits.
+// SHA-256 over bounded slices. A full Whittle 9B checkpoint exceeds ArrayBuffer limits.
 const primes = [];
 for (let n=2; primes.length<64; n++) {
   if (primes.every(p=>n%p!==0)) primes.push(n);

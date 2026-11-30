@@ -19,7 +19,7 @@ Whittle is a set of static files: one HTML page, ES modules, workers and WGSL sh
 | Installing a Wikipedia edition, searching it or showing an article | [`src/wikipedia/`](../src/wikipedia/) and the ZIM reader in [`src/zim/`](../src/zim/) |
 | Loading weights, choosing a device, evaluating a token or decoding | [`src/runtime/`](../src/runtime/) and [`kernels/`](../kernels/) |
 | Settings from a page that hosts the app | [`src/runtime/host-config.mjs`](../src/runtime/host-config.mjs) |
-| Benchmark workloads and archived runs | [`bench/`](../bench/), with [fixtures](../bench/fixtures/) and [results](../bench/results/) |
+| Benchmark workloads | [`bench/`](../bench/), with [fixtures](../bench/fixtures/) |
 | Replaying a user journey in Chrome | [`tests/browser/`](../tests/browser/) and its runner, [`tools/check-offline-workspace.mjs`](../tools/check-offline-workspace.mjs) |
 
 New browser code belongs in the matching folder under `src/`.

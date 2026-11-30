@@ -18,5 +18,5 @@ export async function appFiles(root){
 }
 
 export async function snapshotFiles(root){
-  return [...await appFiles(root),'offline-worker.mjs','offline-manifest.mjs','baseline-dovetail-4.json'];
+  return [...await appFiles(root),'offline-worker.mjs','offline-manifest.mjs','baseline-prerelease-4.json'];
 }

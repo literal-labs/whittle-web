@@ -1,12 +1,10 @@
 Whittle Web
 Copyright 2026 Literal Labs
 
-This product includes software developed at Literal Labs (https://www.literal-labs.ai),
-licensed under the Apache License, Version 2.0 (LICENSE).
+Licensed by Literal Labs under the Literal Labs Non-Production Licence (version 1.0)
 
-The Whittle 9B model weights are not part of this repository. They are distributed
-separately under the Literal Labs non-production licence:
-https://www.literal-labs.ai/about/non-production-licence.html
+The full licence is in LICENSE.md; it also covers the Whittle 9B model, which is distributed
+separately. The third-party code listed below remains under its own licence.
 
 ------------------------------------------------------------------------------------------
 Third-party code
@@ -42,15 +40,6 @@ ProseMirror and prosemirror-tables (MIT)
   editor. Package versions and licence texts for every bundled dependency are in
   assets/prosemirror-LICENSE.txt. The build inputs are in tools/document-editor/.
   https://github.com/ProseMirror
-
-openZIM javascript-libzim (GPL-3.0), optional
-  assets/libzim-wasm.js and assets/libzim-wasm.wasm are a separate, standalone worker. The
-  app never loads it unless a user opens the page with ?zimReader=libzim (or sets
-  localStorage whittle-zim-reader=libzim), and it is not needed for any feature.
-  The unmodified upstream source archive, build scripts and dependency references are in
-  knowledge/reader/openzim-source.tar.gz.
-  https://github.com/openzim/javascript-libzim/tree/dee1790c2dd25e716fe3d136d158a472fa65ab16
-  Licence: assets/openzim-LICENSE.txt
 
 ------------------------------------------------------------------------------------------
 Offline Wikipedia

@@ -6,7 +6,6 @@
 //                  offline cache, so the app registers no service worker
 //   wikipedia      false to leave offline Wikipedia out (default: on)
 //   packUrls       { [pack id]: URL } for each Wikipedia edition, instead of knowledgeUrl
-//   libzim         false: the page doesn't serve libzim, so ?zimReader=libzim does nothing
 //   links          { release, ios, macos }: where the footer's links go; one without a
 //                  URL isn't shown
 //   unavailable    a message: the page found this device can't run the model (and says
