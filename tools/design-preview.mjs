@@ -8,8 +8,8 @@ async function trace(path){
   return response.json();
 }
 const [chat,performanceReport]=await Promise.all([
-  trace('bench/results/dovetail-design/starter-examples.json'),
-  trace('bench/results/dovetail-m2-pro-release/candidate.json')
+  trace('tools/design-samples/conversation.json'),
+  trace('tools/design-samples/benchmark.json')
 ]);
 const art=createSculpture(el('pixels')),scene=document.documentElement.dataset.previewScene;
 const empty=el('empty').cloneNode(true);
