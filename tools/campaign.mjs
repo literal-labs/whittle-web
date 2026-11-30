@@ -141,7 +141,7 @@ for(const path of [countingFixture,supplementalCounting]){
 }
 const parityPath=join(out,'native-parity.json');
 if(Object.keys(nativeChecks).length)await save(parityPath,JSON.stringify(nativeChecks,null,2)+'\n');
-let syntheticLink=await exists(join(frozen,'bench/fixtures/dovetail-synthetic.json'))?'source/bench/fixtures/dovetail-synthetic.json':null;
+let syntheticLink=await exists(join(frozen,'bench/fixtures/whittle-9b-synthetic.json'))?'source/bench/fixtures/whittle-9b-synthetic.json':null;
 function generationComparison(){
   const names=[...new Set(referenceGeneration.map(s=>s.name))];
   if(!names.length)return null;

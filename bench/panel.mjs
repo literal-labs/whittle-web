@@ -35,7 +35,7 @@ async function digestText(value) {
 }
 export async function sourceHashes(workloads,compact=false) {
   const fixtures=workloads.filter(j=>j.kind==='regression' || (j.source && j.kind!=='synthetic')).map(j=>'bench/fixtures/'+j.name+'.json');
-  if(workloads.some(j=>j.kind==='synthetic'))fixtures.push('bench/fixtures/dovetail-synthetic.json');
+  if(workloads.some(j=>j.kind==='synthetic'))fixtures.push('bench/fixtures/whittle-9b-synthetic.json');
   if(compact)fixtures.push('bench/fixtures/compact-cpu.json');
   return Object.fromEntries(await Promise.all(sources.concat(fixtures).map(async path=>{
     const res=await fetch(path,{cache:'no-store'});
@@ -127,7 +127,7 @@ export function installBenchmark({getWorker,lock}) {
       // The native CPU bundle belongs to one checkpoint, the iPhone archive to the one it measured.
       const compactBundle=await loadJSON('bench/fixtures/compact-cpu.json');
       const compact=sha256===compactBundle.modelSha256?compactBundle:null,archived=sha256===archive.checkpoint.sha256;
-      const synthetic=selected.some(j=>j.kind==='synthetic')?await loadJSON('bench/fixtures/dovetail-synthetic.json'):null;
+      const synthetic=selected.some(j=>j.kind==='synthetic')?await loadJSON('bench/fixtures/whittle-9b-synthetic.json'):null;
       const nativeSynthetic=synthetic?.checkpointSha256===sha256?synthetic:null;
       if(nativeSynthetic && JSON.stringify(nativeRandomIds(4096))!==JSON.stringify(nativeSynthetic.inputs))
         throw Error('The synthetic prompt generator differs from the native sequence.');

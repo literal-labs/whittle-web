@@ -16,7 +16,7 @@ while(off<raw.length){
   const n=Number(length)*4,buf=raw.buffer.slice(raw.byteOffset+off,raw.byteOffset+off+n);
   entries.set(pos+'.blk.'+layer+'.'+key,new Float32Array(buf));off+=n;
 }
-const file=await openAsBlob(homedir()+'/models/dovetail-4-tok03500.2M.whittlebin');
+const file=await openAsBlob(homedir()+'/whittle-bench/models/whittle-9b.whittlebin');
 const {config,tensors}=await readHeader(file),floats=new Map(), emb=tensors.get('token_embd.weight');
 for(const [name,t] of tensors){
   if(t.dtype==='f32' && !name.startsWith('tokenizer.') && !name.startsWith('mtp.') && !name.endsWith('.wscale')){

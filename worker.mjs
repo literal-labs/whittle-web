@@ -524,7 +524,7 @@ onmessage = async ({data}) => {
       const loadMs = performance.now()-start;
       let check;
       if (data.verify) {
-        const references = {'dovetail-2':[513,279,1379,4047], 'dovetail-4':[513,279,4252,10926],
+        const references = {'prerelease-2':[513,279,1379,4047], 'prerelease-4':[513,279,4252,10926],
           'whittle-9b':[220,16,13,220], 'whittle-9b-10983aac':[513,279,1132,5981]};
         const expected = references[data.verify];
         if (!Array.isArray(expected)) throw Error('Unknown verification checkpoint.');

@@ -1,6 +1,6 @@
 {
   "recorded_utc": "2026-11-21T00:20:40+00:00",
-  "url": "http://localhost:8765/?verify=dovetail-4",
+  "url": "http://localhost:8765/?verify=prerelease-4",
   "environment": {
     "os": "macOS 26.7.2 (25G332)",
     "unified_memory_gib": 16,
@@ -18,7 +18,7 @@
     "chrome_gpu_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Version 26.7.2 (Build 25G332))"
   },
   "model": {
-    "filename": "dovetail-4-tok03500.2M.whittlebin",
+    "filename": "whittle-9b-prerelease-4.whittlebin",
     "bytes": 4219157708,
     "sha256": "f5c58975ec36d91fa561ee1636d41455ddd26970a9ac1f507afbc1fad0424d33"
   },

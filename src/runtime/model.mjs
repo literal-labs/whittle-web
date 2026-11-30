@@ -18,7 +18,7 @@ export async function readHeader(file) {
       Object.entries(dims).some(([k,v]) => c[k] !== v) || c.layer_types?.length !== c.n_layer ||
       c.layer_types.some(kind => !['full_attention','linear_attention'].includes(kind)) ||
       !Array.isArray(c.eos_ids) || !(c.rms_norm_eps > 0 && c.rope_theta > 0))
-    throw Error('This demo supports Dovetail Qwen3.5 9B ternary-grouped checkpoints.');
+    throw Error('This app supports Whittle 9B checkpoints only (Qwen3.5 9B architecture, ternary-grouped weights).');
   const tensors = new Map();
   for (const t of header.tensors) {
     const bytesPerElement = {f32:4, bf16:2, u8:1}[t.dtype];
