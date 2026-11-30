@@ -1,7 +1,7 @@
 // Replay actual native projection outputs. Differences at their next input isolate
 // the surrounding arithmetic from differences in earlier matrix multiplications.
 import {openAsBlob,readFileSync} from 'node:fs';
-import {homedir} from 'node:os';
+import {defaultModel} from './paths.mjs';
 import {gunzipSync} from 'node:zlib';
 import {parseNativeMath} from '../kernels/native-math.mjs';
 import {Session} from '../src/runtime/forward.mjs';
@@ -16,7 +16,7 @@ while(off<raw.length){
   const n=Number(length)*4,buf=raw.buffer.slice(raw.byteOffset+off,raw.byteOffset+off+n);
   entries.set(pos+'.blk.'+layer+'.'+key,new Float32Array(buf));off+=n;
 }
-const file=await openAsBlob(homedir()+'/whittle-bench/models/whittle-9b.whittlebin');
+const file=await openAsBlob(defaultModel());
 const {config,tensors}=await readHeader(file),floats=new Map(), emb=tensors.get('token_embd.weight');
 for(const [name,t] of tensors){
   if(t.dtype==='f32' && !name.startsWith('tokenizer.') && !name.startsWith('mtp.') && !name.endsWith('.wscale')){

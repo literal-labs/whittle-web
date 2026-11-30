@@ -2,11 +2,13 @@
 // Runs in a disposable profile against a dedicated local origin, then stops that origin.
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
+import {createWriteStream,mkdirSync} from 'node:fs';
 import {mkdtemp,readFile,rm,writeFile,mkdir} from 'node:fs/promises';
-import {tmpdir,homedir} from 'node:os';
+import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
+import {defaultModel,findChrome} from './paths.mjs';
 import {setTimeout as delay} from 'node:timers/promises';
 import {checkTrainJourney,checkDocumentCases,checkDocumentPreviews} from '../tests/browser/check-private-chat.mjs';
 import {exampleQuestions,checkExample,checkStarterButtons} from '../tests/browser/check-example-matrix.mjs';
@@ -19,8 +21,8 @@ import {checkStreamingMarkdown} from '../tests/browser/check-markdown.mjs';
 import {checkWikipediaChat,checkFileAndWikipedia,checkCalendarChat} from '../tests/browser/check-wikipedia-chat.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const {values:opt}=parseArgs({options:{
-  chrome:{type:'string',default:process.env.CHROME_BIN??(process.platform==='darwin'?'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':'google-chrome')},
-  model:{type:'string',default:join(homedir(),'whittle-bench/models/whittle-9b.whittlebin')},
+  chrome:{type:'string'},
+  model:{type:'string',default:defaultModel()},
   checks:{type:'string',default:'train,documents,previews,wikipedia,design'},out:{type:'string'},
   'saved-model':{type:'boolean',default:false},'matrix-cases':{type:'string'},
   // The date the system prompt gives: a Thursday, fixed so that runs on different days agree.
@@ -35,8 +37,13 @@ const server=spawn('python3',['tools/serve.py','--port','0','--model',resolve(op
 const serverExit=new Promise(ok=>server.once('exit',ok));
 const port=await new Promise((ok,no)=>{server.stdout.on('data',s=>{const m=/localhost:(\d+)/.exec(s);if(m)ok(m[1]);});server.once('exit',()=>no(Error('Local test origin exited before opening a port')));});
 const url='http://localhost:'+port+'/';
-const chrome=spawn(opt.chrome,['--headless=new','--enable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
-const chromeExit=new Promise(ok=>chrome.once('exit',ok));
+// Chrome's own output goes to a log beside the report, so a crash leaves evidence.
+mkdirSync(opt.out??profile,{recursive:true});
+const chromeLog=createWriteStream(join(opt.out??profile,'chrome.log'),{flags:'a'});
+const chrome=spawn(findChrome(opt.chrome),['--headless=new','--enable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','pipe','pipe']});
+chrome.stdout.pipe(chromeLog,{end:false});chrome.stderr.pipe(chromeLog,{end:false});
+let chromeEnded=null;
+const chromeExit=new Promise(ok=>chrome.once('exit',(code,signal)=>{chromeEnded=signal?'signal '+signal:'code '+code;ok();}));
 async function until(fn,description){
   const end=Date.now()+180000;
   while(Date.now()<end){const value=await fn();if(value)return value;await delay(100);}
@@ -51,9 +58,21 @@ async function checkPage(){
   await new Promise((ok,no)=>{socket.onopen=ok;socket.onerror=no;});
   let seq=0;
   const pending=new Map();
+  // A call that gets no reply fails rather than waiting for ever: longer than the
+  // slowest single check (a matrix case allows four minutes).
+  const RPC_TIMEOUT=6*60*1000;
   function rpc(method,params={},sessionId){return new Promise((ok,no)=>{
-    const id=++seq;pending.set(id,{ok,no});socket.send(JSON.stringify({id,method,params,sessionId}));
+    const id=++seq;
+    const timer=setTimeout(()=>{pending.delete(id);no(Error('No reply from Chrome to '+method+' in '+RPC_TIMEOUT/60000+' minutes'));},RPC_TIMEOUT);
+    pending.set(id,{ok:v=>{clearTimeout(timer);ok(v);},no:e=>{clearTimeout(timer);no(e);}});
+    socket.send(JSON.stringify({id,method,params,sessionId}));
   });}
+  // If Chrome or its connection goes away, every waiting call fails with the reason.
+  socket.onclose=async()=>{
+    await Promise.race([chromeExit,delay(2000)]);
+    const why=Error('Chrome connection closed'+(chromeEnded?' (Chrome exited with '+chromeEnded+')':'')+'; see chrome.log');
+    for(const p of pending.values())p.no(why);pending.clear();
+  };
   socket.onmessage=({data})=>{
     const m=JSON.parse(data),p=pending.get(m.id);
     if(p){pending.delete(m.id);if(m.error)p.no(Error(m.error.message));else p.ok(m.result);return;}

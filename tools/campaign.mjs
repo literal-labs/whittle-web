@@ -42,7 +42,7 @@ if(await exists(manifest)){
     sources[rel]=createHash('sha256').update(bytes).digest('hex');
   }
   for(const rel of await snapshotFiles(root))await copy(rel);
-  for(const rel of ['tools/app-files.mjs','tools/campaign.mjs','tools/benchmark.mjs','tests/browser/chat-check.mjs','tests/browser/interactive-chat-check.mjs','tools/check-chat-tools.mjs','tools/serve.py','tools/compare.mjs','tools/compare-chat.mjs','tools/interleave.mjs','tools/verify-compact.mjs',
+  for(const rel of ['tools/app-files.mjs','tools/paths.mjs','tools/campaign.mjs','tools/benchmark.mjs','tests/browser/chat-check.mjs','tests/browser/interactive-chat-check.mjs','tools/check-chat-tools.mjs','tools/serve.py','tools/compare.mjs','tools/compare-chat.mjs','tools/interleave.mjs','tools/verify-compact.mjs',
     'tools/native-synthetic.c','tools/native-synthetic.py','tools/host-observer.m','assets/marked-LICENSE.txt','assets/pdfjs-LICENSE.txt','assets/fflate-LICENSE.txt','LICENSE','NOTICE'])await copy(rel);
   await save(manifest,JSON.stringify({config,created:new Date().toISOString(),sources},null,2)+'\n');
 }

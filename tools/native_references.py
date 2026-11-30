@@ -7,9 +7,11 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from whittle_paths import default_model
+
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--engine', type=Path, default=Path.home()/'dev/whittle-engine')
-parser.add_argument('--model', type=Path, default=Path.home()/'whittle-bench/models/whittle-9b.whittlebin')
+parser.add_argument('--engine', type=Path, required=True, help='Path to a whittle-engine checkout')
+parser.add_argument('--model', type=Path, default=default_model(), help='Default: $WHITTLE_MODELS/whittle-9b.whittlebin')
 parser.add_argument('--inputs-only', action='store_true')
 parser.add_argument('--job', action='append', help='Capture only the named workload, repeatable')
 parser.add_argument('--cli', type=Path, help='A tg_cli built from the specified engine revision')

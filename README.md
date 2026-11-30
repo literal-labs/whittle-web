@@ -32,11 +32,14 @@ You need Git, Python 3 and Chrome, and about 5 GB of free disk space: one copy o
    cd whittle-web
    ```
 
-2. Download `whittle-9b.whittlebin` and its `SHA256SUMS` file from [Hugging Face](https://huggingface.co/literal-labs/whittle-9b) into `~/whittle-bench/models/`, then check the download. It should print `whittle-9b.whittlebin: OK`.
+2. Download the model and its checksums from [Hugging Face](https://huggingface.co/literal-labs/whittle-9b) into `~/models/whittle`, then check the download. The last command should print `whittle-9b.whittlebin: OK`.
 
    ```sh
-   (cd ~/whittle-bench/models && shasum -a 256 -c --ignore-missing SHA256SUMS)
+   hf download literal-labs/whittle-9b whittle-9b.whittlebin SHA256SUMS --local-dir ~/models/whittle
+   (cd ~/models/whittle && shasum -a 256 -c --ignore-missing SHA256SUMS)
    ```
+
+   The `hf` command comes with `pip install -U huggingface_hub`. You can also download both files in your browser and move them into `~/models/whittle`.
 
 3. Start the local server and leave it running:
 
