@@ -15,7 +15,9 @@
 
 Whittle Web runs Whittle 9B, Literal Labs' 9-billion-parameter vision-language model with weights of -1, 0 and +1, inside a Chrome tab. The model is a single 2.47 GB file. The app downloads it once, keeps it in the browser's own storage and runs it on your GPU through WebGPU, so your messages, your files and the model's reasoning stay on your device. Once it has loaded you can disconnect from the network and carry on chatting.
 
-The app is a static site: plain ES modules, WGSL kernels, a few workers and no build step. You can try it on our website, run it from this repository with a small Python server, or host it in a page of your own. In the browser Whittle reads text; to give it images, use one of the [other runtimes](#other-ways-to-run-whittle-9b).
+The app is a static site: plain ES modules, WGSL kernels, a few workers and no build step. You can try it on our website, run it from this repository with a small Python server, or host it in a page of your own. In the browser Whittle 9B reads text; to give it images, use one of the [other runtimes](#other-ways-to-run-whittle-9b).
+
+<p align="center"><img src="docs/images/landing.png" width="800" alt="Whittle Web's landing page: the Whittle wordmark beside a knife carving a W-shaped shaving from a block of weights, with Download model and Choose local file buttons"></p>
 
 ## Try it
 
@@ -59,6 +61,9 @@ To check it works, open More examples and choose Try the calculator. The answer 
 - Download an offline edition of Wikipedia and ask questions that cite its articles.
 - Keep working with the network off, once the app and the model are saved.
 - Look inside a reply to see the tokens it evaluated and, where the runtime drafts ahead, which draft tokens the model accepted.
+
+
+<p align="center"><img src="docs/images/ask-about-files.png" width="720" alt="The chat with a file attached and two suggested questions: How much is due on this invoice? and When is payment due?"></p>
 
 ## Guides
 
