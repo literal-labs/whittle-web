@@ -5,11 +5,15 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from whittle_paths import default_model
+
 ROOT = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--port', type=int, default=8765)
 parser.add_argument('--directory', type=Path, default=ROOT)
-parser.add_argument('--model', type=Path, default=Path.home() / 'whittle-bench/models/whittle-9b.whittlebin')
+parser.add_argument('--model', type=Path, default=default_model(),
+                    help='the model to serve (default: $WHITTLE_MODELS/whittle-9b.whittlebin, '
+                         'where WHITTLE_MODELS defaults to ~/models/whittle)')
 options = parser.parse_args()
 
 class DemoHandler(SimpleHTTPRequestHandler):

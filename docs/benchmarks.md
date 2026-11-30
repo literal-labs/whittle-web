@@ -21,10 +21,10 @@ Chrome provides the first time the answer text is actually painted inside the vi
 With Node 22 or later, this command serves the app, starts Chrome with a fresh profile, checks the model file and saves a report:
 
 ```sh
-node tools/benchmark.mjs --engine auto --suite all --mode warm --out /tmp/whittle-bench.json
+node tools/benchmark.mjs --engine auto --suite all --mode warm --out results/benchmark.json
 ```
 
-It uses the release model in `~/whittle-bench/models/` unless you pass `--model`.
+It uses the release model in `~/models/whittle` (or your `WHITTLE_MODELS` folder) unless you pass `--model`. Reports go wherever `--out` says; `results/` is ignored by Git. It finds Chrome the same way as the other tools: `--chrome`, then `CHROME_BIN`, then the usual macOS app, then `google-chrome` or `chromium` on your `PATH`.
 
 | Option | Use it to |
 | --- | --- |
@@ -40,9 +40,9 @@ It uses the release model in `~/whittle-bench/models/` unless you pass `--model`
 To compare two runtimes on the same model, save a report from each and compare them:
 
 ```sh
-node tools/benchmark.mjs --engine reference --suite counting --out /tmp/reference.json
-node tools/benchmark.mjs --engine auto --suite counting --out /tmp/candidate.json
-node tools/compare.mjs /tmp/reference.json /tmp/candidate.json
+node tools/benchmark.mjs --engine reference --suite counting --out results/reference.json
+node tools/benchmark.mjs --engine auto --suite counting --out results/candidate.json
+node tools/compare.mjs results/reference.json results/candidate.json
 ```
 
 The reports keep first visible frame, engine first token, completion and engine throughput apart. Generation rates count tokens the way the native engine does, including the first selected token and the end-of-sequence token. If a window was hidden during a run, its first-frame figure is marked unavailable.
@@ -52,8 +52,8 @@ The reports keep first visible frame, engine first token, completion and engine 
 `tools/campaign.mjs` freezes a copy of the app and the runner, measures the candidate in one fresh profile, then measures each reference workload in its own fresh profile. It writes a Markdown comparison, JSON, CSV and the frozen sources. Running the same command again resumes at the first unfinished report.
 
 ```sh
-node tools/campaign.mjs --model ~/whittle-bench/models/whittle-9b.whittlebin --candidate auto \
-  --headless --diagnostics --native-engine path/to/whittle-engine --out bench/results/my-run
+node tools/campaign.mjs --model ~/models/whittle/whittle-9b.whittlebin --candidate auto \
+  --headless --diagnostics --native-engine path/to/whittle-engine --out results/my-campaign
 ```
 
 - `--diagnostics` also times ordinary chat and the first painted text for both runtimes, and samples the GPU stages.

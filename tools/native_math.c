@@ -1,7 +1,8 @@
 // Generate native floating-point reference data on Apple Silicon.
-// cc -O2 tools/native_math.c -o /tmp/whittle-native-math
-// /tmp/whittle-native-math /tmp/whittle-math.bin
-// gzip -9nc /tmp/whittle-math.bin > kernels/native-math.bin.gz
+// mkdir -p results
+// cc -O2 tools/native_math.c -o results/native-math
+// results/native-math results/native-math.bin
+// gzip -9nc results/native-math.bin > kernels/native-math.bin.gz
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>

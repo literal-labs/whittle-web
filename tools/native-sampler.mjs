@@ -1,14 +1,15 @@
 // Record whittle-engine's sampler on the cases in sampler-cases.mjs, as
 // bench/fixtures/sampler.json, for check-sampler.mjs:
-//   node tools/native-sampler.mjs --engine ~/dev/whittle-engine
+//   node tools/native-sampler.mjs --engine path/to/whittle-engine
 import {execFileSync,spawnSync} from 'node:child_process';
 import {mkdtemp,rm,writeFile} from 'node:fs/promises';
-import {homedir,tmpdir} from 'node:os';
+import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {parseArgs} from 'node:util';
 import {samplerCases} from './sampler-cases.mjs';
 
-const {values:opt}=parseArgs({options:{engine:{type:'string',default:join(homedir(),'dev/whittle-engine')}}});
+const {values:opt}=parseArgs({options:{engine:{type:'string'}}});
+if(!opt.engine){console.error('Pass --engine with the path to a whittle-engine checkout.');process.exit(2);}
 const engine=resolve(opt.engine),root=new URL('../',import.meta.url).pathname;
 const revision=execFileSync('git',['-C',engine,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const tmp=await mkdtemp(join(tmpdir(),'whittle-sampler-'));

@@ -13,7 +13,16 @@ make test
 make test-browser
 ```
 
-`make test` checks the offline manifest, the chat tools, file handling, sampling, drafting and the WebAssembly recurrence, and runs the ZIM reader's unit tests. `make test-browser` starts Chrome with a throwaway profile, lets the app save itself, stops the server, reopens the page offline and goes through the device and Wikipedia dialogs. It finds Chrome at its usual macOS path or as `google-chrome` on Linux; set `CHROME_BIN` to use another.
+`make test` checks the offline manifest, the chat tools, file handling, sampling, drafting and the WebAssembly recurrence, and runs the ZIM reader's unit tests. `make test-browser` starts Chrome with a throwaway profile, lets the app save itself, stops the server, reopens the page offline and goes through the device and Wikipedia dialogs. It finds Chrome as described in [Where the tools look](#where-the-tools-look).
+
+## Where the tools look
+
+| What | Where | To change it |
+| --- | --- | --- |
+| The model | `~/models/whittle/whittle-9b.whittlebin` | Set `WHITTLE_MODELS` to another folder, or pass `--model` |
+| Chrome | `CHROME_BIN`, then `/Applications/Google Chrome.app` on a Mac, then `google-chrome`, `chromium` or `chromium-browser` on your `PATH` | Pass `--chrome` |
+| A whittle-engine checkout, for the tools that compare against it | No default | Pass `--engine` (or `--native-engine` to `tools/campaign.mjs`) |
+| Reports and screenshots you ask for | The folder or file you pass to `--out` | The examples use `results/`, which Git ignores |
 
 ## Make a change
 
@@ -28,8 +37,8 @@ Put new user-journey tests in `tests/browser/`. Update [NOTICE](NOTICE) when you
 
 Changes to how the app behaves, or to the release test itself, must pass the release test before they ship. It runs the real model, offline, in Chrome, so it needs:
 
-- an Apple silicon Mac with Chrome in `/Applications/Google Chrome.app`
-- the release model in `~/whittle-bench/models/`, set up as in [Run it locally](docs/run-locally.md#2-get-the-model)
+- an Apple silicon Mac with Chrome (the tools find it as described below)
+- the release model in `~/models/whittle` or your `WHITTLE_MODELS` folder, set up as in [Run it locally](docs/run-locally.md#2-get-the-model)
 - both Wikipedia editions in `knowledge/`, downloaded as in [Offline Wikipedia](docs/offline-wikipedia.md#add-an-edition)
 
 Then, from the repository root:
@@ -50,9 +59,9 @@ GitHub Actions runs `make test`, `make test-browser` and `make verify-gate` on L
 These run parts of the release test on their own. They need the same model and editions, and write reports and screenshots to the folder you give:
 
 ```sh
-node tools/check-offline-workspace.mjs --saved-model --out /tmp/whittle-offline-check
-node tools/check-offline-workspace.mjs --checks starters,matrix --out /tmp/whittle-example-check
-node tools/benchmark.mjs --download --interactive --headless --out /tmp/whittle-interactive.json
+node tools/check-offline-workspace.mjs --saved-model --out results/offline-check
+node tools/check-offline-workspace.mjs --checks starters,matrix --out results/example-check
+node tools/benchmark.mjs --download --interactive --headless --out results/interactive.json
 ```
 
 The first checks reopening a saved model offline, the second runs the starters and the example matrix, and the third checks the download, a native smoke test, the tools, thinking and the activity controls in one fresh profile. Focused runs like these never replace the saved release report.

@@ -19,15 +19,23 @@ Run the rest of the commands from this folder.
 
 ## 2. Get the model
 
-Download `whittle-9b.whittlebin` (2.47 GB) and `SHA256SUMS` from [Whittle 9B on Hugging Face](https://huggingface.co/literal-labs/whittle-9b). The local server looks for the model in `~/whittle-bench/models/`, so put both files there and check the model:
+The model is `whittle-9b.whittlebin` (2.47 GB) on [Whittle 9B on Hugging Face](https://huggingface.co/literal-labs/whittle-9b), with a `SHA256SUMS` file beside it. The tools look for models in the folder named by the `WHITTLE_MODELS` environment variable, which defaults to `~/models/whittle`, so download both files there and check the model:
 
 ```sh
-mkdir -p ~/whittle-bench/models
-mv ~/Downloads/whittle-9b.whittlebin ~/Downloads/SHA256SUMS ~/whittle-bench/models/
-(cd ~/whittle-bench/models && shasum -a 256 -c --ignore-missing SHA256SUMS)
+hf download literal-labs/whittle-9b whittle-9b.whittlebin SHA256SUMS --local-dir ~/models/whittle
+(cd ~/models/whittle && shasum -a 256 -c --ignore-missing SHA256SUMS)
 ```
 
-The last command should print `whittle-9b.whittlebin: OK`. If it doesn't, download the model again. The release file's SHA-256 is `e3bf5b44a31e83d4e51e7d5d8ba9ba1b0f0fb0be93b12f9921b90a371e7e8969`, and the app checks it again after every download.
+The `hf` command comes with `pip install -U huggingface_hub`. If you'd rather use your browser, download both files from the model page and move them into place:
+
+```sh
+mkdir -p ~/models/whittle
+mv ~/Downloads/whittle-9b.whittlebin ~/Downloads/SHA256SUMS ~/models/whittle/
+```
+
+To keep models somewhere else, set `WHITTLE_MODELS` (for example `export WHITTLE_MODELS=/Volumes/models/whittle`) or pass `--model` to the server.
+
+The checksum command should print `whittle-9b.whittlebin: OK`. If it doesn't, download the model again. The release file's SHA-256 is `e3bf5b44a31e83d4e51e7d5d8ba9ba1b0f0fb0be93b12f9921b90a371e7e8969`, and the app checks it again after every download.
 
 ## 3. Start the server
 
@@ -40,7 +48,7 @@ It prints `Whittle is available at http://localhost:8765/` and listens only on y
 | Option | Default | Use it to |
 | --- | --- | --- |
 | `--port` | `8765` | pick another port if 8765 is taken, such as `--port 8767` |
-| `--model` | `~/whittle-bench/models/whittle-9b.whittlebin` | serve the model from somewhere else |
+| `--model` | `$WHITTLE_MODELS/whittle-9b.whittlebin`, where `WHITTLE_MODELS` defaults to `~/models/whittle` | serve the model from somewhere else |
 | `--directory` | this repository | serve a different copy of the app |
 
 `make serve` runs the same command with the default port.
@@ -62,7 +70,7 @@ To see that nothing leaves your device, wait until App and model saved appears, 
 
 | What you see | What to do |
 | --- | --- |
-| Download model reports a missing file | Check the model is at `~/whittle-bench/models/whittle-9b.whittlebin`, or start the server with `--model` and the file's path. |
+| Download model reports a missing file | Check the model is at `~/models/whittle/whittle-9b.whittlebin` (or in your `WHITTLE_MODELS` folder), or start the server with `--model` and the file's path. |
 | The port is already in use | Start the server with another port, such as `--port 8767`, and open that address. |
 | "WebGPU is unavailable" | Open the app on `localhost` or over HTTPS, in a browser with WebGPU. See [browser support](browser-support.md). |
 | "WebGPU reports a software adapter" | Chrome is not using your GPU. Turn on graphics acceleration and relaunch. Replies will be very slow until you do. |
