@@ -1,12 +1,10 @@
 Whittle Web
 Copyright 2026 Literal Labs
 
-This product includes software developed at Literal Labs (https://www.literal-labs.ai),
-licensed under the Apache License, Version 2.0 (LICENSE).
+Licensed by Literal Labs under the Literal Labs Non-Production Licence (version 1.0)
 
-The Whittle 9B model weights are not part of this repository. They are distributed
-separately under the Literal Labs non-production licence:
-https://www.literal-labs.ai/about/non-production-licence.html
+The full licence is in LICENSE.md; it also covers the Whittle 9B model, which is distributed
+separately. The third-party code listed below remains under its own licence.
 
 ------------------------------------------------------------------------------------------
 Third-party code

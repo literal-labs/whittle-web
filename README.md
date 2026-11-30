@@ -10,7 +10,7 @@
   <a href="https://www.literal-labs.ai/demos/whittle/">Try the demo</a> ·
   <a href="https://huggingface.co/literal-labs/whittle-9b">Model on Hugging Face</a> ·
   <a href="https://www.literal-labs.ai/docs/whittle/">Whittle docs</a> ·
-  <a href="LICENSE">Apache-2.0</a>
+  <a href="LICENSE.md">Licence</a>
 </p>
 
 Whittle Web runs Whittle 9B, Literal Labs' 9-billion-parameter vision-language model with weights of -1, 0 and +1, inside a Chrome tab. The model is a single 2.47 GB file. The app downloads it once, keeps it in the browser's own storage and runs it on your GPU through WebGPU, so your messages, your files and the model's reasoning stay on your device. Once it has loaded you can disconnect from the network and carry on chatting.
@@ -89,7 +89,7 @@ Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) ex
 
 ## Licence
 
-The code in this repository is licensed under [Apache-2.0](LICENSE). Third-party code and its licences are listed in [NOTICE](NOTICE). The Whittle 9B weights are released under the [Literal Labs non-production licence](https://www.literal-labs.ai/about/non-production-licence.html).
+Whittle Web and the Whittle 9B model are licensed under the [Literal Labs Non-Production Licence (version 1.0)](LICENSE.md): you may use them for research, testing, non-commercial development and internal evaluation, but not in production or for commercial gain. For any other use, contact [service@literal-labs.ai](mailto:service@literal-labs.ai). Third-party code keeps its own licence; [NOTICE](NOTICE) lists it.
 
 <p>
   <a href="https://www.literal-labs.ai/"><img src="assets/literal-labs.svg" width="120" alt="Literal Labs"></a>
