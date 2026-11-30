@@ -23,6 +23,8 @@ const {values:opt}=parseArgs({options:{
   model:{type:'string',default:join(homedir(),'whittle-bench/models/whittle-9b.whittlebin')},
   checks:{type:'string',default:'train,documents,previews,wikipedia,design'},out:{type:'string'},
   'saved-model':{type:'boolean',default:false},'matrix-cases':{type:'string'},
+  // The date the system prompt gives: a Thursday, fixed so that runs on different days agree.
+  today:{type:'string',default:'2026-11-26'},
   // Reply i of the run samples with seed+i (chat.mjs), so a run can be replayed.
   seed:{type:'string',default:'1'}
 }});
@@ -65,7 +67,7 @@ async function checkPage(){
           report.offlineRequests++;
           const path=address.pathname.slice(1)||'index.html',method=m.params.request?.method;
           // The page itself may carry the run's ?seed= (the worker serves index.html for any search).
-          const search=path==='index.html'?/^\?(?:seed=\d+|v=release-\d+)$/:/^\?v=release-\d+$/;
+          const search=path==='index.html'?/^\?(?:seed=\d+(?:&today=\d{4}-\d\d-\d\d)?|v=release-\d+)$/:/^\?v=release-\d+$/;
           if(!Object.hasOwn(files,path)||method!=='GET'||address.search&&!search.test(address.search))report.unexpectedRequests.push({method,path});
         }
       }
@@ -111,7 +113,7 @@ async function checkPage(){
   server.kill();await serverExit;await assert.rejects(fetch(url));offline=true;
   await page('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
   await page('Page.navigate',{url:'about:blank'});await wait("location.href==='about:blank'");
-  await page('Page.navigate',{url:url+'?seed='+opt.seed+'#challenge'});await wait("document.getElementById('offline-status')?.textContent.includes('saved')");
+  await page('Page.navigate',{url:url+'?seed='+opt.seed+'&today='+opt.today+'#challenge'});await wait("document.getElementById('offline-status')?.textContent.includes('saved')");
   if(checks.size===1&&checks.has('shell')){
     assert(await ev('!navigator.onLine && !!navigator.serviceWorker.controller'));
     await click('device-check');assert(await ev("document.getElementById('device-dialog').open"));await click('device-close');

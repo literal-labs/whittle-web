@@ -55,6 +55,8 @@ const query=new URLSearchParams(location.search);
 // ?seed=N makes replies reproducible: reply i of this page samples with seed N+i. Without
 // it, the worker draws a fresh seed for every reply.
 const seedBase=/^\d+$/.test(query.get('seed')??'')?Number(query.get('seed')):null;
+// ?today=YYYY-MM-DD fixes the date the system prompt gives, so a test repeats on any day.
+const today=/^\d{4}-\d\d-\d\d$/.test(query.get('today')??'')?query.get('today'):undefined;
 let replyIndex=0;
 const replySeed=()=>seedBase===null?undefined:((seedBase+replyIndex++)>>>0)||1;
 let worker,phase='empty',history=[],response,count=0,request=0,transfer,thoughts=new Map(),toolEntries=new Map();
@@ -428,7 +430,7 @@ el('chat-form').onsubmit=async e=>{
   showChatOptions(false);
   const submittedAt=performance.now();
   // Capture the same edition IDs displayed in the composer before changing UI state.
-  const settings={config:getChatSettings(),thinking:el('thinking').checked,tools:el('local-tools').checked,seed:replySeed()};
+  const settings={config:getChatSettings(),thinking:el('thinking').checked,tools:el('local-tools').checked,seed:replySeed(),today};
   const fileReference=/\b(?:in|from|using|use|read|search|cite|quote|check|summari[sz]e|according to|based on)\s+(?:my|our|the attached|the uploaded)\s+(?:local\s+)?(?:notes?|files?|documents?|spreadsheets?|attachments?)\b/i.test(text);
   const inlineSource=/[\n\r:"“`]/.test(text);
   if(!history.length&&fileReference&&!inlineSource&&(!docs.size||!settings.tools)){

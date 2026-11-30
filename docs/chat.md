@@ -28,7 +28,7 @@ Chat settings lets you edit the system prompt (the app fills in `{date}` on your
 
 The release tests use Fast, because they check exact facts and citations. In those tests, sampling paraphrased times and amounts, and got a short reasoning question wrong in about one sampled reply in eleven. A reply that quotes your files, a tool or Wikipedia always takes the most likely token, whichever setting you choose.
 
-Each sampled reply uses its own random seed. Open the page with `?seed=N` to make sampled replies repeatable: reply *i* uses seed N + *i*. You can also change the thinking budget, the reply length limit and each phase's sampling values.
+Each sampled reply uses its own random seed. Open the page with `?seed=N` to make sampled replies repeatable: reply *i* uses seed N + *i*. `?today=YYYY-MM-DD` gives the model that date instead of today's, which the release test uses so that its runs agree on any day. You can also change the thinking budget, the reply length limit and each phase's sampling values.
 
 ## Attachments and citations
 
