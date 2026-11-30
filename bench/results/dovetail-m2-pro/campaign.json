@@ -1,9 +1,9 @@
 {
   "config": {
-    "model": "/Users/leonfedden/models/dovetail-4-tok03500.2M.whittlebin",
+    "model": "~/models/dovetail-4-tok03500.2M.whittlebin",
     "candidate": "auto",
     "headless": true,
-    "nativeEngine": "/Users/leonfedden/dev/llm-engine"
+    "nativeEngine": "~/dev/whittle-engine"
   },
   "created": "2026-11-21T01:51:50.654Z",
   "sources": {

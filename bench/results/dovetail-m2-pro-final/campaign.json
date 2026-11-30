@@ -1,6 +1,6 @@
 {
   "config": {
-    "model": "/Users/leonfedden/models/dovetail-4-tok03500.2M.whittlebin",
+    "model": "~/models/dovetail-4-tok03500.2M.whittlebin",
     "candidate": "resident-mtp-rms-kv-confidence",
     "headless": true
   },

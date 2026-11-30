@@ -1,86 +1,96 @@
-# Whittle WebGPU chat
+<p align="center">
+  <img src="assets/whittle-mark.png" width="112" height="112" alt="Whittle">
+</p>
 
-Whittle runs a Qwen3.5 9B ternary language model in a browser worker on WebGPU. Chat, generated reasoning and tool arguments stay on the device. The interface loads its fonts, artwork and code from the static site.
+<h1 align="center">Whittle Web</h1>
 
-To check this yourself, load the model, keep the tab open, disconnect and ask a new question. The calculator also works on its first use offline. **Try it offline** on the landing page and **Verify privacy** above chat open the same guide, including instructions for watching the browser's Network panel during a reply. [Open the privacy guide](http://localhost:8765/#privacy)
+<p align="center">Whittle 9B, a ternary vision-language model, running in your browser on WebGPU.</p>
 
-## First run on a new Mac
+<p align="center">
+  <a href="https://www.literal-labs.ai/demos/whittle/">Try the demo</a> ·
+  <a href="https://huggingface.co/literal-labs/whittle-9b">Model on Hugging Face</a> ·
+  <a href="https://www.literal-labs.ai/docs/whittle/">Whittle docs</a> ·
+  <a href="LICENSE">Apache-2.0</a>
+</p>
 
-This walkthrough follows the tested setup on an Apple Silicon Mac. For a real chat you need a copy of **`whittle-9b.whittlebin`** from the Whittle team. That file contains the model weights (2.47 GB). You can develop the interface and run the portable tests before obtaining it. Git supplies the app, including its browser libraries and fonts. Python serves the files on your Mac and Chrome runs inference on your GPU.
+Whittle Web runs Whittle 9B, Literal Labs' 9-billion-parameter vision-language model with weights of -1, 0 and +1, inside a Chrome tab. The model is a single 2.47 GB file. The app downloads it once, keeps it in the browser's own storage and runs it on your GPU through WebGPU, so your messages, your files and the model's reasoning stay on your device. Once it has loaded you can disconnect from the network and carry on chatting.
 
-### 1. Get the app
+The app is a static site: plain ES modules, WGSL kernels, a few workers and no build step. You can try it on our website, run it from this repository with a small Python server, or host it in a page of your own. In the browser Whittle reads text; to give it images, use one of the [other runtimes](#other-ways-to-run-whittle-9b).
 
-Install Google Chrome in **Applications**. Open **Terminal** and run `git --version` and `python3 --version`. If macOS offers to install its Command Line Tools, accept and let the installation finish. If Python is missing, install Python 3 for macOS. [Chrome installer](https://www.google.com/chrome/) · [Python installer](https://www.python.org/downloads/macos/)
+## Try it
 
-```sh
-git clone https://github.com/literal-labs/whittle-web.git
-cd whittle-web
-```
+Open the [Whittle 9B demo](https://www.literal-labs.ai/demos/whittle/) in a desktop browser with WebGPU. It checks your device before it downloads anything. See [browser support](docs/browser-support.md) for what the app needs.
 
-Run the remaining commands from this folder. If Git reports “Repository not found”, open the repository in a browser signed in to your Literal Labs GitHub account to confirm access. Use that same account for Git. [Repository](https://github.com/literal-labs/whittle-web)
+## Run it locally
 
-### 2. Put the model where Whittle can find it
+You need Git, Python 3 and Chrome, and about 5 GB of free disk space: one copy of the model on disk and one in the browser.
 
-Save the team's `whittle-9b.whittlebin` in **Downloads**, then run the following. The last command checks every byte against the expected release and should print `whittle-9b.whittlebin: OK`.
+1. Clone the app:
 
-```sh
-mkdir -p ~/whittle-bench/models
-cp -n ~/Downloads/whittle-9b.whittlebin ~/whittle-bench/models/
-(cd ~/whittle-bench/models && echo 'e3bf5b44a31e83d4e51e7d5d8ba9ba1b0f0fb0be93b12f9921b90a371e7e8969  whittle-9b.whittlebin' | shasum -a 256 -c -)
-```
+   ```sh
+   git clone https://github.com/literal-labs/whittle-web.git
+   cd whittle-web
+   ```
 
-If the checksum fails, ask for a fresh copy and replace the file in `~/whittle-bench/models/`. Allow several GB of free disk space for the model and Chrome's saved copy. If you are waiting for the model, you can still do step 3 and open **Check my device**.
+2. Download `whittle-9b.whittlebin` and its `SHA256SUMS` file from [Hugging Face](https://huggingface.co/literal-labs/whittle-9b) into `~/whittle-bench/models/`, then check the download. It should print `whittle-9b.whittlebin: OK`.
 
-### 3. Start chat and check your first answer
+   ```sh
+   (cd ~/whittle-bench/models && shasum -a 256 -c --ignore-missing SHA256SUMS)
+   ```
 
-```sh
-python3 tools/serve.py --port 8765
-```
+3. Start the local server and leave it running:
 
-Leave that Terminal window open. Go to [Whittle on localhost](http://localhost:8765/) in Chrome.
+   ```sh
+   python3 tools/serve.py --port 8765
+   ```
 
-1. Choose **Check my device**. Look for a WebGPU adapter. If Chrome cannot find one, enable graphics acceleration in Chrome's system settings and relaunch it.
-2. Choose **Download model**. This copies the release file from your local Python server into browser storage and verifies its checksum. Wait for the chat box. Future visits offer **Open saved model**.
-3. Open **More examples → Try the calculator**. The answer to 48,213 × 7,919 is **381,798,747**. Open the calculator entry in the reply to see the arithmetic that actually ran.
-4. Open **Model details** below chat to see the selected runtime and GPU check. To try a private document, drop a text file into chat, choose a suggested question and click a citation to open its source.
+4. Open <http://localhost:8765/> in Chrome. Choose Check my device, then Download model. The app copies the model from your local server into browser storage and checks its SHA-256. On later visits, Open saved model skips the copy.
 
-Press **Control-C** in Terminal to stop the server. If port 8765 is already in use, run the command with `--port 8767` and open `http://localhost:8767/`. If **Download model** reports a missing file, check step 2 or use **Choose local file** and select your checkpoint directly.
+To check it works, open More examples and choose Try the calculator. The answer to 48,213 × 7,919 is 381,798,747. The [local setup guide](docs/run-locally.md) covers server options and what to do when something goes wrong.
 
-If you only need chat, you're ready. The next two sections reproduce the optional Wikipedia and release-test setup.
+## What it does
 
-### 4. Add offline Wikipedia
+- Chat with thinking on or off, and stop a reply part-way.
+- Let the model call local tools: a calculator, a clock, a word counter and a search over your files.
+- Attach PDFs, Word and OpenDocument files or plain text, ask about them and open each citation at the passage it came from.
+- Download an offline edition of Wikipedia and ask questions that cite its articles.
+- Keep working with the network off, once the app and the model are saved.
+- Look inside a reply to see the tokens it evaluated and, where the runtime drafts ahead, which draft tokens the model accepted.
 
-A fresh clone leaves the Wikipedia archives on the publisher's server. Open another Terminal in the repository folder and run these commands to download the two editions used in the tests (350 MB combined). The final two lines should each report `OK`.
+## Guides
 
-```sh
-curl -fL --retry 2 -o knowledge/wikipedia_en_physics_mini_2026-10.zim https://download.kiwix.org/zim/wikipedia/wikipedia_en_physics_mini_2026-10.zim
-curl -fL --retry 2 -o knowledge/wikipedia_en_top_mini_2026-09.zim https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_mini_2026-09.zim
-echo 'b7c409786d17cbaee9fb8d8baa9d7f9210747240d482cd98ba4b518796ff710c  knowledge/wikipedia_en_physics_mini_2026-10.zim' | shasum -a 256 -c -
-echo '9e75b5f03b4ff61864772d811bd9715c9cdc27a429229abb779aaa3cc3aa8e05  knowledge/wikipedia_en_top_mini_2026-09.zim' | shasum -a 256 -c -
-```
-
-In chat, open **Options → Add Wikipedia**, choose **Download & use** on Physics, then choose its sample question. The app copies the edition from localhost into this browser. Click a source beneath the answer to read the article offline. If Kiwix has rotated an edition out of its catalog, ask the team for the exact filename above and verify the checksum. Git ignores these downloads and the model weights.
-
-### 5. Reproduce the release check
-
-For this step install Node.js 22 or newer. Run `node --version` and `make --version` in Terminal. On macOS, `make` comes with the Command Line Tools from step 1. Keep Chrome in `/Applications/Google Chrome.app`, the model in the step 2 folder and both Wikipedia files in `knowledge/`. [Node.js installer](https://nodejs.org/en/download)
-
-```sh
-make check
-make verify-gate
-```
-
-`make check` starts its own server and disposable Chrome profile, takes them offline for inference, and exercises all **192 example configurations** with the real model. Leave it running until it prints `Release gate passed all 192 configurations`. A successful run writes the answers, tool calls and citation checks to the release report. `make verify-gate` is the quick check that the saved report matches the current app and test code. [Release report](bench/results/private-workspace/example-matrix.json)
-
-## Working on Whittle
-
-| I want to… | Where to start |
+| Guide | What it covers |
 | --- | --- |
-| Run the developer checks or prepare a change | [Contributing](CONTRIBUTING.md) |
-| Follow a message from the composer to the GPU and back | [Architecture and source map](docs/architecture.md) |
-| Use attachments, citations, Wikipedia or offline storage | [Chat guide](docs/chat.md) |
-| Understand checkpoint loading, engine selection and GPU parity | [Inference](docs/inference.md) |
-| Reproduce a speed measurement or compare it with the iPhone run | [Benchmarks](docs/benchmarks.md) |
-| Read the experiments and their results | [Engineering log](PERFORMANCE_LOG.md) |
+| [Run it locally](docs/run-locally.md) | The local server, where the model goes, checks and troubleshooting |
+| [Browser support](docs/browser-support.md) | What the app needs from the browser and GPU, and which runtime it picks |
+| [Using Whittle](docs/chat.md) | Chat controls, tools, sampling settings, attachments, citations and privacy |
+| [Offline Wikipedia](docs/offline-wikipedia.md) | Downloading an edition, searching it and how the reader works |
+| [Embed in your page](docs/embed.md) | Running the app inside another page and the settings that page can pass |
+| [Hosting](docs/hosting.md) | Serving the app and the model from your own site, headers and caching |
+| [Architecture](docs/architecture.md) | Following a message from the composer to the GPU and back, and a source map |
+| [How inference runs](docs/inference.md) | Loading the model, the GPU engines, sampling and the GPU check |
+| [Benchmarks](docs/benchmarks.md) | Reproducing the speed measurements |
 
-The project license and third-party notices are included in the repository. [License](LICENSE) · [Notices](NOTICE)
+## Other ways to run Whittle 9B
+
+- [whittle-engine](https://github.com/literal-labs/whittle-engine) runs the model at full speed on Apple silicon Macs and iPhones, with an OpenAI-compatible server. It also reads images.
+- [whittle-llama.cpp](https://github.com/literal-labs/whittle-llama.cpp) is a llama.cpp fork that runs the GGUF version of the model with `llama-cli`, `llama-server` and `llama-bench`.
+- The [Whittle docs](https://www.literal-labs.ai/docs/whittle/) have a quick start for each runtime.
+
+## Further reading
+
+- [Whittle 9B launch post](https://www.literal-labs.ai/benchmarks/whittle-9b-ternary-llm.html)
+- [Whittle 9B whitepaper](https://www.literal-labs.ai/benchmarks/whittle-9b-whitepaper.html)
+- [Model card on Hugging Face](https://huggingface.co/literal-labs/whittle-9b)
+
+## Contributing
+
+Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the checks to run, which need no model, and the release test, which does.
+
+## Licence
+
+The code in this repository is licensed under [Apache-2.0](LICENSE). Third-party code and its licences are listed in [NOTICE](NOTICE). The Whittle 9B weights are released under the [Literal Labs non-production licence](https://www.literal-labs.ai/about/non-production-licence.html).
+
+<p>
+  <a href="https://www.literal-labs.ai/"><img src="assets/literal-labs.svg" width="120" alt="Literal Labs"></a>
+</p>
