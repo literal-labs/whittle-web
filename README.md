@@ -99,7 +99,7 @@ Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) ex
 
 ## Licence
 
-Whittle Web and the Whittle 9B model are licensed under the [Literal Labs Non-Production Licence (version 1.0)](LICENSE.md): you may use them for research, testing, non-commercial development and internal evaluation, but not in production or for commercial gain. For any other use, contact [service@literal-labs.ai](mailto:service@literal-labs.ai). Third-party code keeps its own licence; [NOTICE](NOTICE) lists it.
+Whittle Web and the Whittle 9B model are licensed under the [Literal Labs Non-Production Licence (version 1.0)](LICENSE.md): you may use them for research, testing, non-commercial development and internal evaluation, but not in production or for commercial gain. For any other use, contact [service@literal-labs.ai](mailto:service@literal-labs.ai). The latest version of the licence is always at [literal-labs.ai/about/non-production-licence.html](https://www.literal-labs.ai/about/non-production-licence.html). Third-party code keeps its own licence; [NOTICE](NOTICE) lists it.
 
 <p>
   <a href="https://www.literal-labs.ai/"><img src="assets/literal-labs.svg" width="120" alt="Literal Labs"></a>
