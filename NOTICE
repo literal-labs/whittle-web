@@ -43,15 +43,6 @@ ProseMirror and prosemirror-tables (MIT)
   assets/prosemirror-LICENSE.txt. The build inputs are in tools/document-editor/.
   https://github.com/ProseMirror
 
-openZIM javascript-libzim (GPL-3.0), optional
-  assets/libzim-wasm.js and assets/libzim-wasm.wasm are a separate, standalone worker. The
-  app never loads it unless a user opens the page with ?zimReader=libzim (or sets
-  localStorage whittle-zim-reader=libzim), and it is not needed for any feature.
-  The unmodified upstream source archive, build scripts and dependency references are in
-  knowledge/reader/openzim-source.tar.gz.
-  https://github.com/openzim/javascript-libzim/tree/dee1790c2dd25e716fe3d136d158a472fa65ab16
-  Licence: assets/openzim-LICENSE.txt
-
 ------------------------------------------------------------------------------------------
 Offline Wikipedia
 

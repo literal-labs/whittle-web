@@ -30,7 +30,6 @@ Your page takes the app's markup, styles and entry script, and passes settings i
     "physics": "https://example.com/wikipedia/wikipedia_en_physics_mini_2026-10.zim",
     "top": "https://example.com/wikipedia/wikipedia_en_top_mini_2026-09.zim"
   },
-  "libzim": false,
   "links": {}
 }
 </script>
@@ -50,7 +49,6 @@ Every key is optional. With none, the app behaves as it does on its own page. Th
 | `packUrls` | `{ physics, top }` | none | A URL for each Wikipedia edition, used instead of `knowledgeUrl`. |
 | `hosted` | boolean | `false` | Set `true` when your page provides the offline cache. The app then registers no service worker of its own. |
 | `wikipedia` | boolean | `true` | Set `false` to hide offline Wikipedia everywhere in the app. |
-| `libzim` | boolean | `true` | Set `false` if you don't serve the optional libzim reader, so its switch does nothing. |
 | `links` | `{ release, ios, macos }` | none | Where the footer's links go. A link with no URL is hidden, and so is a group with none. |
 | `unavailable` | string | none | Set it when your page has decided this device can't run the model and has said so itself. The app keeps its download and file controls switched off. |
 
