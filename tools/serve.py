@@ -12,7 +12,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--port', type=int, default=8765)
 parser.add_argument('--directory', type=Path, default=ROOT)
 parser.add_argument('--model', type=Path, default=default_model(),
-                    help='the model to serve (default: $WHITTLE_MODELS/whittle-9b.whittlebin, '
+                    help='the model to serve (default: $WHITTLE_MODELS/whittle-9b-WTG2_0.whittlebin, '
                          'where WHITTLE_MODELS defaults to ~/models/whittle)')
 options = parser.parse_args()
 

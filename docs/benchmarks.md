@@ -52,7 +52,7 @@ The reports keep first visible frame, engine first token, completion and engine 
 `tools/campaign.mjs` freezes a copy of the app and the runner, measures the candidate in one fresh profile, then measures each reference workload in its own fresh profile. It writes a Markdown comparison, JSON, CSV and the frozen sources. Running the same command again resumes at the first unfinished report.
 
 ```sh
-node tools/campaign.mjs --model ~/models/whittle/whittle-9b.whittlebin --candidate auto \
+node tools/campaign.mjs --model ~/models/whittle/whittle-9b-WTG2_0.whittlebin --candidate auto \
   --headless --diagnostics --native-engine path/to/whittle-engine --out results/my-campaign
 ```
 

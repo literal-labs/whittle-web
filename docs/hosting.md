@@ -10,7 +10,7 @@ Then add the downloads beside them:
 
 | Path | File | Size |
 | --- | --- | --- |
-| `checkpoints/whittle-9b.whittlebin` | The model, from [Hugging Face](https://huggingface.co/literal-labs/whittle-9b) | 2.47 GB |
+| `checkpoints/whittle-9b.whittlebin` | The model: `whittle-9b-WTG2_0.whittlebin` from [Hugging Face](https://huggingface.co/literal-labs/whittle-9b), saved under this name. To download it, accept the licence on the model page while signed in to Hugging Face. | 2.47 GB |
 | `knowledge/wikipedia_en_physics_mini_2026-10.zim` | Optional: Wikipedia physics edition from [Kiwix](https://download.kiwix.org/zim/wikipedia/) | 53 MB |
 | `knowledge/wikipedia_en_top_mini_2026-09.zim` | Optional: Wikipedia top articles edition from Kiwix | 297 MB |
 
