@@ -1,5 +1,5 @@
 // Reader and worker tests against the pinned Wikipedia packs in knowledge/. Each pack's tests are
-// skipped, with a message, when the file is absent; the README shows how to download them.
+// skipped, with a message, when the file is absent; docs/offline-wikipedia.md shows how to download them.
 // Expected hashes were taken from libzim, used only as a test oracle.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -42,7 +42,7 @@ async function workerClient(){
 
 for(const pack of packs){
   const file=fileURLToPath(new URL('../../knowledge/'+pack.name,import.meta.url)),want=expected[pack.id];
-  const skip=!existsSync(file)&&'knowledge/'+pack.name+' is not downloaded (see README "Add offline Wikipedia")';
+  const skip=!existsSync(file)&&'knowledge/'+pack.name+' is not downloaded (see docs/offline-wikipedia.md)';
   test(pack.title+' pack: header, main page, articles and redirects',{skip},async()=>{
     const z=await ZimArchive.open(blobSource(await openAsBlob(file)));
     assert.equal(z.size,pack.bytes);

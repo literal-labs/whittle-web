@@ -1,29 +1,42 @@
-# Running the model
+# How inference runs
 
-## Execution
+Whittle runs the whole model in a browser worker. The heavy maths happens in WebGPU compute shaders, and the worker handles tokenising, sampling and the tools. This guide explains how the model is loaded, how each runtime evaluates it, how tokens are sampled and how to check the GPU path against the native engine.
 
-* The loader reads the WHITLBIN v1 directory and requires the Dovetail tensor shapes. It uploads the trunk and output head's packed positive/negative masks and group levels in tiles of at most 32 MiB per mask buffer. About 1.94 GiB of packed projection data is needed, plus GPU/driver overhead, worker memory, scratch buffers, recurrent state and KV cache. Have several GiB free. Adapter allocation can fail even when its per-buffer limits are adequate.
-* The embedding stays in the checkpoint. The dense layout reads one 8 KiB BF16 row per token. The compact layout reconstructs that row from ternary masks and scales. The GPU-resident engine applies the signed 512-wide Hadamard transform, activation quantization and BF16 rounding, runs DeltaNet and attention, applies the vocabulary correction plane and selects greedy tokens. Its worker caches up to 1,024 immutable embedding rows (16 MiB).
-* The engine caps conversations at 8,192 context tokens. The default reply cap is 4,096 generated tokens across up to four local tool calls. Thinking has a separate budget and reserves space for an answer. The worker reuses evaluated tokens across turns when the entire saved prefix matches the formatted conversation. Its tokenizer and no-thinking chat template are model-specific.
-* On a compatible Apple adapter with 32-lane subgroups, both checkpoints process up to 64 prompt positions together, including a final variable-length block. They draft from the learned multi-token predictor and repeated suffixes in the live conversation. The target checks every proposal and rolls back rejected tokens. The default uses the draft logit margin and acceptance history to choose verification width, stores attention keys in transposed tiles and uses an exact subgroup reduction for normalization. Other adapters use the projection-by-projection reference path. The reference, WASM SIMD, tiled GPU and earlier subgroup implementations can all be selected explicitly.
+## Loading the model
 
-## Check the GPU path
+The model is a single `.whittlebin` file. The loader reads its directory of tensors and checks their shapes. Each ternary weight matrix is stored as two packed bit masks, one for the +1 weights and one for the -1 weights, plus a level for each group of inputs and a scale for each row. The loader uploads the masks in tiles of at most 32 MiB per buffer. The packed projections need about 1.94 GiB of GPU memory, plus scratch buffers, the recurrent state and the KV cache.
 
-Open http://localhost:8765/?verify=dovetail-4 and select the Dovetail-4 file. After loading the model the worker starts from token ID 1 and compares four greedy output IDs with the native reference `513, 279, 4252, 10926`. It displays the IDs and resets the session before enabling chat. For the release file use `?verify=whittle-9b` (native CPU IDs `220, 16, 13, 220`); for the first release file, `?verify=whittle-9b-10983aac` (`513, 279, 1132, 5981`). The CLI selects the smoke check by SHA-256. For the Dovetail-2 file use `?verify=dovetail-2` (reference `513, 279, 1379, 4047`). This check exercises the same file loader, WGSL kernel, readback and forward path as chat.
+The token embedding stays in the file. For each token, the worker rebuilds its row from the ternary masks and scales, and caches up to 1,024 rows (16 MiB).
 
-For native comparisons use an engine revision accepting Dovetail's dense BF16 embedding layout. The reference command on this machine was:
+## The runtimes
 
-```sh
-WHITTLE_DELTANET_SNAP_CAP=0 ~/dev/llm-engine/tg_cli \
-  ~/models/dovetail-4-tok03500.2M.whittlebin --ctx 16 --ids 1 -n 4 --greedy-ids --threads 4
-```
+The app picks a runtime from what the GPU reports; [Browser support](browser-support.md#which-runtime-it-uses) has the rules.
+
+On an Apple GPU with 32-lane WebGPU subgroups, the whole forward pass stays on the GPU. It applies the 512-wide Hadamard transform, quantises activations to 8 bits, runs the DeltaNet and attention layers, applies the output head and picks greedy tokens there too. It processes up to 64 prompt positions in one pass. To generate faster it drafts tokens two ways, from the model's learned multi-token predictor and from text repeated earlier in the conversation, and the full model checks every draft before any of it is shown. It uses the drafts' confidence and recent acceptance rate to decide how many tokens to check at once. Attention keys are stored in transposed tiles, and normalisation uses an exact subgroup reduction.
+
+Every other GPU uses the compatible runtime, which runs one projection at a time on the GPU and reads each result back. It is slower but needs nothing beyond core WebGPU. Older implementations, including a WebAssembly SIMD path and a tiled GPU path, can still be chosen explicitly for comparison.
+
+## Conversation limits
+
+A conversation can be up to 8,192 tokens. A reply can be up to 4,096 generated tokens, across as many as four tool calls. Thinking has its own budget and leaves room for an answer. Between turns, the worker reuses the tokens it has already evaluated whenever the saved prefix matches the formatted conversation exactly.
 
 ## Sampling
 
-Chat samples on the CPU from the target's full logits, in the engine's order: repetition and presence penalties on the tokens generated so far (sparing the prompt's tokens and punctuation), top-k, temperature, the smallest top-p prefix, min-p, then a draw from splitmix64 seeded per reply. `make test` checks the processed distributions and the seeded draws against whittle-engine's own sampler on fixed logits (`bench/fixtures/sampler.json`, recorded by `node tools/native-sampler.mjs`), so the same logits and seed give the same token in both.
+Chat samples on the CPU from the model's full logits, in the same order as the native engine: repetition and presence penalties on the tokens generated so far (sparing the prompt's tokens and punctuation), then top-k, temperature, top-p, min-p, and finally a draw from a splitmix64 generator seeded for each reply. `make test` checks the processed distributions and the seeded draws against [whittle-engine](https://github.com/literal-labs/whittle-engine)'s sampler on fixed logits (`bench/fixtures/sampler.json`, recorded with `node tools/native-sampler.mjs`). The same logits and seed give the same token in both.
 
-Target-verified drafts (MTP and suffix proposals) run only when decoding greedily, where accepting a draft equal to the target's choice is exact. Sampled replies decode one token per step. Speculative sampling, which accepts a draft with probability min(1, p/q) and redraws from the residual otherwise, would bring drafts back to sampled replies.
+Drafting only runs when decoding greedily, because accepting a draft that matches the model's own choice is then exact. Sampled replies decode one token per step. Speculative sampling, which accepts a draft with probability min(1, p/q) and otherwise redraws from the remainder, would bring drafting to sampled replies too.
 
-## Implementation provenance
+## Check the GPU path
 
-The browser decoder adapts Whittle's native CPU forward pass to a JavaScript worker and WebGPU projections. The Jan font and Literal Labs artwork came from the research demo assets in `pipeline/research/bold/web/public` in literal-lib. [Project license](../LICENSE) · [Upstream notices](../NOTICE)
+Open the app with `?verify=whittle-9b` and load the release model. After loading, the worker starts from token ID 1, generates four greedy tokens and compares them with the native engine's output, `220, 16, 13, 220`. It shows the IDs and resets the session before chat opens. This check runs the same loader, kernels, readbacks and forward pass as chat. The benchmark command line picks the right check from the model's SHA-256.
+
+To produce the reference yourself, build [whittle-engine](https://github.com/literal-labs/whittle-engine) and run its CPU path:
+
+```sh
+path/to/whittle-engine/tg_cli ~/whittle-bench/models/whittle-9b.whittlebin \
+  --ctx 16 --ids 1 -n 4 --greedy-ids --threads 4
+```
+
+## Where the code came from
+
+The browser decoder adapts Whittle's native CPU forward pass to a JavaScript worker with WebGPU projections. The source is in [`src/runtime/`](../src/runtime/) and [`kernels/`](../kernels/).

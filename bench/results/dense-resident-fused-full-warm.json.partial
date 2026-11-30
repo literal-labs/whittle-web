@@ -1,5 +1,5 @@
 {
-  "model": "/Users/leonfedden/models/dovetail-4-tok03500.2M.whittlebin",
+  "model": "~/models/dovetail-4-tok03500.2M.whittlebin",
   "engine": "resident-fused",
   "suite": "all",
   "mode": "warm",

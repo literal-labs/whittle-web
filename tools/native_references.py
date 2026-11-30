@@ -8,7 +8,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--engine', type=Path, default=Path.home()/'dev/llm-engine')
+parser.add_argument('--engine', type=Path, default=Path.home()/'dev/whittle-engine')
 parser.add_argument('--model', type=Path, default=Path.home()/'models/dovetail-4-tok03500.2M.whittlebin')
 parser.add_argument('--inputs-only', action='store_true')
 parser.add_argument('--job', action='append', help='Capture only the named workload, repeatable')
