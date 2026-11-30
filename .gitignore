@@ -8,6 +8,9 @@
 *.safetensors
 
 node_modules/
+
+# Your own benchmark reports, checks and other tool output.
+/results/
 .DS_Store
 
 # Benchmark runs write here; only the release test's saved report is kept.

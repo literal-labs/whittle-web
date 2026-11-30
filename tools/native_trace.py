@@ -8,6 +8,8 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+from whittle_paths import default_model
+
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('out',type=Path)
 p.add_argument('--job',help='Archived text case for a teacher-forced prefix')
@@ -16,8 +18,8 @@ p.add_argument('--browser-trace',type=Path,help='Emit compact Chrome trace input
 p.add_argument('--layer',type=int,default=-1,help='Keep only this block in the trace')
 p.add_argument('--hashes',action='store_true',help='Record a 32-bit FNV-1a fingerprint of each float vector')
 p.add_argument('--ids',default='248045,846,198,7985')
-p.add_argument('--model',type=Path,default=Path.home()/'whittle-bench/models/whittle-9b.whittlebin')
-p.add_argument('--engine',type=Path,default=Path.home()/'dev/whittle-engine')
+p.add_argument('--model',type=Path,default=default_model(),help='Default: $WHITTLE_MODELS/whittle-9b.whittlebin')
+p.add_argument('--engine',type=Path,required=True,help='Path to a whittle-engine checkout')
 a=p.parse_args()
 prompt_length=len(a.ids.split(','))
 if a.job:

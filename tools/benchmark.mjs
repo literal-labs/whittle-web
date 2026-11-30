@@ -10,21 +10,22 @@ import {basename} from 'node:path';
 import {createServer} from 'node:http';
 import {spawn,execFile} from 'node:child_process';
 import {mkdtemp,readFile,writeFile,mkdir,rename,rm,stat} from 'node:fs/promises';
-import {tmpdir,homedir,loadavg,freemem,totalmem} from 'node:os';
+import {tmpdir,loadavg,freemem,totalmem} from 'node:os';
 import {resolve,dirname,extname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs,promisify} from 'node:util';
+import {defaultModel,findChrome} from './paths.mjs';
 import {setTimeout as delay} from 'node:timers/promises';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const {values:opt}=parseArgs({options:{
-  model:{type:'string',default:join(homedir(),'whittle-bench/models/whittle-9b.whittlebin')},
-  chrome:{type:'string',default:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'},
+  model:{type:'string',default:defaultModel()},
+  chrome:{type:'string'},
   engine:{type:'string',default:'auto'},suite:{type:'string',default:'counting'},verify:{type:'string'},
   mode:{type:'string',default:'warm'},diagnose:{type:'boolean',default:false},math:{type:'boolean',default:false},rms:{type:'boolean',default:false},trace:{type:'string'},sweep:{type:'boolean',default:false},qa:{type:'boolean',default:false},interactive:{type:'boolean',default:false},download:{type:'boolean',default:false},paint:{type:'boolean',default:false},headless:{type:'boolean',default:false},out:{type:'string'},profile:{type:'boolean',default:false},
 }});
 if(opt.paint && !opt.qa)throw Error('--paint requires --qa');
-const runnerFiles=['tools/benchmark.mjs','tools/app-files.mjs'];
+const runnerFiles=['tools/benchmark.mjs','tools/app-files.mjs','tools/paths.mjs'];
 if(opt.interactive)runnerFiles.push('tests/browser/interactive-chat-check.mjs');
 else if(opt.qa)runnerFiles.push('tests/browser/chat-check.mjs');
 const runnerSources=Object.fromEntries(await Promise.all(runnerFiles.map(async name=>[
@@ -84,7 +85,7 @@ const knownChecks={
 };
 url.search=new URLSearchParams({verify:opt.diagnose?'':opt.verify??knownChecks[checkpointProof?.sha256]??'',engine:opt.engine,...(opt.profile?{profile:'1'}:{})});
 const profile=await mkdtemp(join(tmpdir(),'whittle-bench-'));
-const chrome=spawn(opt.chrome,[...(opt.headless?['--headless=new','--enable-gpu']:[]),'--user-data-dir='+profile,'--remote-debugging-port=0','--no-first-run','--no-default-browser-check',url.href],{stdio:'ignore'});
+const chrome=spawn(findChrome(opt.chrome),[...(opt.headless?['--headless=new','--enable-gpu']:[]),'--user-data-dir='+profile,'--remote-debugging-port=0','--no-first-run','--no-default-browser-check',url.href],{stdio:'ignore'});
 let socket,seq=0,closed=false,lastProgress=0;
 const calls=new Map(), observations=[];
 let reportHeader,browserMeta;

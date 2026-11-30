@@ -3,10 +3,11 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {mkdtemp,readFile,rm,writeFile,mkdir} from 'node:fs/promises';
-import {tmpdir,homedir} from 'node:os';
+import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
+import {defaultModel,findChrome} from './paths.mjs';
 import {setTimeout as delay} from 'node:timers/promises';
 import {checkTrainJourney,checkDocumentCases,checkDocumentPreviews} from '../tests/browser/check-private-chat.mjs';
 import {exampleQuestions,checkExample,checkStarterButtons} from '../tests/browser/check-example-matrix.mjs';
@@ -19,8 +20,8 @@ import {checkStreamingMarkdown} from '../tests/browser/check-markdown.mjs';
 import {checkWikipediaChat,checkFileAndWikipedia,checkCalendarChat} from '../tests/browser/check-wikipedia-chat.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const {values:opt}=parseArgs({options:{
-  chrome:{type:'string',default:process.env.CHROME_BIN??(process.platform==='darwin'?'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':'google-chrome')},
-  model:{type:'string',default:join(homedir(),'whittle-bench/models/whittle-9b.whittlebin')},
+  chrome:{type:'string'},
+  model:{type:'string',default:defaultModel()},
   checks:{type:'string',default:'train,documents,previews,wikipedia,design'},out:{type:'string'},
   'saved-model':{type:'boolean',default:false},'matrix-cases':{type:'string'},
   // The date the system prompt gives: a Thursday, fixed so that runs on different days agree.
@@ -35,7 +36,7 @@ const server=spawn('python3',['tools/serve.py','--port','0','--model',resolve(op
 const serverExit=new Promise(ok=>server.once('exit',ok));
 const port=await new Promise((ok,no)=>{server.stdout.on('data',s=>{const m=/localhost:(\d+)/.exec(s);if(m)ok(m[1]);});server.once('exit',()=>no(Error('Local test origin exited before opening a port')));});
 const url='http://localhost:'+port+'/';
-const chrome=spawn(opt.chrome,['--headless=new','--enable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+const chrome=spawn(findChrome(opt.chrome),['--headless=new','--enable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
 const chromeExit=new Promise(ok=>chrome.once('exit',ok));
 async function until(fn,description){
   const end=Date.now()+180000;
