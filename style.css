@@ -18,7 +18,7 @@ h1,h2,p,figure{margin:0}h1{font-weight:400;line-height:.95;letter-spacing:-.075e
 .privacy{font-size:1.02rem;line-height:1.5;color:var(--muted);margin-top:1.15rem;max-width:41ch}
 .acquire{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:2rem}.acquire button,.pick{display:inline-flex;align-items:center;justify-content:center;gap:1.15rem;min-height:2.85rem;padding:.65rem 1.1rem}
 .pick{border:1px solid #acb0a2;border-radius:0}.pick:hover,.quiet:hover{background:#eaece1}
-.file-info{margin-top:.8rem;color:var(--muted);line-height:1.6}.file-info span{padding:0 .2rem}
+.file-info{margin-top:.8rem;color:var(--muted);line-height:1.6}.licence-note{margin-top:.35rem;max-width:44ch}.licence-note a{color:inherit}.file-info span{padding:0 .2rem}
 #file,.sr{position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);overflow:hidden}
 body:has(#file:focus-visible) .pick{outline:2px solid #286981}.progress{max-width:26rem;margin-top:1rem;color:var(--muted)}.progress>div{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
 progress{width:100%;height:.45rem;margin-top:.55rem;accent-color:var(--orange)}
