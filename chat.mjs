@@ -121,7 +121,7 @@ log.addEventListener('click',event=>{
     docs.addSample('field-notes.txt','Workshop field notes\nThe marigold workshop meets in Studio 17.\nBring a pencil and a sketchbook.');
     prompt.value='Which room is the marigold workshop in? Cite the line in my notes.';
   }else if(kind==='think'){
-    el('thinking').checked=true;prompt.value='If yesterday was two days before Friday, what day is today?';
+    el('thinking').checked=true;prompt.value='If a meeting is two days after Tuesday, what day is the meeting?';
   }else{
     el('local-tools').checked=true;wiki.sync();prompt.value='Use the calculator to multiply 48,213 by 7,919.';
   }

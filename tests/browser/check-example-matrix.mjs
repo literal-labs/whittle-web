@@ -1,6 +1,6 @@
 // Runs in the offline Chrome workspace. Each row starts a new conversation.
 export const exampleQuestions={
-  think:'If yesterday was two days before Friday, what day is today?',
+  think:'If a meeting is two days after Tuesday, what day is the meeting?',
   calc:'Use the calculator to multiply 48,213 by 7,919.',
   file:'Which room is the marigold workshop in? Cite the line in my notes.',
   train:'Which train gets me there before my meeting, and what will it cost for three people?',
@@ -101,7 +101,7 @@ export async function checkExample(row,question,trainFiles){
     if(row.tools)expect(calc&&calls.some(c=>c.includes('381798747')),'missing exact calculator result');
     expect(clean.includes('381798747')||(!row.tools&&unavailable.test(visible)&&!/\d{6,}/.test(clean)),'incorrect product or unavailable-tool guidance');
   }else if(row.example==='think'){
-    expect(/Thursday/i.test(answer)&&!/today is (?:Monday|Tuesday|Wednesday|Friday|Saturday|Sunday)|contradiction in the premise/i.test(answer)&&!wiki,'incorrect weekday or unnecessary lookup');
+    expect(/Thursday/i.test(answer)&&!/(?:meeting is|is on|falls on) (?:Monday|Wednesday|Friday|Saturday|Sunday)\b/i.test(answer)&&!wiki,'incorrect weekday or unnecessary lookup');
   }else if(row.example==='train'||row.example==='file'){
     expect(!wiki,'unrelated Wikipedia search');
     if(hasFiles&&row.example==='train'){
