@@ -97,6 +97,10 @@ To check it works, open More examples and choose Try the calculator. The answer 
 
 Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the checks to run, which need no model, and the release test, which does.
 
+## Work with us
+
+We're hiring at every level: research scientists and research engineers; frontend, backend, full stack and embedded engineers; and DevOps and cloud infrastructure engineers. [See careers](https://www.literal-labs.ai/careers/?ref=github).
+
 ## Licence
 
 Whittle Web and the Whittle 9B model are licensed under the [Literal Labs Non-Production Licence (version 1.0)](LICENSE.md): you may use them for research, testing, non-commercial development and internal evaluation, but not in production or for commercial gain. For any other use, contact [service@literal-labs.ai](mailto:service@literal-labs.ai). The latest version of the licence is always at [literal-labs.ai/about/non-production-licence.html](https://www.literal-labs.ai/about/non-production-licence.html). Third-party code keeps its own licence; [NOTICE](NOTICE) lists it.
