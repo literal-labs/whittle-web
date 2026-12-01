@@ -38,13 +38,12 @@
 <div class="privacy-strip"><span class="local-dot" aria-hidden="true"></span><span><strong>On-device chat.</strong> Your messages and files never leave this browser.</span><button type="button" data-privacy aria-haspopup="dialog">Verify privacy <span aria-hidden="true">↗</span></button></div>
 <section class="chat" id="conversation" aria-label="Chat">
 <div class="bar"><div class="chat-brand"><button id="chat-art" type="button" aria-label="Inspect local inference" aria-haspopup="dialog" title="Inspect local inference"></button><div class="chat-identity"><h1 class="chat-title">Whittle<span>.</span></h1><span id="mark-label" aria-live="off">Ready</span></div></div><div><button id="reset" class="quiet" disabled>New chat</button></div></div>
-<template id="starter-template"><div id="empty"><h2>Start a conversation</h2><p id="file-prompt-hint" hidden>Send the suggested question or write your own.</p><div class="examples"><p class="drop-hint">Drop a document here to ask about it.</p><button type="button" class="example-link" data-challenge>Try a question with two files <span aria-hidden="true">→</span></button>
-<details class="more-examples"><summary>More examples</summary><div class="starters">
+<template id="starter-template"><div id="empty"><h2>Start a conversation</h2><p id="file-prompt-hint" hidden>Send the suggested question or write your own.</p><div class="examples"><p class="drop-hint">Drop a document here to ask about it.</p><details class="more-examples" open><summary>Examples</summary><div class="starters">
 <button type="button" data-wiki-starter data-wikipedia aria-haspopup="dialog"><strong>Ask Wikipedia</strong><span class="wiki-starter-hint">Download an edition for answers with sources.</span></button>
 <button type="button" data-starter="think"><strong>Try a reasoning puzzle</strong><span>Work out the day of the week.</span></button>
 <button type="button" data-starter="file"><strong>Search a local file</strong><span>Find a room in the field notes.</span></button>
 <button type="button" data-starter="calc"><strong>Try the calculator</strong><span>Multiply two numbers on this device.</span></button>
-</div></details></div></div></template>
+</div></details><button type="button" class="example-link" data-challenge>Or try a harder question with two files <span aria-hidden="true">→</span></button></div></div></template>
 <div id="chat-announcement" class="sr" role="status" aria-atomic="true"></div>
 <div id="log" role="log" aria-live="off" aria-label="Conversation transcript"></div>
 <form id="chat-form"><input hidden multiple id="document-file" type="file" accept=".pdf,.docx,.odt,.txt,.md,.csv,.tsv,.json,.log,.yaml,.yml,text/plain"><button id="cancel-attachment" type="button" hidden class="text-button">Cancel file read</button><span id="document-hint" class="sr" role="status"></span><span id="attachment-error" role="alert" hidden></span>
