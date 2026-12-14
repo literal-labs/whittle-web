@@ -29,7 +29,7 @@ The download needs two things first:
 The tools look for models in the folder named by the `WHITTLE_MODELS` environment variable, which defaults to `~/models/whittle`, so download both files there and check the model:
 
 ```sh
-hf download literal-labs/whittle-9b whittle-9b-WTG2_0.whittlebin SHA256SUMS --local-dir ~/models/whittle
+hf download literal-labs/whittle-9b config.json whittle-9b-WTG2_0.whittlebin SHA256SUMS --local-dir ~/models/whittle
 (cd ~/models/whittle && shasum -a 256 -c --ignore-missing SHA256SUMS)
 ```
 

@@ -39,7 +39,7 @@ You need Git, Python 3 and Chrome, and about 5 GB of free disk space: one copy o
 3. Download the model and its checksums into `~/models/whittle`, then check the download. The last command should print `whittle-9b-WTG2_0.whittlebin: OK`.
 
    ```sh
-   hf download literal-labs/whittle-9b whittle-9b-WTG2_0.whittlebin SHA256SUMS --local-dir ~/models/whittle
+   hf download literal-labs/whittle-9b config.json whittle-9b-WTG2_0.whittlebin SHA256SUMS --local-dir ~/models/whittle
    (cd ~/models/whittle && shasum -a 256 -c --ignore-missing SHA256SUMS)
    ```
 
